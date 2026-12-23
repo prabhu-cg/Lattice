@@ -1,1 +1,15 @@
-{"buildPath":"code"}
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "georgia",
+        "createdAt": "2026-12-23T09:09:56.487Z",
+        "reason": "agent triage: published docs sites ship no webfonts by design; Georgia is the local face DESIGN.md's Newsreader Fallback uses"
+      }
+    ]
+  }
+}

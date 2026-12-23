@@ -32,7 +32,7 @@ A deterministic, structured, standards-oriented core: one canonical design-syste
 
 ## Brand Commitments
 
-Name "Lattice"; warm geometric identity. Palette and visual system are recorded in DESIGN.md. No existing logo file: the mark is original to this repository.
+Name "Lattice"; warm geometric identity. Palette and visual system are recorded in DESIGN.md. The logo was supplied by the owner and lives in `website/public/favicon.svg`.
 
 ## Evidence on Hand
 

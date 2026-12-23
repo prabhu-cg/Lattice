@@ -118,7 +118,7 @@ html:not(.js) .mobile[hidden] { display: block; }
 .footer ul { list-style: none; display: grid; gap: 0.45rem; }
 .footer a { color: var(--muted-foreground); text-decoration: none; }
 .footer a:hover { color: var(--foreground); text-decoration: underline; }
-.footer__base { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 0.875rem; }
+.footer__base { text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 0.875rem; }
 
 /* Hero */
 .hero { padding-top: clamp(2.5rem, 4vw, 3rem); text-align: center; }
@@ -358,3 +358,6 @@ tbody th { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* The logo's charcoal turns light on dark surfaces. */
+.mark-ink { fill: var(--logo-ink); }

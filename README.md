@@ -5,7 +5,7 @@
 | Folder | Contents |
 |---|---|
 | [`website/`](website/README.md) | Marketing site (Astro, static) |
-| [`platform/`](platform/README.md) | The product: canonical model, schemas, validation, the component studio (React, Vite), importers, code adapters and a local MCP server |
+| [`platform/`](platform/README.md) | The product: canonical model, schemas, validation, the component studio (React, Vite), importers, code adapters, registries and versioned releases, a local MCP server and an optional self-run server |
 
 `PRODUCT.md` and `DESIGN.md` at the root apply to both.
 

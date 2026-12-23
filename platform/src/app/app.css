@@ -255,3 +255,26 @@ tr[aria-current='true'] { background: var(--accent); }
   .map-row { grid-template-columns: minmax(0, 1fr); }
   .commit { position: static; }
 }
+
+/* Registry and publishing */
+.changes { margin-top: 0.75rem; }
+.changes summary { cursor: pointer; padding: 0.25rem 0; }
+.changes ul { margin: 0.25rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border-strong); max-width: 75ch; }
+.changes li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.releases { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+.releases > li { display: grid; gap: 0.5rem; justify-items: start; padding-bottom: 2rem; border-bottom: 1px solid var(--border-strong); }
+.releases h2 .muted { font: 400 0.875rem var(--font); }
+.releases .changes { justify-self: stretch; }
+.files p { align-items: center; overflow-wrap: anywhere; }
+.files .check { padding-bottom: 0.5rem; }
+.projects.group { margin-top: 1.75rem; }
+h2.group { margin-bottom: 0.75rem; }
+.releases .notice { justify-self: stretch; max-width: 75ch; margin-block: 0; }
+
+/* The logo's charcoal turns light on dark surfaces. */
+.mark-ink { fill: var(--logo-ink); }
+
+/* Footnotes sit centred at the foot of the screen, or after the content when it is longer. */
+.content--narrow:has(.footnote) { display: flex; flex-direction: column; padding-bottom: 1.5rem; }
+.content--narrow > .dashboard { flex: 1; display: flex; flex-direction: column; }
+.footnote { margin-top: auto; padding-top: 2rem; text-align: center; }

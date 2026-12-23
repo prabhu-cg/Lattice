@@ -130,7 +130,7 @@ components:
 
 Lattice uses "Butter", the system shared with its sibling products Naviqo and Vizora, recoloured with the Lattice palette. Content sits on white paper; alternating bands and the chrome sit on a slightly warmer desk. Headings are set in a serif with an editorial calm, everything else in a plain geometric sans, and one amber marks what can be pressed or is selected.
 
-The page is open, not boxed. Structure comes from rules, columns and space, and the one motif is a route of round nodes joined by a line: the stage tabs under the hero, the numbered steps and the diagram joints. Boxes are kept for product mockups, diagrams, code and the specimen stage. The mark, four cells of one diamond lattice, is original to this repository.
+The page is open, not boxed. Structure comes from rules, columns and space, and the one motif is a route of round nodes joined by a line: the stage tabs under the hero, the numbered steps and the diagram joints. Boxes are kept for product mockups, diagrams, code and the specimen stage. The mark is the supplied Lattice logo.
 
 **Key Characteristics:**
 - Desk and paper bands alternate; one dark band closes the page.
@@ -151,10 +151,10 @@ A warm neutral field, one amber voice, and orange kept for drawing. Frontmatter 
 - **Ochre Ink** (#7d5a00; dark #f4c94f): Links, focus ring, caret, tick icons.
 
 ### Secondary
-- **Honey** (#f4c94f): Text selection and the top cell of the mark.
+- **Honey** (#f4c94f): Text selection.
 
 ### Tertiary
-- **Node Orange** (#e97812): Right cell of the mark, diagram nodes and capability glyphs.
+- **Node Orange** (#e97812): Diagram nodes and capability glyphs.
 - **Burnt Orange Ink** (#a35000; dark #ffa152): Values in code blocks.
 - **Pass Green** (#146c43; dark #6fd3a2): Passing checks, available status, code strings.
 - **Warn Ochre** (#8a5a00; dark #f4c94f): Warning chips.
@@ -180,7 +180,7 @@ Each status colour has a soft wash behind it for chips and notices.
 
 **The Ochre Text Rule.** Amber is never text. Links, accent text, focus rings and tick icons use Ochre Ink.
 
-**The Orange Stays Drawn Rule.** Node Orange belongs to the mark and to drawn nodes and glyphs. It is not a button, band or heading colour; in code, values use the darker Burnt Orange Ink.
+**The Orange Stays Drawn Rule.** Node Orange belongs to drawn nodes and glyphs. It is not a button, band or heading colour; in code, values use the darker Burnt Orange Ink.
 
 ## Typography
 
@@ -219,7 +219,7 @@ Flat, layered by ground colour and rules.
 
 ## Shapes
 
-Round where you act, gently curved where you read. Buttons, badges, chips, nav links and icon buttons are pills or circles. Windows, diagram frames and specimen stages take 20px; code blocks, notices and diagram boxes 11px; fields, sidebar items and desktop spec tabs 8px; swatches 6px. Route nodes and step numbers are true circles joined by 2px lines. Borders are 1px; section-defining rules are 2px. The mark is four diamond cells forming one larger diamond: honey, amber, orange and charcoal (the charcoal cell turns light in dark mode).
+Round where you act, gently curved where you read. Buttons, badges, chips, nav links and icon buttons are pills or circles. Windows, diagram frames and specimen stages take 20px; code blocks, notices and diagram boxes 11px; fields, sidebar items and desktop spec tabs 8px; swatches 6px. Route nodes and step numbers are true circles joined by 2px lines. Borders are 1px; section-defining rules are 2px. The mark is the supplied Lattice logo: an open hexagonal frame and inner lattice, gold (#D4A615) and charcoal (#353535); the charcoal turns off-white in dark mode.
 
 ## Components
 

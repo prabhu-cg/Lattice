@@ -12,7 +12,9 @@
     "validate": "node scripts/validate.ts",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "registry": "node scripts/registry.ts",
+    "serve": "node src/server/main.ts"
   },
   "dependencies": {
     "@babel/parser": "^7.29.21",
@@ -48,6 +50,9 @@
   "sideEffects": [
     "*.css",
     "src/app/main.tsx",
-    "src/mcp/main.ts"
+    "src/mcp/main.ts",
+    "src/server/main.ts",
+    "src/server/token.ts",
+    "scripts/*.ts"
   ]
 }

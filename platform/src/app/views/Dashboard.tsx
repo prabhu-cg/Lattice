@@ -126,7 +126,7 @@ export function Dashboard() {
           ))}
         </ul>
       )}
-      <p className="muted storage-note">Projects are kept in this browser only. Export them to back them up: clearing site data removes them.</p>
+      <p className="muted storage-note footnote">Projects are kept in this browser only. Export them to back them up: clearing site data removes them. Published releases are under <a href="#/registries">Registries</a>.</p>
 
       {creating && (
         <Dialog title="New project" onClose={() => setCreating(false)}>

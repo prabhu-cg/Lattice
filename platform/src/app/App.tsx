@@ -4,6 +4,7 @@ import { categoryNames, foundationCategories } from '../modules/foundations/inde
 import { validateProject } from '../modules/validation/index.ts';
 import { copyProject } from '../modules/workspace/index.ts';
 import { repository, useProject } from './store.ts';
+import { Mark } from './Logo.tsx';
 import { IconButton } from './ui.tsx';
 import { Components } from './views/Components.tsx';
 import { Dashboard, createDemo, openProjectRoute } from './views/Dashboard.tsx';
@@ -15,6 +16,10 @@ import { Validation, locate } from './views/Validation.tsx';
 
 // The parsers are only needed here, so they are not part of the first load.
 const Import = lazy(() => import('./views/Import.tsx').then((m) => ({ default: m.Import })));
+const Publish = lazy(() => import('./views/Publish.tsx').then((m) => ({ default: m.Publish })));
+const Registries = lazy(() => import('./views/Registries.tsx').then((m) => ({ default: m.Registries })));
+const GitHub = lazy(() => import('./views/GitHub.tsx').then((m) => ({ default: m.GitHub })));
+const headings: Record<string, string> = { github: 'GitHub' };
 
 const siteUrl = import.meta.env.VITE_SITE_URL as string | undefined;
 const readRoute = () => location.hash.replace(/^#\//, '').split('/');
@@ -44,7 +49,7 @@ function Bar({ children, end }: { children?: React.ReactNode; end?: React.ReactN
   return (
     <header className="bar">
       <a className="brand" href="#/" aria-label="Lattice, all projects">
-        <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="24" height="24" />
+        <Mark size={26} />
         <span>Lattice</span>
       </a>
       {children}
@@ -69,7 +74,7 @@ function Project({ workspaceId, route }: { workspaceId: string; route: string[] 
   const issues = useMemo(() => (bundle ? validateProject(bundle).issues : []), [bundle]);
   const component = section === 'components' ? bundle?.components.find((c) => c.id === id) : undefined;
   const category = [...foundationCategories].find((c) => c === id) ?? 'color';
-  const heading = component?.name ?? (section === 'foundations' ? categoryNames[category] : section.charAt(0).toUpperCase() + section.slice(1));
+  const heading = component?.name ?? (section === 'foundations' ? categoryNames[category] : headings[section] ?? section.charAt(0).toUpperCase() + section.slice(1));
 
   useEffect(() => { document.title = `${heading} · ${bundle?.workspace.name ?? 'Project'} · Lattice`; }, [heading, bundle]);
   useEffect(() => { scrollTo(0, 0); setMenu(false); }, [section, id]);
@@ -131,6 +136,7 @@ function Project({ workspaceId, route }: { workspaceId: string; route: string[] 
           <button type="button" className="btn btn--outline btn--sm menu-toggle" aria-expanded={menu} onClick={() => setMenu(!menu)}><Menu size={16} aria-hidden="true" />Menu</button>
           <ul>
             {link('#/', 'All projects', false)}
+            {link('#/registries', 'Registries', false)}
             {link(`${base}/components`, 'Components', section === 'components' && !component, count(`${base}/components`))}
           </ul>
           {bundle.components.length > 0 && <ul className="side__sub">{bundle.components.map((c) => link(`${base}/components/${c.id}`, c.name, component?.id === c.id))}</ul>}
@@ -141,6 +147,8 @@ function Project({ workspaceId, route }: { workspaceId: string; route: string[] 
             {link(`${base}/import`, 'Import', section === 'import')}
             {link(`${base}/validation`, 'Validation', section === 'validation', issues.length)}
             {link(`${base}/export`, 'Export', section === 'export')}
+            {link(`${base}/publish`, 'Publish', section === 'publish')}
+            {link(`${base}/github`, 'GitHub', section === 'github')}
             {link(`${base}/settings`, 'Settings', section === 'settings')}
           </ul>
         </nav>
@@ -153,6 +161,8 @@ function Project({ workspaceId, route }: { workspaceId: string; route: string[] 
           {section === 'validation' && <Validation issues={issues} bundle={bundle} base={base} />}
           {section === 'export' && <Export bundle={bundle} base={base} />}
           {section === 'settings' && <Settings bundle={bundle} apply={project.apply} />}
+          {section === 'publish' && <Suspense fallback={<p role="status">Opening…</p>}><Publish bundle={bundle} apply={project.apply} /></Suspense>}
+          {section === 'github' && <Suspense fallback={<p role="status">Opening…</p>}><GitHub bundle={bundle} /></Suspense>}
         </main>
       </div>
     </>
@@ -172,7 +182,9 @@ export function App() {
 
   return (
     <div className="app">
-      {first === 'p' && id ? <Project key={id} workspaceId={id} route={rest} /> : <><Bar /><main className="content content--narrow"><Dashboard /></main></>}
+      {first === 'p' && id ? <Project key={id} workspaceId={id} route={rest} />
+        : first === 'registries' || first === 'r' ? <><Bar /><main className="content content--narrow"><Suspense fallback={<p role="status">Opening…</p>}><Registries key={id ?? 'all'} {...(first === 'r' && id && { id })} /></Suspense></main></>
+        : <><Bar /><main className="content content--narrow"><Dashboard /></main></>}
     </div>
   );
 }

@@ -2,11 +2,15 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { openProject } from '../modules/import/index.ts';
+import type { Registry } from '../modules/registry/index.ts';
 import type { Bundle } from '../modules/specification/index.ts';
 
 export interface Project {
   file: string;
   bundle: Bundle;
+  /** Set when the bundle is a published release. */
+  registry?: Registry;
+  version?: string;
 }
 
 export async function loadProjects(paths: string[]): Promise<{ projects: Project[]; errors: string[] }> {

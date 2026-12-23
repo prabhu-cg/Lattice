@@ -26,6 +26,8 @@ Clients configured with JSON (Claude Desktop, Cursor and others):
 
 The browser keeps projects in its own storage, which the server cannot see. Export again after changes; files are re-read on every call.
 
+For access over HTTP with authentication and version pinning, see the optional [Lattice server](hosted-mcp.md).
+
 ## Tools
 
 | Tool | Returns |

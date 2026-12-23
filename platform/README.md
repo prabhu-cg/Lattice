@@ -20,15 +20,17 @@ npm run validate -- /path/to/file.lattice.json   # without a path: the sample pr
 | `src/shared/` | Result type and safe JSON parsing |
 | `src/app/` | The React app |
 | `src/mcp/` | Optional local MCP server |
+| `src/server/` | Optional self-run server: hosted MCP, documentation, packages |
+| `scripts/registry.ts` | Registry command line |
 | `samples/demo.lattice.json` | The demo system (`node scripts/build-demo.ts`) |
 | `samples/acme/` | Small fixture used by tests |
 | `e2e/` | Browser workflow tests |
 | `tests/` | Rules, security, migration, boundaries, performance budget |
-| `docs/` | [User guide](docs/user-guide.md), [deployment](docs/deployment.md), [import](docs/import.md), [adapters](docs/adapters.md), [MCP](docs/mcp.md), [1.1 migration](docs/migration-1.1.md), architecture, data model, contracts, decisions, roadmap |
+| `docs/` | [User guide](docs/user-guide.md), [deployment](docs/deployment.md), [import](docs/import.md), [adapters](docs/adapters.md), [MCP](docs/mcp.md), [1.1 migration](docs/migration-1.1.md), [registry](docs/registry.md), [GitHub](docs/github.md), [publishing](docs/publishing.md), [server](docs/hosted-mcp.md), [1.5 migration](docs/migration-1.5.md), architecture, data model, contracts, decisions, roadmap |
 
 ## Status
 
-V1.1: everything in the V1.0 MVP, plus reviewed imports from six sources, derived documentation, React and Vue output, AI context export and a local read-only MCP server. Not yet tried against a real Figma account. See [the roadmap](docs/roadmap.md).
+V1.1 plus V1.5 distribution: registries with immutable versioned releases, packages, documentation publishing, optional GitHub integration and an optional self-run server. Not yet tried against a real Figma account, a real GitHub repository or a deployed server. See [the roadmap](docs/roadmap.md).
 
 ## Deployment
 

@@ -1,5 +1,6 @@
 /* "Butter" with the Lattice palette. Literal colour values live only in this file. */
 :root {
+  --logo-ink: #353535;
   --background: #ffffff;
   --surface: #faf8f2;
   --foreground: #292929;
@@ -36,6 +37,7 @@
 }
 
 .dark {
+  --logo-ink: #f3f1ea;
   --background: #1c1c1b;
   --surface: #252525;
   --foreground: #f3f1ea;

@@ -1,6 +1,6 @@
 # Deployment
 
-One static site: the website, with the app under `/app/`. No server, database or secret.
+One static site: the website, with the app under `/app/`. No server, database or secret is needed; the [Lattice server](hosted-mcp.md) is a separate option.
 
 ## Build
 
@@ -25,6 +25,10 @@ The app uses hash routes, so no rewrite rules are needed. Projects are stored pe
 Nothing new to configure. The import screen is a separate script loaded when first opened. The MCP server is not deployed; it runs on each user's machine from a copy of the repository. If you add a Content-Security-Policy, allow `connect-src https://api.figma.com` for the live Figma read.
 
 Existing data needs no conversion: see [moving to 1.1](migration-1.1.md).
+
+## V1.5
+
+Nothing new to configure for the website and app. GitHub export calls `https://api.github.com`, so allow it in `connect-src` if you add a Content-Security-Policy. The [Lattice server](hosted-mcp.md) is optional and runs on your own host, not on Vercel. Existing data needs no conversion: see [moving to 1.5](migration-1.5.md).
 
 ## Other static hosts
 

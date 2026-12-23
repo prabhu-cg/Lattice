@@ -13,3 +13,7 @@ dist/
 .impeccable/config.local.json
 test-results/
 playwright-report/
+# Registries and server settings can be private, and this repository is public.
+*.registry.json
+lattice-server.json
+audit.log

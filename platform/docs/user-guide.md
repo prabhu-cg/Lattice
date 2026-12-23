@@ -74,6 +74,14 @@ For a clean start, create the project from nothing and import into it.
 - **Export → AI context** writes plain Markdown and JSON for people or agents. No AI service is involved.
 - The optional local [MCP server](mcp.md) reads an exported project.
 
+## Publishing and versions
+
+**Publish** makes a numbered release of the project in a registry, after showing what changed and the lowest version allowed. **Registries** (in the menu) searches components, compares releases, deprecates, and downloads packages and a documentation site. See [registry](registry.md) and [publishing](publishing.md).
+
+## GitHub
+
+Optional: keep the design system in your own repository, reviewing every file before it is written. See [GitHub](github.md).
+
 ## Not included
 
-Writing back to Figma or Storybook, Angular or Web Component adapters, hosted MCP, collaboration. See the [roadmap](roadmap.md).
+Writing back to Figma or Storybook, Angular or Web Component adapters, a registry hosted by Lattice, collaboration. See the [roadmap](roadmap.md).
