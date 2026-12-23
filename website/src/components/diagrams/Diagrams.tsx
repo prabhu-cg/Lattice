@@ -255,7 +255,7 @@ export function McpConnect() {
       narrow={[[['Design system', 'canonical model', 'core']], [['MCP server', 'read-only queries', 'soft']], clients.map((c): Item => [c])]}
       desc="The design-system model is exposed by the Lattice MCP server, which MCP-capable clients such as coding agents, editor assistants and internal tools can query."
       viewBox="0 0 640 260"
-      caption="Local MCP server in V1.1; hosted MCP is planned for V1.5. Works only with clients that support MCP."
+      caption="A local MCP server, or one you host yourself (experimental). Works only with clients that support MCP."
     >
       <path d="M160 130 H235" className="d-line" />
       {clients.map((c, i) => (

@@ -7,7 +7,7 @@ export const statusLabels = {
 } as const;
 
 export type Status = keyof typeof statusLabels;
-export type ReleaseId = 'v1.0' | 'v1.1' | 'v1.5' | 'v2.0';
+export type ReleaseId = 'v1.0' | 'v1.1' | 'v1.5' | 'v2.0' | 'teams';
 
 export interface Release {
   id: ReleaseId;
@@ -56,29 +56,39 @@ export const releases: Release[] = [
     version: 'V1.5',
     title: 'Registry and Distribution',
     summary: 'Version components, publish them and share specifications.',
-    status: 'planned',
+    status: 'available',
     items: [
-      'Component registry',
-      'Versioning',
-      'GitHub integration',
-      'Hosted documentation',
-      'Shareable specifications',
-      'Hosted MCP integration',
+      'Component registry in your browser',
+      'Versioning and comparison between releases',
+      'Packages and shareable specifications',
+      'Documentation you can export and host anywhere',
+      'GitHub pull requests with your own token (experimental)',
+      'A server you host yourself, with read-only MCP (experimental)',
     ],
   },
   {
     id: 'v2.0',
     version: 'V2.0',
-    title: 'Collaboration and Enterprise',
-    summary: 'Work as a team across brands, with governance.',
+    title: 'Brands, Governance and AI Assist',
+    summary: 'Run several brands, see the health of a system and get suggestions you approve.',
+    status: 'available',
+    items: [
+      'Multiple brands sharing one set of components',
+      'Health report: automated checks, kept apart from reviews by people',
+      'Component usage scan and a check for your build pipeline',
+      'Optional AI assist with your own key; nothing changes until you approve it (experimental)',
+    ],
+  },
+  {
+    id: 'teams',
+    version: 'Later',
+    title: 'Teams and Cloud',
+    summary: 'Work on one system with other people.',
     status: 'planned',
     items: [
-      'Cloud workspaces',
-      'Team collaboration',
-      'Multi-brand support',
-      'Governance',
-      'Optional AI-assisted workflows',
-      'Enterprise integrations',
+      'Accounts and shared projects',
+      'Comments, review and approval',
+      'Publishing permissions and audit log',
     ],
   },
 ];

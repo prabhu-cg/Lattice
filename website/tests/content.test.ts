@@ -5,8 +5,8 @@ import { releases, statusLabels } from '../src/content/roadmap';
 import { buttonSpec, facets } from '../src/content/spec';
 
 describe('content', () => {
-  it('has the four releases, each with a known status', () => {
-    expect(releases.map((r) => r.version)).toEqual(['V1.0', 'V1.1', 'V1.5', 'V2.0']);
+  it('has every release, each with a known status', () => {
+    expect(releases.map((r) => r.version)).toEqual(['V1.0', 'V1.1', 'V1.5', 'V2.0', 'Later']);
     for (const r of releases) expect(statusLabels).toHaveProperty(r.status);
   });
   it('ties every capability to a release', () => {

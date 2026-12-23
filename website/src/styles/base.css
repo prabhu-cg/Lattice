@@ -254,6 +254,7 @@ html:not(.js) .explorer__list { display: none; }
 .columns--four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 @media (min-width: 640px) { .columns--four { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .columns--four { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1100px) { .columns--five { grid-template-columns: repeat(5, 1fr); gap: 1.5rem; } }
 
 /* Capability grid: ruled cells, not cards */
 .grid-ruled { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); list-style: none; border-top: 2px solid var(--rule); }
