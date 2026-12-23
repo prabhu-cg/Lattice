@@ -17,11 +17,12 @@ export const site = {
   ].filter((link) => link.href),
 };
 
+/** `header` pages sit in the top bar. The mobile menu and footer list them all. */
 export const nav = [
-  { label: 'Platform', href: '/platform' },
-  { label: 'How It Works', href: '/how-it-works' },
+  { label: 'Platform', href: '/platform', header: true },
+  { label: 'How It Works', href: '/how-it-works', header: true },
   { label: 'For Designers', href: '/for-designers' },
   { label: 'For Developers', href: '/for-developers' },
-  { label: 'Roadmap', href: '/roadmap' },
+  { label: 'Roadmap', href: '/roadmap', header: true },
   { label: 'About', href: '/about' },
 ];

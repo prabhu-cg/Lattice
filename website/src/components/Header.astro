@@ -12,10 +12,9 @@ const current = (path: string) => (here === href(path).replace(/\/$/, '') ? 'pag
   <div class="wrap header__in">
     <a class="brand" href={href('/')} aria-label={`${site.name} home`}><Mark />{site.name}</a>
     <nav class="nav" aria-label="Main">
-      <ul>{nav.map((item) => <li><a href={href(item.href)} aria-current={current(item.href)}>{item.label}</a></li>)}</ul>
+      <ul>{nav.filter((item) => item.header).map((item) => <li><a href={href(item.href)} aria-current={current(item.href)}>{item.label}</a></li>)}{site.appUrl && <li><a href={site.appUrl}>Open preview <ArrowUpRight size={16} aria-hidden="true" /></a></li>}</ul>
     </nav>
     <div class="header__end">
-      {site.appUrl && <a class="header__app" href={site.appUrl}>Open preview <ArrowUpRight size={16} aria-hidden="true" /></a>}
       <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme">
         <Moon size={18} className="moon" aria-hidden="true" /><Sun size={18} className="sun" aria-hidden="true" />
       </button>
