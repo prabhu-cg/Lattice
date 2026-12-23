@@ -1,0 +1,368 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "Component",
+  "version": "1.0.0",
+  "status": "draft",
+  "id": "cmp_input",
+  "name": "Input",
+  "category": "forms",
+  "description": "A single-line text field with a label and message.",
+  "metadata": {
+    "createdAt": "2026-12-23T00:00:00Z",
+    "updatedAt": "2026-12-23T00:00:00Z",
+    "tags": [
+      "form"
+    ]
+  },
+  "anatomy": [
+    {
+      "id": "part_input-root",
+      "name": "field",
+      "description": "Wraps label, control and message.",
+      "required": true
+    },
+    {
+      "id": "part_input-label",
+      "name": "label",
+      "description": "Names the field.",
+      "required": true,
+      "parentId": "part_input-root"
+    },
+    {
+      "id": "part_input-control",
+      "name": "control",
+      "description": "The text box.",
+      "required": true,
+      "parentId": "part_input-root"
+    },
+    {
+      "id": "part_input-message",
+      "name": "message",
+      "description": "Hint or error text.",
+      "required": false,
+      "parentId": "part_input-root"
+    }
+  ],
+  "properties": [
+    {
+      "id": "prop_input-label",
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible field name.",
+      "since": "1.0.0"
+    },
+    {
+      "id": "prop_input-type",
+      "name": "type",
+      "type": "enum",
+      "required": false,
+      "description": "Kind of text expected.",
+      "since": "1.0.0",
+      "default": "text",
+      "allowedValues": [
+        {
+          "value": "text"
+        },
+        {
+          "value": "email"
+        },
+        {
+          "value": "password"
+        },
+        {
+          "value": "search"
+        }
+      ]
+    },
+    {
+      "id": "prop_input-value",
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Current text.",
+      "since": "1.0.0",
+      "default": ""
+    },
+    {
+      "id": "prop_input-required",
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": "The field must be filled.",
+      "since": "1.0.0",
+      "default": false
+    },
+    {
+      "id": "prop_input-invalid",
+      "name": "invalid",
+      "type": "boolean",
+      "required": false,
+      "description": "The value was rejected.",
+      "since": "1.0.0",
+      "default": false
+    },
+    {
+      "id": "prop_input-disabled",
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Not editable.",
+      "since": "1.0.0",
+      "default": false
+    },
+    {
+      "id": "prop_input-maxlength",
+      "name": "maxLength",
+      "type": "number",
+      "required": false,
+      "description": "Largest number of characters.",
+      "since": "1.0.0",
+      "minimum": 1
+    }
+  ],
+  "variants": [],
+  "states": [
+    {
+      "id": "state_input-default",
+      "name": "default",
+      "description": "Resting.",
+      "trigger": "interaction",
+      "styles": []
+    },
+    {
+      "id": "state_input-focus-visible",
+      "name": "focus-visible",
+      "description": "Has focus.",
+      "trigger": "interaction",
+      "styles": [
+        {
+          "partId": "part_input-control",
+          "property": "outline-color",
+          "tokenId": "tok_focus"
+        },
+        {
+          "partId": "part_input-control",
+          "property": "outline-width",
+          "tokenId": "tok_focus-width"
+        }
+      ]
+    },
+    {
+      "id": "state_input-invalid",
+      "name": "invalid",
+      "description": "Value rejected.",
+      "trigger": "property",
+      "styles": [
+        {
+          "partId": "part_input-control",
+          "property": "border-color",
+          "tokenId": "tok_danger"
+        },
+        {
+          "partId": "part_input-message",
+          "property": "color",
+          "tokenId": "tok_danger"
+        }
+      ],
+      "propertyId": "prop_input-invalid"
+    },
+    {
+      "id": "state_input-disabled",
+      "name": "disabled",
+      "description": "Not editable.",
+      "trigger": "property",
+      "styles": [],
+      "propertyId": "prop_input-disabled"
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot_input-message",
+      "name": "message",
+      "partId": "part_input-message",
+      "required": false,
+      "description": "Hint or error.",
+      "accepts": [
+        "text"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_input-change",
+      "name": "valueChange",
+      "description": "The text changes.",
+      "payload": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "suppressedInStateIds": [
+        "state_input-disabled"
+      ]
+    }
+  ],
+  "styles": [
+    {
+      "partId": "part_input-root",
+      "property": "gap",
+      "tokenId": "tok_space-1"
+    },
+    {
+      "partId": "part_input-label",
+      "property": "color",
+      "tokenId": "tok_text"
+    },
+    {
+      "partId": "part_input-label",
+      "property": "font-weight",
+      "tokenId": "tok_weight-strong"
+    },
+    {
+      "partId": "part_input-control",
+      "property": "background-color",
+      "tokenId": "tok_surface"
+    },
+    {
+      "partId": "part_input-control",
+      "property": "color",
+      "tokenId": "tok_text"
+    },
+    {
+      "partId": "part_input-control",
+      "property": "border-color",
+      "tokenId": "tok_border-control"
+    },
+    {
+      "partId": "part_input-control",
+      "property": "border-width",
+      "tokenId": "tok_border-width"
+    },
+    {
+      "partId": "part_input-control",
+      "property": "border-radius",
+      "tokenId": "tok_radius-field"
+    },
+    {
+      "partId": "part_input-control",
+      "property": "min-height",
+      "tokenId": "tok_size-md"
+    },
+    {
+      "partId": "part_input-control",
+      "property": "padding-inline",
+      "tokenId": "tok_space-3"
+    },
+    {
+      "partId": "part_input-message",
+      "property": "color",
+      "tokenId": "tok_text-muted"
+    }
+  ],
+  "accessibility": {
+    "id": "a11y_input",
+    "role": "textbox",
+    "nameSource": "The label, associated with the control.",
+    "keyboard": [
+      {
+        "keys": [
+          "Tab"
+        ],
+        "action": "Moves focus into and out of the field."
+      }
+    ],
+    "focus": "In the tab order unless disabled.",
+    "requirements": [
+      {
+        "criterion": "WCAG 2.2 3.3.2 Labels or Instructions",
+        "description": "Always show a visible label."
+      },
+      {
+        "criterion": "WCAG 2.2 3.3.1 Error Identification",
+        "description": "Describe errors in text and link them to the control."
+      }
+    ],
+    "contrastPairs": [
+      {
+        "foregroundTokenId": "tok_text",
+        "backgroundTokenId": "tok_surface",
+        "minRatio": 4.5,
+        "context": "Typed text"
+      },
+      {
+        "foregroundTokenId": "tok_text-muted",
+        "backgroundTokenId": "tok_surface",
+        "minRatio": 4.5,
+        "context": "Hint"
+      },
+      {
+        "foregroundTokenId": "tok_danger",
+        "backgroundTokenId": "tok_surface",
+        "minRatio": 4.5,
+        "context": "Error text"
+      },
+      {
+        "foregroundTokenId": "tok_border-control",
+        "backgroundTokenId": "tok_surface",
+        "minRatio": 3,
+        "context": "Control border"
+      }
+    ],
+    "announcements": [
+      {
+        "stateId": "state_input-invalid",
+        "politeness": "assertive",
+        "message": "The error message"
+      }
+    ]
+  },
+  "responsive": [],
+  "implementations": [
+    {
+      "id": "impl_input-react",
+      "framework": "react",
+      "status": "planned",
+      "exportName": "Input",
+      "importPath": "@acme/ui/input"
+    }
+  ],
+  "dependencies": [],
+  "documentation": {
+    "id": "doc_input",
+    "summary": "Use an input for short free text.",
+    "whenToUse": [
+      "Names, addresses, search terms."
+    ],
+    "whenNotToUse": [
+      "Long answers; use a text area."
+    ],
+    "do": [
+      "Say what went wrong and how to fix it."
+    ],
+    "dont": [
+      "Do not use the placeholder as the label."
+    ],
+    "antiPatterns": [
+      {
+        "title": "Placeholder as label",
+        "problem": "The name disappears once typing starts.",
+        "instead": "Keep a visible label."
+      }
+    ],
+    "examples": [
+      {
+        "id": "ex_input-email",
+        "title": "Email field",
+        "props": {
+          "label": "Work email",
+          "type": "email"
+        },
+        "slots": {
+          "message": "We only use this to contact you."
+        }
+      }
+    ]
+  }
+}

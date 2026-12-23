@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "Component",
+  "version": "1.0.0",
+  "status": "draft",
+  "id": "cmp_card",
+  "name": "Card",
+  "category": "layout",
+  "description": "Groups related content and its actions.",
+  "metadata": {
+    "createdAt": "2026-12-23T00:00:00Z",
+    "updatedAt": "2026-12-23T00:00:00Z",
+    "tags": [
+      "container"
+    ]
+  },
+  "anatomy": [
+    {
+      "id": "part_card-root",
+      "name": "container",
+      "description": "The bounded surface.",
+      "required": true
+    },
+    {
+      "id": "part_card-title",
+      "name": "title",
+      "description": "Heading for the group.",
+      "required": true,
+      "parentId": "part_card-root"
+    },
+    {
+      "id": "part_card-body",
+      "name": "body",
+      "description": "Main content.",
+      "required": false,
+      "parentId": "part_card-root"
+    },
+    {
+      "id": "part_card-actions",
+      "name": "actions",
+      "description": "Buttons for this group.",
+      "required": false,
+      "parentId": "part_card-root"
+    }
+  ],
+  "properties": [
+    {
+      "id": "prop_card-elevation",
+      "name": "elevation",
+      "type": "enum",
+      "required": false,
+      "description": "How the card separates from the page.",
+      "since": "1.0.0",
+      "default": "flat",
+      "allowedValues": [
+        {
+          "value": "flat"
+        },
+        {
+          "value": "raised"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "var_card-elevation",
+      "name": "Elevation",
+      "propertyId": "prop_card-elevation",
+      "since": "1.0.0",
+      "options": [
+        {
+          "value": "flat",
+          "styles": [
+            {
+              "partId": "part_card-root",
+              "property": "background-color",
+              "tokenId": "tok_surface"
+            },
+            {
+              "partId": "part_card-root",
+              "property": "border-color",
+              "tokenId": "tok_border-control"
+            },
+            {
+              "partId": "part_card-root",
+              "property": "border-width",
+              "tokenId": "tok_border-width"
+            }
+          ]
+        },
+        {
+          "value": "raised",
+          "styles": [
+            {
+              "partId": "part_card-root",
+              "property": "background-color",
+              "tokenId": "tok_surface-raised"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "state_card-default",
+      "name": "default",
+      "description": "Resting.",
+      "trigger": "interaction",
+      "styles": []
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot_card-title",
+      "name": "title",
+      "partId": "part_card-title",
+      "required": true,
+      "description": "Heading text.",
+      "accepts": [
+        "text"
+      ]
+    },
+    {
+      "id": "slot_card-body",
+      "name": "body",
+      "partId": "part_card-body",
+      "required": false,
+      "description": "Content.",
+      "accepts": [
+        "text",
+        "component"
+      ]
+    },
+    {
+      "id": "slot_card-actions",
+      "name": "actions",
+      "partId": "part_card-actions",
+      "required": false,
+      "description": "Actions for the card.",
+      "accepts": [
+        "component"
+      ],
+      "allowedComponentIds": [
+        "cmp_button"
+      ]
+    }
+  ],
+  "events": [],
+  "styles": [
+    {
+      "partId": "part_card-root",
+      "property": "border-radius",
+      "tokenId": "tok_radius-card"
+    },
+    {
+      "partId": "part_card-root",
+      "property": "padding-block",
+      "tokenId": "tok_space-6"
+    },
+    {
+      "partId": "part_card-root",
+      "property": "padding-inline",
+      "tokenId": "tok_space-6"
+    },
+    {
+      "partId": "part_card-root",
+      "property": "gap",
+      "tokenId": "tok_space-3"
+    },
+    {
+      "partId": "part_card-title",
+      "property": "color",
+      "tokenId": "tok_text"
+    },
+    {
+      "partId": "part_card-body",
+      "property": "color",
+      "tokenId": "tok_text-muted"
+    },
+    {
+      "partId": "part_card-actions",
+      "property": "gap",
+      "tokenId": "tok_space-2"
+    }
+  ],
+  "accessibility": {
+    "id": "a11y_card",
+    "role": "group",
+    "nameSource": "The title slot.",
+    "keyboard": [],
+    "focus": "The card is not focusable; its actions are.",
+    "requirements": [
+      {
+        "criterion": "WCAG 2.2 1.3.1 Info and Relationships",
+        "description": "Use a heading for the title."
+      }
+    ],
+    "contrastPairs": [
+      {
+        "foregroundTokenId": "tok_text",
+        "backgroundTokenId": "tok_surface",
+        "minRatio": 4.5,
+        "context": "Title"
+      },
+      {
+        "foregroundTokenId": "tok_text-muted",
+        "backgroundTokenId": "tok_surface",
+        "minRatio": 4.5,
+        "context": "Body"
+      },
+      {
+        "foregroundTokenId": "tok_text-muted",
+        "backgroundTokenId": "tok_surface-raised",
+        "minRatio": 4.5,
+        "context": "Body on raised"
+      }
+    ],
+    "announcements": []
+  },
+  "responsive": [
+    {
+      "maxWidth": 480,
+      "description": "Padding tightens on narrow screens.",
+      "styles": [
+        {
+          "partId": "part_card-root",
+          "property": "padding-inline",
+          "tokenId": "tok_space-4"
+        }
+      ]
+    }
+  ],
+  "implementations": [
+    {
+      "id": "impl_card-react",
+      "framework": "react",
+      "status": "planned",
+      "exportName": "Card",
+      "importPath": "@acme/ui/card"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep_card-button",
+      "componentId": "cmp_button",
+      "range": "^1.0.0",
+      "kind": "optional"
+    }
+  ],
+  "documentation": {
+    "id": "doc_card",
+    "summary": "Use a card to group one subject and its actions.",
+    "whenToUse": [
+      "Collections of comparable items."
+    ],
+    "whenNotToUse": [
+      "Wrapping every section of a page."
+    ],
+    "do": [
+      "Keep one main action per card."
+    ],
+    "dont": [
+      "Do not nest cards."
+    ],
+    "antiPatterns": [
+      {
+        "title": "Nested cards",
+        "problem": "Borders compete and hierarchy is lost.",
+        "instead": "Use headings and spacing inside one card."
+      }
+    ],
+    "examples": [
+      {
+        "id": "ex_card-plan",
+        "title": "Card with an action",
+        "props": {
+          "elevation": "flat"
+        },
+        "slots": {
+          "title": "Invite your team",
+          "body": "Add people who review components.",
+          "actions": "Button: Send invite"
+        }
+      }
+    ]
+  }
+}

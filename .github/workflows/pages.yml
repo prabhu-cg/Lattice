@@ -1,4 +1,4 @@
-name: Verify and deploy to GitHub Pages
+name: Verify and deploy
 on:
   push:
     branches: [main]
@@ -15,8 +15,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
-      BASE_PATH: ${{ vars.BASE_PATH }}
+      # Defaults suit a GitHub Pages project site; repository variables override them.
+      PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
+      BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}
       PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
       PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
       PUBLIC_GITHUB_URL: ${{ vars.PUBLIC_GITHUB_URL }}
@@ -28,12 +29,13 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run verify
-      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - if: vars.DEPLOY_PAGES == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
+        with: { path: website/dist }
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # Off until GitHub Pages is enabled and the DEPLOY_PAGES variable is "true".
+    if: vars.DEPLOY_PAGES == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

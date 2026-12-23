@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "DesignSystem",
+  "id": "dsy_acme-ui",
+  "name": "Acme UI",
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "Example system used to exercise the Lattice model.",
+  "tokenCollectionIds": [
+    "col_acme-core"
+  ],
+  "componentIds": [
+    "cmp_button",
+    "cmp_input",
+    "cmp_card"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lattice:schema:1.0:workspace",
+  "title": "Workspace",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "$ref": "urn:lattice:schema:1.0:common#/$defs/SchemaVersion"
+    },
+    "kind": {
+      "const": "Workspace"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^wsp_[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "updatedAt": {
+      "$ref": "urn:lattice:schema:1.0:common#/$defs/Timestamp"
+    },
+    "designSystemIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^dsy_[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 80
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "id",
+    "name",
+    "revision",
+    "updatedAt",
+    "designSystemIds"
+  ]
+}

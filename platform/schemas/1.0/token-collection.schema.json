@@ -1,0 +1,698 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lattice:schema:1.0:token-collection",
+  "$defs": {
+    "TokenType": {
+      "title": "TokenType",
+      "type": "string",
+      "enum": [
+        "color",
+        "dimension",
+        "duration",
+        "fontFamily",
+        "fontWeight",
+        "cubicBezier",
+        "number",
+        "shadow",
+        "typography",
+        "border"
+      ]
+    },
+    "DimensionValue": {
+      "title": "DimensionValue",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "px",
+            "rem"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ]
+    },
+    "DurationValue": {
+      "title": "DurationValue",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "ms",
+            "s"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ]
+    },
+    "ColorValue": {
+      "title": "ColorValue",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "colorSpace": {
+          "type": "string",
+          "enum": [
+            "srgb",
+            "srgb-linear",
+            "display-p3",
+            "a98-rgb",
+            "prophoto-rgb",
+            "rec2020",
+            "hsl",
+            "hwb",
+            "lab",
+            "lch",
+            "oklab",
+            "oklch",
+            "xyz-d65",
+            "xyz-d50"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "const": "none"
+              }
+            ]
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      },
+      "required": [
+        "colorSpace",
+        "components"
+      ]
+    },
+    "FontFamilyValue": {
+      "title": "FontFamilyValue",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "FontWeightValue": {
+      "title": "FontWeightValue",
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        {
+          "type": "string",
+          "enum": [
+            "thin",
+            "hairline",
+            "extra-light",
+            "ultra-light",
+            "light",
+            "normal",
+            "regular",
+            "book",
+            "medium",
+            "semi-bold",
+            "demi-bold",
+            "bold",
+            "extra-bold",
+            "ultra-bold",
+            "black",
+            "heavy",
+            "extra-black",
+            "ultra-black"
+          ]
+        }
+      ]
+    },
+    "CubicBezierValue": {
+      "title": "CubicBezierValue",
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false,
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "NumberValue": {
+      "title": "NumberValue",
+      "type": "number"
+    },
+    "ShadowValue": {
+      "title": "ShadowValue",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/ColorValue"
+        },
+        "offsetX": {
+          "$ref": "#/$defs/DimensionValue"
+        },
+        "offsetY": {
+          "$ref": "#/$defs/DimensionValue"
+        },
+        "blur": {
+          "$ref": "#/$defs/DimensionValue"
+        },
+        "spread": {
+          "$ref": "#/$defs/DimensionValue"
+        },
+        "inset": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "color",
+        "offsetX",
+        "offsetY",
+        "blur",
+        "spread"
+      ]
+    },
+    "TypographyValue": {
+      "title": "TypographyValue",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fontFamily": {
+          "$ref": "#/$defs/FontFamilyValue"
+        },
+        "fontSize": {
+          "$ref": "#/$defs/DimensionValue"
+        },
+        "fontWeight": {
+          "$ref": "#/$defs/FontWeightValue"
+        },
+        "letterSpacing": {
+          "$ref": "#/$defs/DimensionValue"
+        },
+        "lineHeight": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "fontFamily",
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "lineHeight"
+      ]
+    },
+    "BorderValue": {
+      "title": "BorderValue",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/ColorValue"
+        },
+        "width": {
+          "$ref": "#/$defs/DimensionValue"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "solid",
+            "dashed",
+            "dotted",
+            "double",
+            "groove",
+            "ridge",
+            "outset",
+            "inset"
+          ]
+        }
+      },
+      "required": [
+        "color",
+        "width",
+        "style"
+      ]
+    },
+    "TokenAlias": {
+      "title": "TokenAlias",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^tok_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "ref"
+      ]
+    },
+    "TokenValue": {
+      "title": "TokenValue",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ColorValue"
+        },
+        {
+          "$ref": "#/$defs/DimensionValue"
+        },
+        {
+          "$ref": "#/$defs/DurationValue"
+        },
+        {
+          "$ref": "#/$defs/FontFamilyValue"
+        },
+        {
+          "$ref": "#/$defs/FontWeightValue"
+        },
+        {
+          "$ref": "#/$defs/CubicBezierValue"
+        },
+        {
+          "$ref": "#/$defs/NumberValue"
+        },
+        {
+          "$ref": "#/$defs/ShadowValue"
+        },
+        {
+          "$ref": "#/$defs/TypographyValue"
+        },
+        {
+          "$ref": "#/$defs/BorderValue"
+        },
+        {
+          "$ref": "#/$defs/TokenAlias"
+        }
+      ]
+    },
+    "Token": {
+      "title": "Token",
+      "type": "object",
+      "unevaluatedProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^tok_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?!\\$)[^.{}]+$",
+            "maxLength": 60
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "color",
+            "dimension",
+            "duration",
+            "fontFamily",
+            "fontWeight",
+            "cubicBezier",
+            "number",
+            "shadow",
+            "typography",
+            "border"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "since": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/SemVer"
+        },
+        "deprecated": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/Deprecation"
+        },
+        "values": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "path",
+        "type",
+        "values",
+        "since"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "type": {
+              "const": "color"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/TokenAlias"
+                  },
+                  {
+                    "$ref": "#/$defs/ColorValue"
+                  }
+                ]
+              },
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "dimension"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/TokenAlias"
+                  },
+                  {
+                    "$ref": "#/$defs/DimensionValue"
+                  }
+                ]
+              },
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "duration"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/TokenAlias"
+                  },
+                  {
+                    "$ref": "#/$defs/DurationValue"
+                  }
+                ]
+              },
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "fontFamily"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/TokenAlias"
+                  },
+                  {
+                    "$ref": "#/$defs/FontFamilyValue"
+                  }
+                ]
+              },
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "fontWeight"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/TokenAlias"
+                  },
+                  {
+                    "$ref": "#/$defs/FontWeightValue"
+                  }
+                ]
+              },
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "cubicBezier"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/TokenAlias"
+                  },
+                  {
+                    "$ref": "#/$defs/CubicBezierValue"
+                  }
+                ]
+              },
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "number"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/TokenAlias"
+                  },
+                  {
+                    "$ref": "#/$defs/NumberValue"
+                  }
+                ]
+              },
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "shadow"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/TokenAlias"
+                  },
+                  {
+                    "$ref": "#/$defs/ShadowValue"
+                  }
+                ]
+              },
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "typography"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/TokenAlias"
+                  },
+                  {
+                    "$ref": "#/$defs/TypographyValue"
+                  }
+                ]
+              },
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "border"
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/TokenAlias"
+                  },
+                  {
+                    "$ref": "#/$defs/BorderValue"
+                  }
+                ]
+              },
+              "minProperties": 1
+            }
+          }
+        }
+      ]
+    },
+    "TokenMode": {
+      "title": "TokenMode",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mod_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    }
+  },
+  "title": "TokenCollection",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "$ref": "urn:lattice:schema:1.0:common#/$defs/SchemaVersion"
+    },
+    "kind": {
+      "const": "TokenCollection"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^col_[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "$ref": "urn:lattice:schema:1.0:common#/$defs/SemVer"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "color",
+        "typography",
+        "spacing",
+        "radius",
+        "elevation",
+        "motion",
+        "mixed"
+      ]
+    },
+    "modes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TokenMode"
+      },
+      "minItems": 1
+    },
+    "defaultModeId": {
+      "type": "string",
+      "pattern": "^mod_[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Token"
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "id",
+    "name",
+    "version",
+    "category",
+    "modes",
+    "defaultModeId",
+    "tokens"
+  ]
+}

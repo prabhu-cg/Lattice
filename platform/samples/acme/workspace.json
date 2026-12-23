@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "Workspace",
+  "id": "wsp_acme",
+  "name": "Acme example",
+  "revision": 1,
+  "updatedAt": "2026-12-23T00:00:00Z",
+  "designSystemIds": [
+    "dsy_acme-ui"
+  ]
+}

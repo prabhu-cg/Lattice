@@ -1,37 +1,18 @@
 {
-  "name": "lattice-website",
+  "name": "lattice",
   "private": true,
   "type": "module",
-  "version": "0.1.0",
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "workspaces": ["website", "platform"],
+  "engines": { "node": ">=22.18.0" },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check",
-    "test": "vitest run",
-    "test:site": "node scripts/check-dist.mjs",
-    "verify": "npm run check && npm test && npm run build && npm run test:site",
-    "assets": "node scripts/make-assets.mjs"
-  },
-  "dependencies": {
-    "@astrojs/react": "^7.1.11",
-    "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1",
-    "astro": "^7.5.3",
-    "lucide-react": "^1.96.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
-  "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "typescript": "^5.9.3",
-    "vitest": "^5.1.2"
+    "dev": "npm run dev:website & npm run dev:app; wait",
+    "dev:website": "npm run dev -w website",
+    "dev:app": "npm run dev -w platform",
+    "build": "node scripts/build.mjs",
+    "check": "npm run check -w website -w platform",
+    "test": "npm test -w website -w platform",
+    "validate": "npm run validate -w platform --",
+    "test:site": "npm run test:site -w website",
+    "verify": "npm run check && npm test && npm run validate && npm run build && npm run test:site"
   }
 }

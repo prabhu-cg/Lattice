@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Delegated within the brief's preferences (React, TypeScript, static-site framework): Astro with static prerendering and React components, clean CSS with custom properties, Lucide icons, hand-written SVG. Free-first hosting on Vercel or GitHub Pages. This repository holds the marketing site only, separate from the Lattice product.
+Delegated within the brief's preferences (React, TypeScript, static-site framework): Astro with static prerendering and React components, clean CSS with custom properties, Lucide icons, hand-written SVG. Free-first hosting on Vercel or GitHub Pages. One repository holds both: the marketing site in `website/` and the product app in `platform/`, built into one deployment with the app under `/app/`.
 
 ## Users
 

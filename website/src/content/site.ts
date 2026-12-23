@@ -1,0 +1,25 @@
+const env = import.meta.env;
+
+export const site = {
+  name: 'Lattice',
+  tagline: 'Design Systems, Intelligently Defined.',
+  category: 'Generative Design System Engineering Platform',
+  contactEmail: (env.PUBLIC_CONTACT_EMAIL ?? '').trim(),
+  formEndpoint: (env.PUBLIC_FORM_ENDPOINT ?? '').trim(),
+  /** Address of the app preview. Every link to it is hidden when empty. */
+  appUrl: (env.PUBLIC_APP_URL ?? '').trim(),
+  social: [
+    { label: 'GitHub', href: env.PUBLIC_GITHUB_URL ?? '' },
+    { label: 'LinkedIn', href: env.PUBLIC_LINKEDIN_URL ?? '' },
+    { label: 'X', href: env.PUBLIC_X_URL ?? '' },
+  ].filter((link) => link.href),
+};
+
+export const nav = [
+  { label: 'Platform', href: '/platform' },
+  { label: 'How It Works', href: '/how-it-works' },
+  { label: 'For Designers', href: '/for-designers' },
+  { label: 'For Developers', href: '/for-developers' },
+  { label: 'Roadmap', href: '/roadmap' },
+  { label: 'About', href: '/about' },
+];

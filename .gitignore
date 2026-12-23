@@ -8,4 +8,6 @@ dist/
 .DS_Store
 .impeccable/review/
 .impeccable/shots/
+**/.impeccable/review/
+**/.impeccable/shots/
 .impeccable/config.local.json

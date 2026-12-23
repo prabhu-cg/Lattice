@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lattice:schema:1.0:design-system",
+  "title": "DesignSystem",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "$ref": "urn:lattice:schema:1.0:common#/$defs/SchemaVersion"
+    },
+    "kind": {
+      "const": "DesignSystem"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^dsy_[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "$ref": "urn:lattice:schema:1.0:common#/$defs/SemVer"
+    },
+    "status": {
+      "$ref": "urn:lattice:schema:1.0:common#/$defs/LifecycleStatus"
+    },
+    "description": {
+      "type": "string"
+    },
+    "tokenCollectionIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^col_[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 80
+      },
+      "uniqueItems": true
+    },
+    "componentIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^cmp_[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 80
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "id",
+    "name",
+    "version",
+    "status",
+    "tokenCollectionIds",
+    "componentIds"
+  ]
+}

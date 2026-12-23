@@ -1,0 +1,469 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "Component",
+  "version": "1.0.0",
+  "status": "draft",
+  "id": "cmp_button",
+  "name": "Button",
+  "category": "actions",
+  "description": "Triggers an action.",
+  "metadata": {
+    "createdAt": "2026-12-23T00:00:00Z",
+    "updatedAt": "2026-12-23T00:00:00Z",
+    "tags": [
+      "action"
+    ]
+  },
+  "anatomy": [
+    {
+      "id": "part_button-root",
+      "name": "container",
+      "description": "The pressable surface.",
+      "required": true
+    },
+    {
+      "id": "part_button-leading",
+      "name": "leadingIcon",
+      "description": "Icon before the label.",
+      "required": false,
+      "parentId": "part_button-root"
+    },
+    {
+      "id": "part_button-label",
+      "name": "label",
+      "description": "Text naming the action.",
+      "required": true,
+      "parentId": "part_button-root"
+    },
+    {
+      "id": "part_button-trailing",
+      "name": "trailingIcon",
+      "description": "Icon after the label.",
+      "required": false,
+      "parentId": "part_button-root"
+    }
+  ],
+  "properties": [
+    {
+      "id": "prop_button-variant",
+      "name": "variant",
+      "type": "enum",
+      "required": false,
+      "description": "Visual emphasis.",
+      "since": "1.0.0",
+      "default": "primary",
+      "allowedValues": [
+        {
+          "value": "primary"
+        },
+        {
+          "value": "secondary"
+        },
+        {
+          "value": "ghost"
+        }
+      ]
+    },
+    {
+      "id": "prop_button-size",
+      "name": "size",
+      "type": "enum",
+      "required": false,
+      "description": "Control height.",
+      "since": "1.0.0",
+      "default": "md",
+      "allowedValues": [
+        {
+          "value": "sm"
+        },
+        {
+          "value": "md"
+        },
+        {
+          "value": "lg"
+        }
+      ]
+    },
+    {
+      "id": "prop_button-loading",
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "The action is in progress.",
+      "since": "1.0.0",
+      "default": false
+    },
+    {
+      "id": "prop_button-disabled",
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "The action is unavailable.",
+      "since": "1.0.0",
+      "default": false
+    }
+  ],
+  "variants": [
+    {
+      "id": "var_button-variant",
+      "name": "Emphasis",
+      "propertyId": "prop_button-variant",
+      "since": "1.0.0",
+      "options": [
+        {
+          "value": "primary",
+          "styles": [
+            {
+              "partId": "part_button-root",
+              "property": "background-color",
+              "tokenId": "tok_action-primary"
+            },
+            {
+              "partId": "part_button-label",
+              "property": "color",
+              "tokenId": "tok_action-on-primary"
+            }
+          ]
+        },
+        {
+          "value": "secondary",
+          "styles": [
+            {
+              "partId": "part_button-root",
+              "property": "background-color",
+              "tokenId": "tok_surface"
+            },
+            {
+              "partId": "part_button-root",
+              "property": "border-color",
+              "tokenId": "tok_border-control"
+            },
+            {
+              "partId": "part_button-root",
+              "property": "border-width",
+              "tokenId": "tok_border-width"
+            },
+            {
+              "partId": "part_button-label",
+              "property": "color",
+              "tokenId": "tok_text"
+            }
+          ]
+        },
+        {
+          "value": "ghost",
+          "styles": [
+            {
+              "partId": "part_button-label",
+              "property": "color",
+              "tokenId": "tok_accent-text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "var_button-size",
+      "name": "Size",
+      "propertyId": "prop_button-size",
+      "since": "1.0.0",
+      "options": [
+        {
+          "value": "sm",
+          "styles": [
+            {
+              "partId": "part_button-root",
+              "property": "min-height",
+              "tokenId": "tok_size-sm"
+            }
+          ]
+        },
+        {
+          "value": "md",
+          "styles": [
+            {
+              "partId": "part_button-root",
+              "property": "min-height",
+              "tokenId": "tok_size-md"
+            }
+          ]
+        },
+        {
+          "value": "lg",
+          "styles": [
+            {
+              "partId": "part_button-root",
+              "property": "min-height",
+              "tokenId": "tok_size-lg"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "state_button-default",
+      "name": "default",
+      "description": "Resting.",
+      "trigger": "interaction",
+      "styles": []
+    },
+    {
+      "id": "state_button-hover",
+      "name": "hover",
+      "description": "Pointer over the button.",
+      "trigger": "interaction",
+      "styles": [
+        {
+          "partId": "part_button-root",
+          "property": "background-color",
+          "tokenId": "tok_action-primary-hover"
+        }
+      ]
+    },
+    {
+      "id": "state_button-focus-visible",
+      "name": "focus-visible",
+      "description": "Focused by keyboard.",
+      "trigger": "interaction",
+      "styles": [
+        {
+          "partId": "part_button-root",
+          "property": "outline-color",
+          "tokenId": "tok_focus"
+        },
+        {
+          "partId": "part_button-root",
+          "property": "outline-width",
+          "tokenId": "tok_focus-width"
+        }
+      ]
+    },
+    {
+      "id": "state_button-disabled",
+      "name": "disabled",
+      "description": "Cannot be activated.",
+      "trigger": "property",
+      "styles": [],
+      "propertyId": "prop_button-disabled"
+    },
+    {
+      "id": "state_button-loading",
+      "name": "loading",
+      "description": "Waiting for the action to finish.",
+      "trigger": "property",
+      "styles": [],
+      "propertyId": "prop_button-loading"
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot_button-leading",
+      "name": "leadingIcon",
+      "partId": "part_button-leading",
+      "required": false,
+      "description": "Decorative icon.",
+      "accepts": [
+        "icon"
+      ]
+    },
+    {
+      "id": "slot_button-label",
+      "name": "label",
+      "partId": "part_button-label",
+      "required": true,
+      "description": "Visible label.",
+      "accepts": [
+        "text"
+      ]
+    },
+    {
+      "id": "slot_button-trailing",
+      "name": "trailingIcon",
+      "partId": "part_button-trailing",
+      "required": false,
+      "description": "Decorative icon.",
+      "accepts": [
+        "icon"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "evt_button-press",
+      "name": "press",
+      "description": "The user activates the button.",
+      "payload": [],
+      "suppressedInStateIds": [
+        "state_button-disabled",
+        "state_button-loading"
+      ]
+    }
+  ],
+  "styles": [
+    {
+      "partId": "part_button-root",
+      "property": "border-radius",
+      "tokenId": "tok_radius-control"
+    },
+    {
+      "partId": "part_button-root",
+      "property": "padding-inline",
+      "tokenId": "tok_space-5"
+    },
+    {
+      "partId": "part_button-root",
+      "property": "gap",
+      "tokenId": "tok_space-2"
+    },
+    {
+      "partId": "part_button-label",
+      "property": "font-family",
+      "tokenId": "tok_font-sans"
+    },
+    {
+      "partId": "part_button-label",
+      "property": "font-weight",
+      "tokenId": "tok_weight-strong"
+    },
+    {
+      "partId": "part_button-label",
+      "property": "font-size",
+      "tokenId": "tok_font-size-body"
+    },
+    {
+      "partId": "part_button-root",
+      "property": "transition-duration",
+      "tokenId": "tok_motion-fast"
+    }
+  ],
+  "accessibility": {
+    "id": "a11y_button",
+    "role": "button",
+    "nameSource": "The label slot.",
+    "keyboard": [
+      {
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "action": "Activates the button."
+      }
+    ],
+    "focus": "In the tab order unless disabled.",
+    "requirements": [
+      {
+        "criterion": "WCAG 2.2 2.5.8 Target Size",
+        "description": "At least 24 by 24 CSS pixels."
+      },
+      {
+        "criterion": "WCAG 2.2 2.4.7 Focus Visible",
+        "description": "A visible focus ring on keyboard focus."
+      }
+    ],
+    "contrastPairs": [
+      {
+        "foregroundTokenId": "tok_action-on-primary",
+        "backgroundTokenId": "tok_action-primary",
+        "minRatio": 4.5,
+        "context": "Primary label"
+      },
+      {
+        "foregroundTokenId": "tok_action-on-primary",
+        "backgroundTokenId": "tok_action-primary-hover",
+        "minRatio": 4.5,
+        "context": "Primary label on hover"
+      },
+      {
+        "foregroundTokenId": "tok_text",
+        "backgroundTokenId": "tok_surface",
+        "minRatio": 4.5,
+        "context": "Secondary label"
+      },
+      {
+        "foregroundTokenId": "tok_accent-text",
+        "backgroundTokenId": "tok_surface",
+        "minRatio": 4.5,
+        "context": "Ghost label"
+      }
+    ],
+    "announcements": [
+      {
+        "stateId": "state_button-loading",
+        "politeness": "polite",
+        "message": "Working"
+      }
+    ]
+  },
+  "responsive": [
+    {
+      "maxWidth": 640,
+      "description": "The button fills its container.",
+      "styles": []
+    }
+  ],
+  "implementations": [
+    {
+      "id": "impl_button-react",
+      "framework": "react",
+      "status": "planned",
+      "exportName": "Button",
+      "importPath": "@acme/ui/button"
+    },
+    {
+      "id": "impl_button-vue",
+      "framework": "vue",
+      "status": "planned",
+      "exportName": "AcmeButton",
+      "importPath": "@acme/ui-vue/button"
+    }
+  ],
+  "dependencies": [],
+  "documentation": {
+    "id": "doc_button",
+    "summary": "Use a button to start an action.",
+    "whenToUse": [
+      "Submitting, saving or confirming."
+    ],
+    "whenNotToUse": [
+      "Navigating to another page; use a link."
+    ],
+    "do": [
+      "Name the action, such as \"Save changes\"."
+    ],
+    "dont": [
+      "Do not place two primary buttons in one group."
+    ],
+    "antiPatterns": [
+      {
+        "title": "Disabled with no explanation",
+        "problem": "People cannot tell what to do to enable it.",
+        "instead": "Keep it enabled and explain the problem on activation."
+      }
+    ],
+    "examples": [
+      {
+        "id": "ex_button-save",
+        "title": "Primary action",
+        "props": {
+          "variant": "primary"
+        },
+        "slots": {
+          "label": "Save changes"
+        }
+      },
+      {
+        "id": "ex_button-cancel",
+        "title": "Secondary action",
+        "props": {
+          "variant": "secondary",
+          "size": "sm"
+        },
+        "slots": {
+          "label": "Cancel"
+        }
+      }
+    ]
+  }
+}

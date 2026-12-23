@@ -1,0 +1,1101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lattice:schema:1.0:component",
+  "$defs": {
+    "PropertyValue": {
+      "title": "PropertyValue",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "TokenBinding": {
+      "title": "TokenBinding",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "partId": {
+          "type": "string",
+          "pattern": "^part_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "property": {
+          "type": "string",
+          "enum": [
+            "background-color",
+            "color",
+            "border-color",
+            "outline-color",
+            "padding-inline",
+            "padding-block",
+            "gap",
+            "border-radius",
+            "border-width",
+            "outline-width",
+            "outline-offset",
+            "min-height",
+            "min-width",
+            "width",
+            "font-family",
+            "font-weight",
+            "font-size",
+            "line-height",
+            "typography",
+            "box-shadow",
+            "transition-duration",
+            "transition-timing-function"
+          ]
+        },
+        "tokenId": {
+          "type": "string",
+          "pattern": "^tok_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "partId",
+        "property",
+        "tokenId"
+      ]
+    },
+    "AnatomyPart": {
+      "title": "AnatomyPart",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^part_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "parentId": {
+          "type": "string",
+          "pattern": "^part_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "required"
+      ]
+    },
+    "BooleanProperty": {
+      "title": "BooleanProperty",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^prop_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "since": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/SemVer"
+        },
+        "deprecated": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/Deprecation"
+        },
+        "type": {
+          "const": "boolean"
+        },
+        "default": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "required",
+        "description",
+        "since"
+      ]
+    },
+    "StringProperty": {
+      "title": "StringProperty",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^prop_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "since": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/SemVer"
+        },
+        "deprecated": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/Deprecation"
+        },
+        "type": {
+          "const": "string"
+        },
+        "default": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "required",
+        "description",
+        "since"
+      ]
+    },
+    "NumberProperty": {
+      "title": "NumberProperty",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^prop_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "since": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/SemVer"
+        },
+        "deprecated": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/Deprecation"
+        },
+        "type": {
+          "const": "number"
+        },
+        "default": {
+          "type": "number"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "required",
+        "description",
+        "since"
+      ]
+    },
+    "EnumProperty": {
+      "title": "EnumProperty",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^prop_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "since": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/SemVer"
+        },
+        "deprecated": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/Deprecation"
+        },
+        "type": {
+          "const": "enum"
+        },
+        "default": {
+          "type": "string"
+        },
+        "allowedValues": {
+          "type": "array",
+          "items": {
+            "title": "AllowedValue",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "value"
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "required",
+        "description",
+        "since",
+        "allowedValues"
+      ]
+    },
+    "ComponentProperty": {
+      "title": "ComponentProperty",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BooleanProperty"
+        },
+        {
+          "$ref": "#/$defs/StringProperty"
+        },
+        {
+          "$ref": "#/$defs/NumberProperty"
+        },
+        {
+          "$ref": "#/$defs/EnumProperty"
+        }
+      ]
+    },
+    "ComponentVariant": {
+      "title": "ComponentVariant",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^var_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "propertyId": {
+          "type": "string",
+          "pattern": "^prop_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "title": "VariantOption",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "styles": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/TokenBinding"
+                }
+              }
+            },
+            "required": [
+              "value",
+              "styles"
+            ]
+          },
+          "minItems": 1
+        },
+        "since": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/SemVer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "propertyId",
+        "options",
+        "since"
+      ]
+    },
+    "ComponentState": {
+      "title": "ComponentState",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^state_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "enum": [
+            "default",
+            "hover",
+            "focus-visible",
+            "active",
+            "disabled",
+            "loading",
+            "invalid",
+            "selected",
+            "checked",
+            "expanded",
+            "read-only"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "interaction",
+            "property"
+          ]
+        },
+        "propertyId": {
+          "type": "string",
+          "pattern": "^prop_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "styles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TokenBinding"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "trigger",
+        "styles"
+      ]
+    },
+    "ComponentSlot": {
+      "title": "ComponentSlot",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^slot_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "partId": {
+          "type": "string",
+          "pattern": "^part_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accepts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "text",
+              "icon",
+              "component"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "allowedComponentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^cmp_[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 80
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "partId",
+        "required",
+        "description",
+        "accepts"
+      ]
+    },
+    "ComponentEvent": {
+      "title": "ComponentEvent",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^evt_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9]*$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payload": {
+          "type": "array",
+          "items": {
+            "title": "PayloadField",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "type"
+            ]
+          }
+        },
+        "suppressedInStateIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^state_[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 80
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "payload"
+      ]
+    },
+    "ComponentAccessibility": {
+      "title": "ComponentAccessibility",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^a11y_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nameSource": {
+          "type": "string",
+          "minLength": 1
+        },
+        "keyboard": {
+          "type": "array",
+          "items": {
+            "title": "KeyboardInteraction",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "keys": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "keys",
+              "action"
+            ]
+          }
+        },
+        "focus": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "title": "AccessibilityRequirement",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "criterion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "criterion",
+              "description"
+            ]
+          }
+        },
+        "contrastPairs": {
+          "type": "array",
+          "items": {
+            "title": "ContrastPair",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "foregroundTokenId": {
+                "type": "string",
+                "pattern": "^tok_[a-z0-9]+(-[a-z0-9]+)*$",
+                "maxLength": 80
+              },
+              "backgroundTokenId": {
+                "type": "string",
+                "pattern": "^tok_[a-z0-9]+(-[a-z0-9]+)*$",
+                "maxLength": 80
+              },
+              "minRatio": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 21
+              },
+              "context": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "foregroundTokenId",
+              "backgroundTokenId",
+              "minRatio",
+              "context"
+            ]
+          }
+        },
+        "announcements": {
+          "type": "array",
+          "items": {
+            "title": "Announcement",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "stateId": {
+                "type": "string",
+                "pattern": "^state_[a-z0-9]+(-[a-z0-9]+)*$",
+                "maxLength": 80
+              },
+              "politeness": {
+                "type": "string",
+                "enum": [
+                  "polite",
+                  "assertive"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "stateId",
+              "politeness",
+              "message"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "nameSource",
+        "keyboard",
+        "focus",
+        "requirements",
+        "contrastPairs",
+        "announcements"
+      ]
+    },
+    "ResponsiveRule": {
+      "title": "ResponsiveRule",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxWidth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minWidth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "styles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TokenBinding"
+          }
+        }
+      },
+      "required": [
+        "description",
+        "styles"
+      ]
+    },
+    "ComponentImplementation": {
+      "title": "ComponentImplementation",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^impl_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "framework": {
+          "type": "string",
+          "enum": [
+            "react",
+            "vue",
+            "web-component",
+            "angular"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "planned",
+            "experimental",
+            "available"
+          ]
+        },
+        "exportName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "importPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "propMap": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "framework",
+        "status",
+        "exportName"
+      ]
+    },
+    "ComponentDependency": {
+      "title": "ComponentDependency",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^dep_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "componentId": {
+          "type": "string",
+          "pattern": "^cmp_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "range": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "required",
+            "optional"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "componentId",
+        "range",
+        "kind"
+      ]
+    },
+    "ComponentExample": {
+      "title": "ComponentExample",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ex_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "props": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/PropertyValue"
+          }
+        },
+        "slots": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "props",
+        "slots"
+      ]
+    },
+    "ComponentDocumentation": {
+      "title": "ComponentDocumentation",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^doc_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "whenToUse": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "whenNotToUse": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "do": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "dont": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "antiPatterns": {
+          "type": "array",
+          "items": {
+            "title": "AntiPattern",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "problem": {
+                "type": "string",
+                "minLength": 1
+              },
+              "instead": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "title",
+              "problem",
+              "instead"
+            ]
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComponentExample"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "summary",
+        "whenToUse",
+        "whenNotToUse",
+        "do",
+        "dont",
+        "antiPatterns",
+        "examples"
+      ]
+    }
+  },
+  "title": "Component",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "$ref": "urn:lattice:schema:1.0:common#/$defs/SchemaVersion"
+    },
+    "kind": {
+      "const": "Component"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^cmp_[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$"
+    },
+    "version": {
+      "$ref": "urn:lattice:schema:1.0:common#/$defs/SemVer"
+    },
+    "status": {
+      "$ref": "urn:lattice:schema:1.0:common#/$defs/LifecycleStatus"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "actions",
+        "forms",
+        "layout",
+        "navigation",
+        "feedback",
+        "overlay",
+        "data-display"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "title": "ComponentMetadata",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "createdAt": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/Timestamp"
+        },
+        "updatedAt": {
+          "$ref": "urn:lattice:schema:1.0:common#/$defs/Timestamp"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "createdAt",
+        "updatedAt",
+        "tags"
+      ]
+    },
+    "deprecated": {
+      "$ref": "urn:lattice:schema:1.0:common#/$defs/Deprecation"
+    },
+    "anatomy": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AnatomyPart"
+      },
+      "minItems": 1
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ComponentProperty"
+      }
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ComponentVariant"
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ComponentState"
+      }
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ComponentSlot"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ComponentEvent"
+      }
+    },
+    "styles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TokenBinding"
+      }
+    },
+    "accessibility": {
+      "$ref": "#/$defs/ComponentAccessibility"
+    },
+    "responsive": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ResponsiveRule"
+      }
+    },
+    "implementations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ComponentImplementation"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ComponentDependency"
+      }
+    },
+    "documentation": {
+      "$ref": "#/$defs/ComponentDocumentation"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "id",
+    "name",
+    "version",
+    "status",
+    "category",
+    "description",
+    "metadata",
+    "anatomy",
+    "properties",
+    "variants",
+    "states",
+    "slots",
+    "events",
+    "styles",
+    "accessibility",
+    "responsive",
+    "implementations",
+    "dependencies",
+    "documentation"
+  ]
+}
