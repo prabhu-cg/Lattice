@@ -1,0 +1,65 @@
+/* "Butter" with the Lattice palette. Literal colour values live only in this file. */
+:root {
+  --background: #ffffff;
+  --surface: #faf8f2;
+  --foreground: #292929;
+  --muted-foreground: #686868;
+  --primary: #ebaf20;
+  --primary-hover: #dca114;
+  --primary-soft: #fcf0cc;
+  --primary-foreground: #292929;
+  --primary-text: #7d5a00;
+  --secondary-accent: #f4c94f;
+  --orange: #e97812;
+  --orange-text: #a35000;
+  --accent: #fbf1d5;
+  --muted: #f4f1e6;
+  --border: #e9e7e1;
+  --border-strong: #d5d1c4;
+  --input: #87837a;
+  --rule: #292929;
+  --inverse: #252525;
+  --inverse-foreground: #faf8f2;
+  --inverse-muted: #bdbab1;
+  --inverse-hover: rgb(255 255 255 / 0.08);
+  --success: #146c43;
+  --success-soft: #e3f2ea;
+  --warning: #8a5a00;
+  --warning-soft: #fcf0d2;
+  --destructive: #b3261e;
+  --destructive-soft: #fbe9e7;
+  --code-key: #7d5a00;
+  --code-string: #146c43;
+  --code-value: #a35000;
+  --shadow-overlay: 0 24px 48px -24px rgb(41 41 41 / 0.28);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #1c1c1b;
+  --surface: #252525;
+  --foreground: #f3f1ea;
+  --muted-foreground: #b0ada4;
+  --primary-hover: #f4c94f;
+  --primary-soft: #3b3117;
+  --primary-text: #f4c94f;
+  --orange-text: #ffa152;
+  --accent: #38301b;
+  --muted: #303030;
+  --border: #3a3934;
+  --border-strong: #52504a;
+  --input: #84817a;
+  --rule: #f3f1ea;
+  --inverse: #121211;
+  --success: #6fd3a2;
+  --success-soft: #1d3428;
+  --warning: #f4c94f;
+  --warning-soft: #3b3117;
+  --destructive: #ff9d94;
+  --destructive-soft: #43211e;
+  --code-key: #f4c94f;
+  --code-string: #6fd3a2;
+  --code-value: #ffa152;
+  --shadow-overlay: 0 24px 48px -24px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}

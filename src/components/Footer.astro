@@ -1,0 +1,37 @@
+---
+import { Mark } from './ui/Logo';
+import { nav, site } from '../content/site';
+import { href } from '../lib/url';
+---
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href={href('/')}><Mark />{site.name}</a>
+        <p class="muted" style="margin-top: 0.75rem">{site.tagline}</p>
+      </div>
+      <nav aria-labelledby="f-product">
+        <h2 id="f-product">Product</h2>
+        <ul>{nav.slice(0, 4).map((i) => <li><a href={href(i.href)}>{i.label}</a></li>)}</ul>
+      </nav>
+      <nav aria-labelledby="f-project">
+        <h2 id="f-project">Project</h2>
+        <ul>
+          {nav.slice(4).map((i) => <li><a href={href(i.href)}>{i.label}</a></li>)}
+          <li><a href={href('/early-access')}>Get Early Access</a></li>
+          <li><a href={href('/privacy')}>Privacy</a></li>
+        </ul>
+      </nav>
+      {(site.social.length > 0 || site.contactEmail) && (
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            {site.contactEmail && <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>}
+            {site.social.map((s) => <li><a href={s.href} rel="noopener">{s.label}</a></li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+    <p class="footer__base">© {new Date().getFullYear()} {site.name}. Lattice is not released yet: interface images are concept mockups.</p>
+  </div>
+</footer>

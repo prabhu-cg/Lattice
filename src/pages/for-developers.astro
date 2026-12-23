@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { ButtonLink } from '../components/ui/ButtonLink';
+import { ReleaseBadge } from '../components/ui/Status';
+import { McpConnect, ValidationFlow } from '../components/diagrams/Diagrams';
+import { SpecExplorer } from '../components/product/SpecExplorer';
+import { Code } from '../components/product/Code';
+
+const formats = [
+  ['JSON', 'The canonical component specification', 'v1.0'],
+  ['JSON Schema', 'A contract to validate specifications in your own pipeline', 'v1.0'],
+  ['Markdown', 'Documentation that lives next to your code', 'v1.0'],
+  ['DTCG', 'Tokens in the Design Tokens Community Group format', 'v1.0'],
+  ['CSS', 'Tokens as custom properties', 'v1.0'],
+] as const;
+const integrations = [
+  ['TypeScript and Storybook', 'Connect types and stories to specifications.', 'v1.1'],
+  ['React and Vue adapters', 'Map a specification to its implementation in each framework.', 'v1.1'],
+  ['Local MCP server', 'Let MCP-capable tools on your machine query the system.', 'v1.1'],
+  ['GitHub integration', 'Keep specification versions alongside repository history.', 'v1.5'],
+] as const;
+---
+<Base title="Lattice for developers: component specifications and validation" description="Machine-readable component specifications with properties, events and token references, deterministic validation, standard export formats and planned MCP access.">
+  <PageHero title="A specification you can parse, diff and test" lead="Lattice is being designed so that component knowledge arrives as structured data with types, events and dependencies, not as a screenshot and a paragraph.">
+    <div class="actions">
+      <ButtonLink to="/early-access" arrow>Get Early Access</ButtonLink>
+      <ButtonLink to="/roadmap" variant="outline">See the roadmap</ButtonLink>
+    </div>
+  </PageHero>
+
+  <section class="band band--desk">
+    <div class="wrap">
+      <div class="head"><h2>Read the specification</h2><p>Properties, events, slots and token dependencies, each in a predictable place.</p></div>
+      <SpecExplorer />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split split--even">
+      <div class="head">
+        <h2>Validation that behaves like a test suite</h2>
+        <p>Rules are deterministic: the same specification gives the same result, with a rule name and a path for every issue.</p>
+        <div style="margin-top: 1.5rem">
+          <Code label="Example validation issue" source={'{\n  "rule": "state.announcement",\n  "level": "error",\n  "path": "variants.states.loading",\n  "message": "Loading state has no announcement."\n}'} />
+        </div>
+      </div>
+      <ValidationFlow />
+    </div>
+  </section>
+
+  <section class="band band--desk">
+    <div class="wrap">
+      <div class="head"><h2>Output formats</h2><p>Plain, standard files you can commit.</p></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Format</th><th scope="col">What it carries</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            {formats.map(([f, what, release]) => <tr><th scope="row">{f}</th><td>{what}</td><td><ReleaseBadge release={release} /></td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <div class="head" style="margin-top: 4rem"><h2>Integration and developer workflows</h2></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Integration</th><th scope="col">Purpose</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            {integrations.map(([f, what, release]) => <tr><th scope="row">{f}</th><td>{what}</td><td><ReleaseBadge release={release} /></td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split split--even">
+      <div class="head"><h2>Context for your tools, over MCP</h2><p>An assistant can ask for a component's props or keyboard behaviour and get the specified answer. Compatibility depends on the client supporting MCP.</p></div>
+      <McpConnect />
+    </div>
+  </section>
+  <FinalCta />
+</Base>

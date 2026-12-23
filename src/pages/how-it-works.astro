@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { Checks } from '../components/ui/Checks';
+import { ReleaseBadge } from '../components/ui/Status';
+import { DocOutput, ImportFlow, TokenHierarchy, ValidationFlow } from '../components/diagrams/Diagrams';
+import { IntegrationScreen, SpecScreen } from '../components/product/Screens';
+---
+<Base title="How Lattice works: from new or imported system to distribution" description="The planned Lattice workflow: create or import a design system, define tokens and components, validate and document them, then export and integrate.">
+  <PageHero title="From first token to published system" lead="Two ways in, one path after that. Here is the planned workflow, step by step, using a Button as the example." />
+
+  <section class="band band--desk">
+    <div class="wrap">
+      <div class="head"><h2>Step one: start or import</h2></div>
+      <div class="columns">
+        <div>
+          <h3 class="display">Create</h3>
+          <ReleaseBadge release="v1.0" />
+          <Checks items={['Name the system and choose foundations.', 'Generate a starting token structure.', 'Add your first components.']} />
+        </div>
+        <div>
+          <h3 class="display">Import</h3>
+          <ReleaseBadge release="v1.1" />
+          <Checks items={['Choose token files or structured sources.', 'Review how they map to the model.', 'Resolve what could not be mapped.']} />
+        </div>
+      </div>
+      <div style="margin-top: 3rem"><ImportFlow /></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <article class="zig">
+        <div><h2>Step two: define</h2><p>Set up tokens in layers, then describe each component against them: properties, variants, states, anatomy, events and accessibility requirements.</p></div>
+        <TokenHierarchy />
+      </article>
+      <article class="zig zig--sub">
+        <div><h3>Shaping the component</h3><p>The specification builds up as you work, with a live preview beside it.</p><p class="muted">Concept mockup.</p></div>
+        <SpecScreen />
+      </article>
+      <article class="zig">
+        <div><h2>Step three: validate and document</h2><p>Run the rules. Fix what they point at. A component is ready when nothing is left failing.</p></div>
+        <ValidationFlow />
+      </article>
+      <article class="zig zig--sub">
+        <div><h3>Documenting what passed</h3><p>Documentation and exports come out of the validated specification.</p></div>
+        <DocOutput />
+      </article>
+      <article class="zig">
+        <div><h2>Step four: distribute</h2><p>Export files in V1.0. Integrations, a registry and MCP access follow in later releases, so developers and tools read the same source.</p><p class="muted">Concept mockup.</p></div>
+        <IntegrationScreen />
+      </article>
+    </div>
+  </section>
+  <FinalCta />
+</Base>

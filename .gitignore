@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.vercel/
+.DS_Store
+.impeccable/review/
+.impeccable/shots/
+.impeccable/config.local.json

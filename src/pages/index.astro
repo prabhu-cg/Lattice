@@ -1,0 +1,151 @@
+---
+import { ArrowRight } from 'lucide-react';
+import Base from '../layouts/Base.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { ButtonLink } from '../components/ui/ButtonLink';
+import { Checks } from '../components/ui/Checks';
+import { ReleaseBadge, StatusBadge } from '../components/ui/Status';
+import { HeroStage } from '../components/product/HeroStage';
+import { SpecExplorer } from '../components/product/SpecExplorer';
+import { CapabilityGlyph, McpConnect } from '../components/diagrams/Diagrams';
+import { capabilities, pillars } from '../content/platform';
+import { releases } from '../content/roadmap';
+import { href } from '../lib/url';
+
+const problems = [
+  ['Knowledge is scattered', 'It lives across design files, repositories, wikis and people.'],
+  ['Definitions are inconsistent', 'Each component is described differently, if it is described at all.'],
+  ['Design and code drift apart', 'Two specifications of one component slowly stop agreeing.'],
+  ['Existing systems are hard to import', 'Standardising what you already have means rewriting it by hand.'],
+  ['AI tools lack reliable context', 'Without structured definitions, assistants guess at props, tokens and rules.'],
+  ['Documentation is disconnected', 'Pages are written once and the component keeps changing.'],
+];
+const steps = [
+  ['Start or import', 'Bring in the amber your Button already uses, or choose it fresh.', 'color.amber.500'],
+  ['Define', 'The Button gets named props, slots and states that point at tokens.', 'background: {color.action.primary}'],
+  ['Validate and document', 'A rule catches the loading state that announces nothing.', 'Error: variants.states.loading'],
+  ['Distribute', 'The fixed specification leaves as files others can read.', 'button.schema.json, button.md'],
+];
+---
+<Base title="Lattice: design system engineering with machine-readable specifications" description="Create, import and engineer design systems with machine-readable component specifications, structured documentation and validation. Join early access to Lattice.">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 id="hero-title">Your Design System. <span class="soft">Structured, Connected and Ready to Build.</span></h1>
+      <p class="hero__lead">Create, import and engineer design systems with machine-readable component specifications, structured documentation and validation — all in one platform.</p>
+      <div class="actions actions--center">
+        <ButtonLink to="/platform" arrow>Explore Lattice</ButtonLink>
+        <ButtonLink to="/early-access" variant="outline">Get Early Access</ButtonLink>
+      </div>
+    </div>
+    <HeroStage />
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="head">
+        <h2>Design systems are more than tokens and components.</h2>
+        <p>They are decisions and rules that several disciplines have to share. That is where they tend to break.</p>
+      </div>
+      <ul class="ruled">
+        {problems.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--desk">
+    <div class="wrap">
+      <div class="head head--center">
+        <h2>One structured foundation. Multiple possibilities.</h2>
+        <p>Six things you can do once the system is described in one model.</p>
+      </div>
+      <ul class="columns">
+        {pillars.map((p) => <li><h3 class="display">{p.name}</h3><p>{p.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>How it works</h2>
+        <p>One Button, four steps, the same model from start to finish.</p>
+      </div>
+      <ol class="steps steps--across">
+        {steps.map(([t, d, a]) => <li><h3>{t}</h3><p>{d}</p><code class="artefact">{a}</code></li>)}
+      </ol>
+      <p style="margin-top: 2.5rem"><a class="arrow-link" href={href('/how-it-works')}>Walk through the workflow <ArrowRight size={18} aria-hidden="true" /></a></p>
+    </div>
+  </section>
+
+  <section class="band band--desk">
+    <div class="wrap">
+      <div class="head">
+        <h2>Product capabilities</h2>
+        <p>Lattice is not released yet. None of these is available; each shows the release that delivers it.</p>
+      </div>
+      <ul class="grid-ruled">
+        {capabilities.map((c) => (
+          <li><CapabilityGlyph name={c.glyph} /><h3>{c.name}</h3><p>{c.text}</p><ReleaseBadge release={c.release} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="specifications">
+    <div class="wrap">
+      <div class="head">
+        <h2>Components that machines can read, and people can trust</h2>
+        <p>Lattice turns a component definition into a structured, reusable specification. Choose a part to see it on the component and in the JSON.</p>
+      </div>
+      <SpecExplorer />
+    </div>
+  </section>
+
+  <section class="band band--desk">
+    <div class="wrap columns">
+      <div>
+        <h2>For designers</h2>
+        <Checks items={['Define consistent component behaviour.', 'Organise tokens and foundations.', 'Document component variants and states.', 'Keep design-system knowledge structured.']} />
+        <p style="margin-top: 1.5rem"><a class="arrow-link" href={href('/for-designers')}>Lattice for designers <ArrowRight size={18} aria-hidden="true" /></a></p>
+      </div>
+      <div>
+        <h2>For developers</h2>
+        <Checks items={['Access machine-readable specifications.', 'Understand properties, events and dependencies.', 'Generate structured documentation.', 'Integrate design-system knowledge into development workflows.']} />
+        <p style="margin-top: 1.5rem"><a class="arrow-link" href={href('/for-developers')}>Lattice for developers <ArrowRight size={18} aria-hidden="true" /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split split--even">
+      <div class="head">
+        <h2>Make your design system understandable to AI.</h2>
+        <p>Lattice aims to give AI-powered development tools and agents structured design-system context, so they can read real props, tokens and rules instead of guessing.</p>
+        <p>The planned route is the Model Context Protocol (MCP). The core stays deterministic: AI reads the system, it does not define it.</p>
+      </div>
+      <McpConnect />
+    </div>
+  </section>
+
+  <section class="band band--desk">
+    <div class="wrap">
+      <div class="head">
+        <h2>Roadmap</h2>
+        <p>Four releases, no promised dates.</p>
+      </div>
+      <ol class="columns columns--four">
+        {releases.map((r) => (
+          <li>
+            <h3 class="display">{r.version}</h3>
+            <p style="color: var(--foreground); font-weight: 600">{r.title}</p>
+            <p style="margin-block: 0.35rem 1rem">{r.summary}</p>
+            <StatusBadge status={r.status} />
+          </li>
+        ))}
+      </ol>
+      <p style="margin-top: 2.5rem"><a class="arrow-link" href={href('/roadmap')}>Full roadmap <ArrowRight size={18} aria-hidden="true" /></a></p>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>

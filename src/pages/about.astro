@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+---
+<Base title="About Lattice: why design systems need structure" description="Lattice exists to make design systems more structured, portable, understandable and useful across the whole product-development lifecycle.">
+  <PageHero title="Why Lattice exists" lead="To make design systems more structured, portable, understandable and useful across the entire product-development lifecycle." />
+  <section class="band band--desk">
+    <div class="wrap">
+      <div class="head"><h2>What we hold to</h2></div>
+      <ul class="columns columns--four">
+        <li><h3 class="display">Structured</h3><p>A system is data with relationships. Treating it that way is what makes checking, generating and sharing possible.</p></li>
+        <li><h3 class="display">Portable</h3><p>Standard formats and local-first storage, so your design system remains yours.</p></li>
+        <li><h3 class="display">Understandable</h3><p>One definition that reads well to a designer, a developer and a tool.</p></li>
+        <li><h3 class="display">Useful</h3><p>Knowledge that shows up where work happens: documentation, code and integrations.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <div class="head"><h2>Deterministic first</h2></div>
+      <div class="prose">
+        <p>Lattice is not an AI-first product. Its foundation is a structured, standards-oriented model and rules that give the same answer every time.</p>
+        <p>AI assistance may arrive later as an option. It would work on top of that foundation, and the platform is meant to be fully usable without it.</p>
+        <p>Lattice is not released yet. This site describes what it is intended to do and marks what does not exist yet.</p>
+      </div>
+    </div>
+  </section>
+  <FinalCta />
+</Base>

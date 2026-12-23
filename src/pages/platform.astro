@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { ReleaseBadge } from '../components/ui/Status';
+import { Architecture, DocOutput, ImportFlow, McpConnect, SpecSheet, TokenHierarchy, ValidationFlow } from '../components/diagrams/Diagrams';
+import { SpecScreen } from '../components/product/Screens';
+---
+<Base title="Platform architecture: one canonical design-system model | Lattice" description="How Lattice's modules share one canonical design-system model: foundations, component studio, specification, validation, documentation, import, registry and MCP.">
+  <PageHero title="One canonical model, eight modules around it" lead="Lattice is planned as a set of modules that read and write the same design-system model. Define something once and every module sees it." />
+  <section class="band band--desk">
+    <div class="wrap"><Architecture /></div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <article class="zig">
+        <div><h2>Foundations</h2><ReleaseBadge release="v1.0" /><p>Colour, type, spacing, radius, elevation and motion, held as primitive, semantic and component tokens that reference each other.</p></div>
+        <TokenHierarchy />
+      </article>
+      <article class="zig">
+        <div><h2>Component Studio</h2><ReleaseBadge release="v1.0" /><p>Where a component is shaped: anatomy, properties, variants and states, previewed beside the definition.</p><p class="muted">The image is a concept mockup.</p></div>
+        <SpecScreen />
+      </article>
+      <article class="zig">
+        <div><h2>Specification Engine</h2><ReleaseBadge release="v1.0" /><p>Turns what you define into the canonical, versioned specification that everything else reads.</p></div>
+        <SpecSheet />
+      </article>
+      <article class="zig">
+        <div><h2>Validation Engine</h2><ReleaseBadge release="v1.0" /><p>Deterministic rules check completeness, consistency and accessibility requirements, and report the exact path that fails.</p></div>
+        <ValidationFlow />
+      </article>
+      <article class="zig">
+        <div><h2>Documentation</h2><ReleaseBadge release="v1.0" /><p>Reference pages and exports are generated from the specification instead of written beside it.</p></div>
+        <DocOutput />
+      </article>
+      <article class="zig">
+        <div><h2>Import Engine</h2><ReleaseBadge release="v1.1" /><p>Maps an existing system into the canonical model and lists whatever needs a human decision.</p></div>
+        <ImportFlow />
+      </article>
+      <article class="zig">
+        <div><h2>Registry and Distribution</h2><ReleaseBadge release="v1.5" /><p>A component registry with versions, GitHub integration, hosted documentation and shareable specifications.</p></div>
+        <ul class="ruled">
+          <li><h3>button 0.1.0</h3><p>Publish a validated version that others can depend on.</p></li>
+          <li><h3>Shareable specification</h3><p>A stable reference for a reviewer, a developer or a tool.</p></li>
+          <li><h3>Change history</h3><p>See what changed between two versions of a component.</p></li>
+        </ul>
+      </article>
+      <article class="zig">
+        <div><h2>AI and MCP Integration</h2><ReleaseBadge release="v1.1" /><p>A local MCP server first, then a hosted one in V1.5, so MCP-capable tools can query the system.</p></div>
+        <McpConnect />
+      </article>
+    </div>
+  </section>
+  <FinalCta />
+</Base>

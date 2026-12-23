@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { ButtonLink } from '../components/ui/ButtonLink';
+import { Mark } from '../components/ui/Logo';
+---
+<Base title="Page not found | Lattice" description="The page you asked for does not exist." noindex>
+  <div class="wrap" style="padding-top: 4rem"><Mark size={72} /></div>
+  <PageHero title="That node is not in the lattice" lead="The page may have moved, or the address has a typo.">
+    <div class="actions">
+      <ButtonLink to="/" arrow>Go to the home page</ButtonLink>
+      <ButtonLink to="/platform" variant="outline">Explore the platform</ButtonLink>
+    </div>
+  </PageHero>
+</Base>

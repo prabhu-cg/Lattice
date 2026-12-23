@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { ButtonLink } from '../components/ui/ButtonLink';
+import { ComponentAnatomy, TokenHierarchy } from '../components/diagrams/Diagrams';
+import { DocsScreen } from '../components/product/Screens';
+---
+<Base title="Lattice for designers: tokens, variants and states in one place" description="Define consistent component behaviour, organise design tokens and foundations, and document variants and states in a structured design system.">
+  <PageHero title="Your design decisions, kept intact" lead="Lattice is being designed so that the behaviour you specify is the behaviour that gets documented, checked and built.">
+    <div class="actions"><ButtonLink to="/early-access" arrow>Get Early Access</ButtonLink></div>
+  </PageHero>
+
+  <section class="band band--desk">
+    <div class="wrap">
+      <article class="zig" style="border-top: 0; padding-top: 0">
+        <div><h2>Organise tokens and foundations</h2><p>Layer primitives, semantic roles and component tokens, and see what depends on what before you change it.</p></div>
+        <TokenHierarchy />
+      </article>
+      <article class="zig">
+        <div><h2>Define how a component behaves</h2><p>Name its parts, list its variants and states, and say which are required. A missing focus state becomes a visible gap, not a surprise in review.</p></div>
+        <ComponentAnatomy />
+      </article>
+      <article class="zig">
+        <div><h2>Document it once</h2><p>Variants, states, keyboard behaviour and usage guidance appear on a reference page generated from your definition.</p><p class="muted">Concept mockup.</p></div>
+        <DocsScreen />
+      </article>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="head"><h2>Where it helps</h2><p>Situations the planned product is meant for.</p></div>
+      <ul class="ruled">
+        <li><h3>Starting a system</h3><p>Lay down foundations and a first set of components without inventing your own documentation format.</p></li>
+        <li><h3>Tidying an inherited one</h3><p>Bring definitions into one structure and see which components are incomplete.</p></li>
+        <li><h3>Handing off</h3><p>Give developers a specification with states, slots and tokens named, not a picture to measure.</p></li>
+        <li><h3>Reviewing changes</h3><p>Compare component versions and discuss what actually changed.</p></li>
+      </ul>
+    </div>
+  </section>
+  <FinalCta />
+</Base>

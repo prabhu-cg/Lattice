@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>.ink{fill:#292929}@media (prefers-color-scheme:dark){.ink{fill:#f3f1ea}}</style>
+  <path d="M16 1.5 22.5 8 16 14.5 9.5 8Z" fill="#f4c94f"/>
+  <path d="M8 9.5 14.5 16 8 22.5 1.5 16Z" fill="#ebaf20"/>
+  <path d="M24 9.5 30.5 16 24 22.5 17.5 16Z" fill="#e97812"/>
+  <path class="ink" d="M16 17.5 22.5 24 16 30.5 9.5 24Z"/>
+</svg>

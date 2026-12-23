@@ -1,0 +1,102 @@
+---
+import { ChevronDown } from 'lucide-react';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { Checks } from '../components/ui/Checks';
+import { site } from '../content/site';
+import { interests, limits, roles } from '../lib/form';
+import { href } from '../lib/url';
+
+const mode = site.formEndpoint ? 'endpoint' : site.contactEmail ? 'email' : 'closed';
+const submit = mode === 'email' ? 'Open email draft' : 'Request early access';
+---
+<Base title="Get early access | Lattice" description="Request early access to Lattice, the design system engineering platform for machine-readable component specifications and validation.">
+  <PageHero title="Get early access" lead="Tell us how you work with design systems. It helps decide what to build and whom to invite first." />
+  <section class="band" style="padding-top: 0">
+    <div class="wrap split">
+      <div>
+        <h2 style="font-size: 1.75rem">What to expect</h2>
+        <Checks items={['Lattice is not released; there is nothing to install yet.', 'We will use your details only to contact you about early access.', 'No newsletter you did not ask for, and no resale of details.']} />
+        {site.contactEmail && <p style="margin-top: 1.5rem">Prefer email? Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}
+      </div>
+      <div>
+        {mode === 'email' && <p class="notice" style="margin-bottom: 1.5rem"><strong>Email fallback.</strong> The online form is not connected yet. Submitting opens a draft in your email app addressed to {site.contactEmail}; nothing is sent until you send it.</p>}
+        {mode === 'closed' && (
+          <div class="notice" style="margin-bottom: 1.5rem">
+            <p><strong>Early-access requests are not open yet.</strong> We have not published a way to receive them, so the form below is switched off. <a href={href('/roadmap')}>Read the roadmap</a> and check back.</p>
+            <p class="muted">Placeholder: a contact address will appear here.</p>
+          </div>
+        )}
+        <noscript><p class="notice">This form needs JavaScript. {site.contactEmail && <>You can email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> instead.</>}</p></noscript>
+
+        <form class="form" id="early-access" novalidate data-mode={mode} data-endpoint={site.formEndpoint} data-email={site.contactEmail}>
+          <fieldset disabled={mode === 'closed'}>
+          <legend class="sr-only">Your details</legend>
+          <div class="form__row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" autocomplete="name" required maxlength={limits.name} aria-describedby="name-error" />
+              <p class="error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength={limits.email} aria-describedby="email-error" />
+              <p class="error" id="email-error"></p>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="role">Role</label>
+              <div class="select">
+                <select id="role" name="role" required aria-describedby="role-error">
+                  <option value="">Choose a role</option>
+                  {roles.map((r) => <option>{r}</option>)}
+                </select>
+                <ChevronDown size={18} aria-hidden="true" />
+              </div>
+              <p class="error" id="role-error"></p>
+            </div>
+            <div class="field">
+              <label for="organisation">Organisation <span class="hint">(optional)</span></label>
+              <input id="organisation" name="organisation" autocomplete="organization" maxlength={limits.organisation} aria-describedby="organisation-error" />
+              <p class="error" id="organisation-error"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="interest">Primary interest</label>
+            <div class="select">
+              <select id="interest" name="interest" required aria-describedby="interest-error">
+                <option value="">Choose an interest</option>
+                {interests.map((r) => <option>{r}</option>)}
+              </select>
+              <ChevronDown size={18} aria-hidden="true" />
+            </div>
+            <p class="error" id="interest-error"></p>
+          </div>
+          <div class="field">
+            <label for="message">Message <span class="hint">(optional)</span></label>
+            <textarea id="message" name="message" maxlength={limits.message} aria-describedby="message-error"></textarea>
+            <p class="error" id="message-error"></p>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="field">
+            <div class="check">
+              <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error" />
+              <label for="consent">I agree to be contacted about Lattice early access, as described in the <a href={href('/privacy')}>privacy notice</a>.</label>
+            </div>
+            <p class="error" id="consent-error"></p>
+          </div>
+          </fieldset>
+          <div class="notice" id="form-status" role="status" tabindex="-1" hidden></div>
+          <div><button class="btn btn--primary" type="submit" data-label={submit} disabled={mode === 'closed'}>{submit}</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../scripts/early-access';
+  </script>
+</Base>
