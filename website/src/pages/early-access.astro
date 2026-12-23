@@ -7,7 +7,9 @@ import { site } from '../content/site';
 import { interests, limits, roles } from '../lib/form';
 import { href } from '../lib/url';
 
-const mode = site.formEndpoint ? 'endpoint' : site.contactEmail ? 'email' : 'closed';
+const mode = site.formEndpoint ? 'endpoint' : site.contactEmail ? 'email' : site.issuesUrl ? 'issues' : 'closed';
+// The template asks for nothing personal, because issues are public.
+const newIssue = `${site.issuesUrl}/new?${new URLSearchParams({ title: 'Early access: ', body: 'My role:\n\nWhat I want Lattice to help with:\n\nTools I use today:\n' })}`;
 const submit = mode === 'email' ? 'Open email draft' : 'Request early access';
 ---
 <Base title="Get early access | Lattice" description="Request early access to Lattice, the design system engineering platform for machine-readable component specifications and validation.">
@@ -16,10 +18,22 @@ const submit = mode === 'email' ? 'Open email draft' : 'Request early access';
     <div class="wrap split">
       <div>
         <h2 style="font-size: 1.75rem">What to expect</h2>
-        <Checks items={['Lattice is in early preview; there is no released product to install yet.', 'We will use your details only to contact you about early access.', 'No newsletter you did not ask for, and no resale of details.']} />
+        <Checks items={['Lattice is in early preview; there is no released product to install yet.', ...(mode === 'issues' ? ['Requests are GitHub issues, so anyone can read them.', 'You need a GitHub account to open one.'] : ['We will use your details only to contact you about early access.', 'No newsletter you did not ask for, and no resale of details.'])]} />
         {site.contactEmail && <p style="margin-top: 1.5rem">Prefer email? Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}
       </div>
       <div>
+        {mode === 'issues' ? (
+          <div class="prose">
+            <h2 style="font-size: 1.75rem; margin-top: 0">Ask on GitHub</h2>
+            <p>Open an issue to request early access, report a problem or suggest something. Replies happen on the issue.</p>
+            <p><strong>Issues are public.</strong> Do not include your email address, or anything about your employer or design system that is not already public.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href={newIssue} rel="noopener">Open an issue</a>
+              <a class="btn btn--outline" href={site.issuesUrl} rel="noopener">See existing issues</a>
+            </div>
+          </div>
+        ) : (
+          <>
         {mode === 'email' && <p class="notice" style="margin-bottom: 1.5rem"><strong>Email fallback.</strong> The online form is not connected yet. Submitting opens a draft in your email app addressed to {site.contactEmail}; nothing is sent until you send it.</p>}
         {mode === 'closed' && (
           <div class="notice" style="margin-bottom: 1.5rem">
@@ -93,6 +107,8 @@ const submit = mode === 'email' ? 'Open email draft' : 'Request early access';
           <div class="notice" id="form-status" role="status" tabindex="-1" hidden></div>
           <div><button class="btn btn--primary" type="submit" data-label={submit} disabled={mode === 'closed'}>{submit}</button></div>
         </form>
+          </>
+        )}
       </div>
     </div>
   </section>

@@ -6,6 +6,8 @@ export const site = {
   category: 'Generative Design System Engineering Platform',
   contactEmail: (env.PUBLIC_CONTACT_EMAIL ?? '').trim(),
   formEndpoint: (env.PUBLIC_FORM_ENDPOINT ?? '').trim(),
+  /** Public issue tracker: how to reach us while there is no form or address. */
+  issuesUrl: (env.PUBLIC_ISSUES_URL ?? 'https://github.com/prabhu-cg/Lattice/issues').trim(),
   /** Address of the app preview. Every link to it is hidden when empty. */
   appUrl: (env.PUBLIC_APP_URL ?? '').trim(),
   social: [

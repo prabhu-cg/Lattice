@@ -1,6 +1,7 @@
 import { mailtoHref, validate, type EarlyAccess } from '../lib/form';
 
-const form = document.querySelector<HTMLFormElement>('#early-access')!;
+// There is no form when requests go to the issue tracker.
+const form = document.querySelector<HTMLFormElement>('#early-access') ?? document.createElement('form');
 const status = document.querySelector<HTMLElement>('#form-status')!;
 const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 const fields = ['name', 'email', 'role', 'organisation', 'interest', 'message', 'consent'] as const;

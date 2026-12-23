@@ -22,11 +22,12 @@ import { href } from '../lib/url';
           <li><a href={href('/privacy')}>Privacy</a></li>
         </ul>
       </nav>
-      {(site.social.length > 0 || site.contactEmail) && (
+      {(site.social.length > 0 || site.contactEmail || site.issuesUrl) && (
         <div>
           <h2>Contact</h2>
           <ul>
             {site.contactEmail && <li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>}
+            {site.issuesUrl && <li><a href={site.issuesUrl} rel="noopener">Issues on GitHub</a></li>}
             {site.social.map((s) => <li><a href={s.href} rel="noopener">{s.label}</a></li>)}
           </ul>
         </div>

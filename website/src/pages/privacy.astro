@@ -8,15 +8,26 @@ import { site } from '../content/site';
   <section class="band" style="padding-top: 0">
     <div class="wrap prose">
       <h2>What you send us</h2>
+      {!site.formEndpoint && !site.contactEmail && site.issuesUrl ? (
+        <p>This site collects nothing from you. Requests are made as issues on <a href={site.issuesUrl} rel="noopener">GitHub</a>. An issue is public, and GitHub handles it under its own privacy statement.</p>
+      ) : (
+        <>
       <p>If you request early access we receive your name, work email, role, primary interest and, if you add them, your organisation and message. We use them only to contact you about Lattice early access.</p>
       {site.formEndpoint && <p>The form is delivered by a third-party form service, which processes those details on our behalf.</p>}
+        </>
+      )}
       <h2>What the site stores</h2>
       <p>If you switch the theme, your browser remembers that choice in local storage. It is not sent anywhere. The site sets no cookies and runs no analytics or advertising scripts.</p>
       <p>Our hosting provider may keep standard server logs, such as IP address and requested page.</p>
       <h2>Removal and questions</h2>
       <p>
-        You can ask us to show or delete what you sent.
-        {site.contactEmail ? <>Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</> : 'A contact address will be published here before requests are accepted.'}
+        {site.contactEmail ? (
+          <>You can ask us to show or delete what you sent. Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</>
+        ) : site.issuesUrl ? (
+          <>You can edit or close an issue you opened. To ask for one to be deleted, or to ask a question, comment on it or <a href={`${site.issuesUrl}/new`} rel="noopener">open an issue</a>.</>
+        ) : (
+          'A contact address will be published here before requests are accepted.'
+        )}
       </p>
     </div>
   </section>
