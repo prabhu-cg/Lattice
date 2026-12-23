@@ -13,6 +13,7 @@
     "test": "npm test -w website -w platform",
     "validate": "npm run validate -w platform --",
     "test:site": "npm run test:site -w website",
+    "test:e2e": "npm run test:e2e -w platform",
     "verify": "npm run check && npm test && npm run validate && npm run build && npm run test:site"
   }
 }

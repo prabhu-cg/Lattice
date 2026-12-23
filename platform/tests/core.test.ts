@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { acme } from '../samples/acme/index.ts';
-import { canonicalJsonExporter } from '../src/modules/export/index.ts';
+import { exportProject } from '../src/modules/export/index.ts';
 import { openProject } from '../src/modules/import/index.ts';
 import { migrate } from '../src/modules/specification/index.ts';
 import { contrastRatio, createTokenIndex, resolveToken } from '../src/modules/tokens/index.ts';
@@ -42,25 +42,25 @@ describe('migration', () => {
   const registry = [{ from: '0.9.0', to: '1.0.0', migrate: (d: Record<string, unknown>) => ({ ...d, renamed: d.old }) }];
   it('applies steps without mutating the input', () => {
     const input = { schemaVersion: '0.9.0', old: 1 };
-    const result = migrate(input, registry);
+    const result = migrate(input, registry, '1.0.0');
     expect(result.ok && result.value).toMatchObject({ schemaVersion: '1.0.0', renamed: 1 });
     expect(input.schemaVersion).toBe('0.9.0');
   });
   it.each(['2.0.0', '0.1.0', undefined])('refuses version %s', (schemaVersion) => {
-    expect(migrate({ schemaVersion }, registry).ok).toBe(false);
+    expect(migrate({ schemaVersion }, registry, '1.0.0').ok).toBe(false);
   });
 });
 
 describe('import and export', () => {
   it('round-trips the sample project', () => {
-    const file = canonicalJsonExporter.export(acme);
+    const file = exportProject(acme, 'project', () => '');
     expect(file.ok).toBe(true);
     if (!file.ok) return;
     const reopened = openProject(file.value[0]!.contents);
     expect(reopened.ok && reopened.value.bundle).toEqual(acme);
   });
   it('withholds the bundle when the structure is wrong', () => {
-    const result = openProject('{"schemaVersion":"1.0.0","kind":"Bundle"}');
+    const result = openProject('{"schemaVersion":"1.1.0","kind":"Bundle"}');
     expect(result.ok && result.value.bundle).toBeUndefined();
     expect(result.ok && result.value.report.valid).toBe(false);
   });

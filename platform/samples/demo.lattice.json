@@ -1,0 +1,5048 @@
+{
+  "schemaVersion": "1.1.0",
+  "kind": "Bundle",
+  "workspace": {
+    "schemaVersion": "1.1.0",
+    "kind": "Workspace",
+    "id": "wsp_demo",
+    "name": "Meridian UI (demo)",
+    "description": "A complete example system built from the Lattice templates.",
+    "revision": 1,
+    "updatedAt": "2026-12-23T00:00:00Z",
+    "designSystemIds": [
+      "dsy_meridian"
+    ]
+  },
+  "designSystems": [
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "DesignSystem",
+      "id": "dsy_meridian",
+      "name": "Meridian UI",
+      "version": "1.0.0",
+      "status": "draft",
+      "tokenCollectionIds": [
+        "col_color",
+        "col_typography",
+        "col_spacing",
+        "col_radius",
+        "col_border",
+        "col_elevation",
+        "col_breakpoint",
+        "col_motion"
+      ],
+      "componentIds": [
+        "cmp_button",
+        "cmp_icon-button",
+        "cmp_text-input",
+        "cmp_checkbox",
+        "cmp_radio",
+        "cmp_select",
+        "cmp_badge",
+        "cmp_alert",
+        "cmp_card",
+        "cmp_dialog",
+        "cmp_tabs"
+      ],
+      "cssPrefix": "md"
+    }
+  ],
+  "tokenCollections": [
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "TokenCollection",
+      "id": "col_color",
+      "name": "Colour",
+      "version": "1.0.0",
+      "category": "color",
+      "modes": [
+        {
+          "id": "mod_light",
+          "name": "light"
+        },
+        {
+          "id": "mod_dark",
+          "name": "dark"
+        }
+      ],
+      "defaultModeId": "mod_light",
+      "tokens": [
+        {
+          "id": "tok_color-palette-white",
+          "path": [
+            "color",
+            "palette",
+            "white"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "hex": "#ffffff"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-gray-50",
+          "path": [
+            "color",
+            "palette",
+            "gray-50"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.968627,
+                0.968627,
+                0.972549
+              ],
+              "hex": "#f7f7f8"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-gray-100",
+          "path": [
+            "color",
+            "palette",
+            "gray-100"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.92549,
+                0.92549,
+                0.937255
+              ],
+              "hex": "#ececef"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-gray-300",
+          "path": [
+            "color",
+            "palette",
+            "gray-300"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.768627,
+                0.772549,
+                0.8
+              ],
+              "hex": "#c4c5cc"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-gray-500",
+          "path": [
+            "color",
+            "palette",
+            "gray-500"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.466667,
+                0.47451,
+                0.52549
+              ],
+              "hex": "#777986"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-gray-600",
+          "path": [
+            "color",
+            "palette",
+            "gray-600"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.356863,
+                0.364706,
+                0.419608
+              ],
+              "hex": "#5b5d6b"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-gray-800",
+          "path": [
+            "color",
+            "palette",
+            "gray-800"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.168627,
+                0.176471,
+                0.219608
+              ],
+              "hex": "#2b2d38"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-gray-900",
+          "path": [
+            "color",
+            "palette",
+            "gray-900"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.101961,
+                0.105882,
+                0.133333
+              ],
+              "hex": "#1a1b22"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-gray-950",
+          "path": [
+            "color",
+            "palette",
+            "gray-950"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.066667,
+                0.070588,
+                0.090196
+              ],
+              "hex": "#111217"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-indigo-300",
+          "path": [
+            "color",
+            "palette",
+            "indigo-300"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.662745,
+                0.705882,
+                1
+              ],
+              "hex": "#a9b4ff"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-indigo-400",
+          "path": [
+            "color",
+            "palette",
+            "indigo-400"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.545098,
+                0.596078,
+                0.972549
+              ],
+              "hex": "#8b98f8"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-indigo-600",
+          "path": [
+            "color",
+            "palette",
+            "indigo-600"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.254902,
+                0.321569,
+                0.85098
+              ],
+              "hex": "#4152d9"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-indigo-700",
+          "path": [
+            "color",
+            "palette",
+            "indigo-700"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2,
+                0.254902,
+                0.721569
+              ],
+              "hex": "#3341b8"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-indigo-50",
+          "path": [
+            "color",
+            "palette",
+            "indigo-50"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.933333,
+                0.941176,
+                1
+              ],
+              "hex": "#eef0ff"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-red-300",
+          "path": [
+            "color",
+            "palette",
+            "red-300"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                0.615686,
+                0.580392
+              ],
+              "hex": "#ff9d94"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-red-700",
+          "path": [
+            "color",
+            "palette",
+            "red-700"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.701961,
+                0.14902,
+                0.117647
+              ],
+              "hex": "#b3261e"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-red-50",
+          "path": [
+            "color",
+            "palette",
+            "red-50"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.992157,
+                0.92549,
+                0.917647
+              ],
+              "hex": "#fdecea"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-red-900",
+          "path": [
+            "color",
+            "palette",
+            "red-900"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.262745,
+                0.12549,
+                0.113725
+              ],
+              "hex": "#43201d"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-green-300",
+          "path": [
+            "color",
+            "palette",
+            "green-300"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.498039,
+                0.839216,
+                0.635294
+              ],
+              "hex": "#7fd6a2"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-green-700",
+          "path": [
+            "color",
+            "palette",
+            "green-700"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.113725,
+                0.419608,
+                0.258824
+              ],
+              "hex": "#1d6b42"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-green-50",
+          "path": [
+            "color",
+            "palette",
+            "green-50"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.901961,
+                0.960784,
+                0.92549
+              ],
+              "hex": "#e6f5ec"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-green-900",
+          "path": [
+            "color",
+            "palette",
+            "green-900"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.086275,
+                0.211765,
+                0.14902
+              ],
+              "hex": "#163626"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-amber-300",
+          "path": [
+            "color",
+            "palette",
+            "amber-300"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.956863,
+                0.788235,
+                0.372549
+              ],
+              "hex": "#f4c95f"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-amber-800",
+          "path": [
+            "color",
+            "palette",
+            "amber-800"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.478431,
+                0.321569,
+                0
+              ],
+              "hex": "#7a5200"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-amber-50",
+          "path": [
+            "color",
+            "palette",
+            "amber-50"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.992157,
+                0.952941,
+                0.862745
+              ],
+              "hex": "#fdf3dc"
+            }
+          }
+        },
+        {
+          "id": "tok_color-palette-amber-900",
+          "path": [
+            "color",
+            "palette",
+            "amber-900"
+          ],
+          "type": "color",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "colorSpace": "srgb",
+              "components": [
+                0.239216,
+                0.184314,
+                0.054902
+              ],
+              "hex": "#3d2f0e"
+            }
+          }
+        },
+        {
+          "id": "tok_color-surface-default",
+          "path": [
+            "color",
+            "surface",
+            "default"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-white"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-gray-900"
+            }
+          }
+        },
+        {
+          "id": "tok_color-surface-raised",
+          "path": [
+            "color",
+            "surface",
+            "raised"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-gray-50"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-gray-800"
+            }
+          }
+        },
+        {
+          "id": "tok_color-surface-overlay",
+          "path": [
+            "color",
+            "surface",
+            "overlay"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-white"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-gray-800"
+            }
+          }
+        },
+        {
+          "id": "tok_color-text-default",
+          "path": [
+            "color",
+            "text",
+            "default"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-gray-900"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-gray-50"
+            }
+          }
+        },
+        {
+          "id": "tok_color-text-muted",
+          "path": [
+            "color",
+            "text",
+            "muted"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-gray-600"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-gray-300"
+            }
+          }
+        },
+        {
+          "id": "tok_color-text-accent",
+          "path": [
+            "color",
+            "text",
+            "accent"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-indigo-700"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-indigo-300"
+            }
+          }
+        },
+        {
+          "id": "tok_color-border-subtle",
+          "path": [
+            "color",
+            "border",
+            "subtle"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-gray-100"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-gray-800"
+            }
+          }
+        },
+        {
+          "id": "tok_color-border-control",
+          "path": [
+            "color",
+            "border",
+            "control"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-gray-500"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-gray-500"
+            }
+          }
+        },
+        {
+          "id": "tok_color-action-primary",
+          "path": [
+            "color",
+            "action",
+            "primary"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-indigo-600"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-indigo-400"
+            }
+          }
+        },
+        {
+          "id": "tok_color-action-primary-hover",
+          "path": [
+            "color",
+            "action",
+            "primary-hover"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-indigo-700"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-indigo-300"
+            }
+          }
+        },
+        {
+          "id": "tok_color-action-on-primary",
+          "path": [
+            "color",
+            "action",
+            "on-primary"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-white"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-gray-950"
+            }
+          }
+        },
+        {
+          "id": "tok_color-focus-ring",
+          "path": [
+            "color",
+            "focus",
+            "ring"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-indigo-600"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-indigo-300"
+            }
+          }
+        },
+        {
+          "id": "tok_color-feedback-danger",
+          "path": [
+            "color",
+            "feedback",
+            "danger"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-red-700"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-red-300"
+            }
+          }
+        },
+        {
+          "id": "tok_color-feedback-danger-surface",
+          "path": [
+            "color",
+            "feedback",
+            "danger-surface"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-red-50"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-red-900"
+            }
+          }
+        },
+        {
+          "id": "tok_color-feedback-success",
+          "path": [
+            "color",
+            "feedback",
+            "success"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-green-700"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-green-300"
+            }
+          }
+        },
+        {
+          "id": "tok_color-feedback-success-surface",
+          "path": [
+            "color",
+            "feedback",
+            "success-surface"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-green-50"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-green-900"
+            }
+          }
+        },
+        {
+          "id": "tok_color-feedback-warning",
+          "path": [
+            "color",
+            "feedback",
+            "warning"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-amber-800"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-amber-300"
+            }
+          }
+        },
+        {
+          "id": "tok_color-feedback-warning-surface",
+          "path": [
+            "color",
+            "feedback",
+            "warning-surface"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-amber-50"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-amber-900"
+            }
+          }
+        },
+        {
+          "id": "tok_color-feedback-info-surface",
+          "path": [
+            "color",
+            "feedback",
+            "info-surface"
+          ],
+          "type": "color",
+          "tier": "semantic",
+          "since": "1.0.0",
+          "values": {
+            "mod_light": {
+              "ref": "tok_color-palette-indigo-50"
+            },
+            "mod_dark": {
+              "ref": "tok_color-palette-gray-800"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "TokenCollection",
+      "id": "col_typography",
+      "name": "Typography",
+      "version": "1.0.0",
+      "category": "typography",
+      "modes": [
+        {
+          "id": "mod_typography",
+          "name": "default"
+        }
+      ],
+      "defaultModeId": "mod_typography",
+      "tokens": [
+        {
+          "id": "tok_font-family-sans",
+          "path": [
+            "font",
+            "family",
+            "sans"
+          ],
+          "type": "fontFamily",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_typography": [
+              "system-ui",
+              "Segoe UI",
+              "Arial",
+              "sans-serif"
+            ]
+          }
+        },
+        {
+          "id": "tok_font-family-mono",
+          "path": [
+            "font",
+            "family",
+            "mono"
+          ],
+          "type": "fontFamily",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_typography": [
+              "ui-monospace",
+              "Menlo",
+              "monospace"
+            ]
+          }
+        },
+        {
+          "id": "tok_font-weight-regular",
+          "path": [
+            "font",
+            "weight",
+            "regular"
+          ],
+          "type": "fontWeight",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_typography": 400
+          }
+        },
+        {
+          "id": "tok_font-weight-strong",
+          "path": [
+            "font",
+            "weight",
+            "strong"
+          ],
+          "type": "fontWeight",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_typography": 600
+          }
+        },
+        {
+          "id": "tok_font-size-sm",
+          "path": [
+            "font",
+            "size",
+            "sm"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_typography": {
+              "value": 12,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_font-size-body",
+          "path": [
+            "font",
+            "size",
+            "body"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_typography": {
+              "value": 14,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_font-size-title",
+          "path": [
+            "font",
+            "size",
+            "title"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_typography": {
+              "value": 18,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_font-line-body",
+          "path": [
+            "font",
+            "line",
+            "body"
+          ],
+          "type": "number",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_typography": 1.5
+          }
+        },
+        {
+          "id": "tok_font-style-body",
+          "path": [
+            "font",
+            "style",
+            "body"
+          ],
+          "type": "typography",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_typography": {
+              "fontFamily": [
+                "system-ui",
+                "Arial",
+                "sans-serif"
+              ],
+              "fontSize": {
+                "value": 14,
+                "unit": "px"
+              },
+              "fontWeight": 400,
+              "letterSpacing": {
+                "value": 0,
+                "unit": "px"
+              },
+              "lineHeight": 1.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "TokenCollection",
+      "id": "col_spacing",
+      "name": "Spacing and sizing",
+      "version": "1.0.0",
+      "category": "spacing",
+      "modes": [
+        {
+          "id": "mod_spacing",
+          "name": "default"
+        }
+      ],
+      "defaultModeId": "mod_spacing",
+      "tokens": [
+        {
+          "id": "tok_space-1",
+          "path": [
+            "space",
+            "1"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 4,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_space-2",
+          "path": [
+            "space",
+            "2"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 8,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_space-3",
+          "path": [
+            "space",
+            "3"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 12,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_space-4",
+          "path": [
+            "space",
+            "4"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 16,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_space-5",
+          "path": [
+            "space",
+            "5"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 20,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_space-6",
+          "path": [
+            "space",
+            "6"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 24,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_space-7",
+          "path": [
+            "space",
+            "7"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 32,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_size-control-sm",
+          "path": [
+            "size",
+            "control",
+            "sm"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 32,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_size-control-md",
+          "path": [
+            "size",
+            "control",
+            "md"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 40,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_size-control-lg",
+          "path": [
+            "size",
+            "control",
+            "lg"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 48,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_size-target-min",
+          "path": [
+            "size",
+            "target",
+            "min"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 24,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_size-check",
+          "path": [
+            "size",
+            "check"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 20,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_size-panel-sm",
+          "path": [
+            "size",
+            "panel",
+            "sm"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 240,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_size-panel-md",
+          "path": [
+            "size",
+            "panel",
+            "md"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_spacing": {
+              "value": 360,
+              "unit": "px"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "TokenCollection",
+      "id": "col_radius",
+      "name": "Radius",
+      "version": "1.0.0",
+      "category": "radius",
+      "modes": [
+        {
+          "id": "mod_radius",
+          "name": "default"
+        }
+      ],
+      "defaultModeId": "mod_radius",
+      "tokens": [
+        {
+          "id": "tok_radius-sm",
+          "path": [
+            "radius",
+            "sm"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_radius": {
+              "value": 4,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_radius-md",
+          "path": [
+            "radius",
+            "md"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_radius": {
+              "value": 8,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_radius-lg",
+          "path": [
+            "radius",
+            "lg"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_radius": {
+              "value": 14,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_radius-full",
+          "path": [
+            "radius",
+            "full"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_radius": {
+              "value": 999,
+              "unit": "px"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "TokenCollection",
+      "id": "col_border",
+      "name": "Border",
+      "version": "1.0.0",
+      "category": "border",
+      "modes": [
+        {
+          "id": "mod_border",
+          "name": "default"
+        }
+      ],
+      "defaultModeId": "mod_border",
+      "tokens": [
+        {
+          "id": "tok_border-width-default",
+          "path": [
+            "border",
+            "width",
+            "default"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_border": {
+              "value": 1,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_border-width-focus",
+          "path": [
+            "border",
+            "width",
+            "focus"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_border": {
+              "value": 2,
+              "unit": "px"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "TokenCollection",
+      "id": "col_elevation",
+      "name": "Elevation",
+      "version": "1.0.0",
+      "category": "elevation",
+      "modes": [
+        {
+          "id": "mod_elevation",
+          "name": "default"
+        }
+      ],
+      "defaultModeId": "mod_elevation",
+      "tokens": [
+        {
+          "id": "tok_elevation-raised",
+          "path": [
+            "elevation",
+            "raised"
+          ],
+          "type": "shadow",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_elevation": {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0
+                ],
+                "alpha": 0.12,
+                "hex": "#000000"
+              },
+              "offsetX": {
+                "value": 0,
+                "unit": "px"
+              },
+              "offsetY": {
+                "value": 1,
+                "unit": "px"
+              },
+              "blur": {
+                "value": 3,
+                "unit": "px"
+              },
+              "spread": {
+                "value": 0,
+                "unit": "px"
+              }
+            }
+          }
+        },
+        {
+          "id": "tok_elevation-overlay",
+          "path": [
+            "elevation",
+            "overlay"
+          ],
+          "type": "shadow",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_elevation": {
+              "color": {
+                "colorSpace": "srgb",
+                "components": [
+                  0,
+                  0,
+                  0
+                ],
+                "alpha": 0.24,
+                "hex": "#000000"
+              },
+              "offsetX": {
+                "value": 0,
+                "unit": "px"
+              },
+              "offsetY": {
+                "value": 12,
+                "unit": "px"
+              },
+              "blur": {
+                "value": 32,
+                "unit": "px"
+              },
+              "spread": {
+                "value": 0,
+                "unit": "px"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "TokenCollection",
+      "id": "col_breakpoint",
+      "name": "Breakpoints",
+      "version": "1.0.0",
+      "category": "breakpoint",
+      "modes": [
+        {
+          "id": "mod_breakpoint",
+          "name": "default"
+        }
+      ],
+      "defaultModeId": "mod_breakpoint",
+      "tokens": [
+        {
+          "id": "tok_breakpoint-sm",
+          "path": [
+            "breakpoint",
+            "sm"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_breakpoint": {
+              "value": 640,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_breakpoint-md",
+          "path": [
+            "breakpoint",
+            "md"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_breakpoint": {
+              "value": 900,
+              "unit": "px"
+            }
+          }
+        },
+        {
+          "id": "tok_breakpoint-lg",
+          "path": [
+            "breakpoint",
+            "lg"
+          ],
+          "type": "dimension",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_breakpoint": {
+              "value": 1200,
+              "unit": "px"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "TokenCollection",
+      "id": "col_motion",
+      "name": "Motion",
+      "version": "1.0.0",
+      "category": "motion",
+      "modes": [
+        {
+          "id": "mod_motion",
+          "name": "default"
+        }
+      ],
+      "defaultModeId": "mod_motion",
+      "tokens": [
+        {
+          "id": "tok_motion-duration-fast",
+          "path": [
+            "motion",
+            "duration",
+            "fast"
+          ],
+          "type": "duration",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_motion": {
+              "value": 150,
+              "unit": "ms"
+            }
+          }
+        },
+        {
+          "id": "tok_motion-easing-standard",
+          "path": [
+            "motion",
+            "easing",
+            "standard"
+          ],
+          "type": "cubicBezier",
+          "tier": "global",
+          "since": "1.0.0",
+          "values": {
+            "mod_motion": [
+              0.2,
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "Component",
+      "id": "cmp_button",
+      "name": "Button",
+      "version": "1.0.0",
+      "status": "draft",
+      "category": "actions",
+      "description": "Triggers an action.",
+      "metadata": {
+        "createdAt": "2026-12-23T00:00:00Z",
+        "updatedAt": "2026-12-23T00:00:00Z",
+        "tags": []
+      },
+      "anatomy": [
+        {
+          "id": "part_button-container",
+          "name": "container",
+          "description": "The pressable surface.",
+          "required": true,
+          "layout": "row"
+        },
+        {
+          "id": "part_button-leading-icon",
+          "name": "leadingIcon",
+          "description": "Icon before the label.",
+          "required": false,
+          "parentId": "part_button-container",
+          "element": "icon"
+        },
+        {
+          "id": "part_button-label",
+          "name": "label",
+          "description": "Text naming the action.",
+          "required": true,
+          "parentId": "part_button-container",
+          "element": "text"
+        }
+      ],
+      "properties": [
+        {
+          "id": "prop_button-variant",
+          "name": "variant",
+          "description": "Visual emphasis.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "primary",
+          "type": "enum",
+          "allowedValues": [
+            {
+              "value": "primary"
+            },
+            {
+              "value": "secondary"
+            },
+            {
+              "value": "ghost"
+            }
+          ]
+        },
+        {
+          "id": "prop_button-size",
+          "name": "size",
+          "description": "Control height.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "md",
+          "type": "enum",
+          "allowedValues": [
+            {
+              "value": "sm"
+            },
+            {
+              "value": "md"
+            },
+            {
+              "value": "lg"
+            }
+          ]
+        },
+        {
+          "id": "prop_button-loading",
+          "name": "loading",
+          "description": "The action is in progress.",
+          "required": false,
+          "since": "1.0.0",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "id": "prop_button-disabled",
+          "name": "disabled",
+          "description": "The action is unavailable.",
+          "required": false,
+          "since": "1.0.0",
+          "default": false,
+          "type": "boolean"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_button-variant",
+          "name": "Emphasis",
+          "propertyId": "prop_button-variant",
+          "since": "1.0.0",
+          "options": [
+            {
+              "value": "primary",
+              "styles": [
+                {
+                  "partId": "part_button-container",
+                  "property": "background-color",
+                  "tokenId": "tok_color-action-primary"
+                },
+                {
+                  "partId": "part_button-label",
+                  "property": "color",
+                  "tokenId": "tok_color-action-on-primary"
+                },
+                {
+                  "partId": "part_button-leading-icon",
+                  "property": "color",
+                  "tokenId": "tok_color-action-on-primary"
+                }
+              ]
+            },
+            {
+              "value": "secondary",
+              "styles": [
+                {
+                  "partId": "part_button-container",
+                  "property": "background-color",
+                  "tokenId": "tok_color-surface-default"
+                },
+                {
+                  "partId": "part_button-container",
+                  "property": "border-color",
+                  "tokenId": "tok_color-border-control"
+                },
+                {
+                  "partId": "part_button-container",
+                  "property": "border-width",
+                  "tokenId": "tok_border-width-default"
+                },
+                {
+                  "partId": "part_button-label",
+                  "property": "color",
+                  "tokenId": "tok_color-text-default"
+                }
+              ]
+            },
+            {
+              "value": "ghost",
+              "styles": [
+                {
+                  "partId": "part_button-label",
+                  "property": "color",
+                  "tokenId": "tok_color-text-accent"
+                },
+                {
+                  "partId": "part_button-leading-icon",
+                  "property": "color",
+                  "tokenId": "tok_color-text-accent"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "var_button-size",
+          "name": "Size",
+          "propertyId": "prop_button-size",
+          "since": "1.0.0",
+          "options": [
+            {
+              "value": "sm",
+              "styles": [
+                {
+                  "partId": "part_button-container",
+                  "property": "min-height",
+                  "tokenId": "tok_size-control-sm"
+                }
+              ]
+            },
+            {
+              "value": "md",
+              "styles": [
+                {
+                  "partId": "part_button-container",
+                  "property": "min-height",
+                  "tokenId": "tok_size-control-md"
+                }
+              ]
+            },
+            {
+              "value": "lg",
+              "styles": [
+                {
+                  "partId": "part_button-container",
+                  "property": "min-height",
+                  "tokenId": "tok_size-control-lg"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "states": [
+        {
+          "id": "state_button-default",
+          "name": "default",
+          "description": "Resting.",
+          "trigger": "interaction",
+          "styles": []
+        },
+        {
+          "id": "state_button-hover",
+          "name": "hover",
+          "description": "Pointer over the button.",
+          "trigger": "interaction",
+          "styles": []
+        },
+        {
+          "id": "state_button-focus-visible",
+          "name": "focus-visible",
+          "description": "Focused by keyboard.",
+          "trigger": "interaction",
+          "styles": [
+            {
+              "partId": "part_button-container",
+              "property": "outline-color",
+              "tokenId": "tok_color-focus-ring"
+            },
+            {
+              "partId": "part_button-container",
+              "property": "outline-width",
+              "tokenId": "tok_border-width-focus"
+            }
+          ]
+        },
+        {
+          "id": "state_button-disabled",
+          "name": "disabled",
+          "description": "Cannot be activated.",
+          "trigger": "property",
+          "propertyId": "prop_button-disabled",
+          "styles": []
+        },
+        {
+          "id": "state_button-loading",
+          "name": "loading",
+          "description": "Waiting for the action to finish.",
+          "trigger": "property",
+          "propertyId": "prop_button-loading",
+          "styles": []
+        }
+      ],
+      "slots": [
+        {
+          "id": "slot_button-leading-icon",
+          "name": "leadingIcon",
+          "partId": "part_button-leading-icon",
+          "required": false,
+          "description": "Decorative icon.",
+          "accepts": [
+            "icon"
+          ]
+        },
+        {
+          "id": "slot_button-label",
+          "name": "label",
+          "partId": "part_button-label",
+          "required": true,
+          "description": "Visible label.",
+          "accepts": [
+            "text"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt_button-press",
+          "name": "press",
+          "description": "The user activates the button.",
+          "payload": [],
+          "suppressedInStateIds": [
+            "state_button-disabled",
+            "state_button-loading"
+          ]
+        }
+      ],
+      "styles": [
+        {
+          "partId": "part_button-container",
+          "property": "border-radius",
+          "tokenId": "tok_radius-full"
+        },
+        {
+          "partId": "part_button-container",
+          "property": "padding-inline",
+          "tokenId": "tok_space-5"
+        },
+        {
+          "partId": "part_button-container",
+          "property": "gap",
+          "tokenId": "tok_space-2"
+        },
+        {
+          "partId": "part_button-label",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_button-label",
+          "property": "font-weight",
+          "tokenId": "tok_font-weight-strong"
+        },
+        {
+          "partId": "part_button-label",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_button-container",
+          "property": "transition-duration",
+          "tokenId": "tok_motion-duration-fast"
+        }
+      ],
+      "accessibility": {
+        "id": "a11y_button",
+        "role": "button",
+        "nameSource": "The label.",
+        "focus": "In the tab order unless disabled.",
+        "keyboard": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "Activates the button."
+          }
+        ],
+        "requirements": [
+          {
+            "criterion": "WCAG 2.2 2.5.8 Target Size",
+            "description": "At least 24 by 24 CSS pixels."
+          },
+          {
+            "criterion": "WCAG 2.2 2.4.7 Focus Visible",
+            "description": "A visible focus ring on keyboard focus."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "foregroundTokenId": "tok_color-action-on-primary",
+            "backgroundTokenId": "tok_color-action-primary",
+            "minRatio": 4.5,
+            "context": "Primary label"
+          },
+          {
+            "foregroundTokenId": "tok_color-text-default",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 4.5,
+            "context": "Secondary label"
+          },
+          {
+            "foregroundTokenId": "tok_color-text-accent",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 4.5,
+            "context": "Ghost label"
+          }
+        ],
+        "announcements": [
+          {
+            "stateId": "state_button-loading",
+            "politeness": "polite",
+            "message": "Working"
+          }
+        ]
+      },
+      "responsive": [
+        {
+          "maxWidth": 640,
+          "description": "The button fills its container.",
+          "styles": []
+        }
+      ],
+      "implementations": [],
+      "dependencies": [],
+      "documentation": {
+        "id": "doc_button",
+        "summary": "Use a button to start an action.",
+        "whenToUse": [
+          "Submitting, saving or confirming."
+        ],
+        "whenNotToUse": [
+          "Navigating to another page; use a link."
+        ],
+        "do": [
+          "Name the action, such as \"Save changes\"."
+        ],
+        "dont": [
+          "Do not place two primary buttons in one group."
+        ],
+        "antiPatterns": [
+          {
+            "title": "Disabled with no explanation",
+            "problem": "People cannot tell what to do to enable it.",
+            "instead": "Keep it enabled and explain the problem on activation."
+          }
+        ],
+        "examples": [
+          {
+            "id": "ex_button-1",
+            "title": "Primary action",
+            "props": {
+              "variant": "primary"
+            },
+            "slots": {
+              "label": "Save changes"
+            }
+          },
+          {
+            "id": "ex_button-2",
+            "title": "Secondary action",
+            "props": {
+              "variant": "secondary",
+              "size": "sm"
+            },
+            "slots": {
+              "label": "Cancel"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "Component",
+      "id": "cmp_icon-button",
+      "name": "IconButton",
+      "version": "1.0.0",
+      "status": "draft",
+      "category": "actions",
+      "description": "A button shown as an icon, with a spoken label.",
+      "metadata": {
+        "createdAt": "2026-12-23T00:00:00Z",
+        "updatedAt": "2026-12-23T00:00:00Z",
+        "tags": []
+      },
+      "anatomy": [
+        {
+          "id": "part_icon-button-container",
+          "name": "container",
+          "description": "The pressable surface.",
+          "required": true,
+          "layout": "row"
+        },
+        {
+          "id": "part_icon-button-icon",
+          "name": "icon",
+          "description": "The symbol.",
+          "required": true,
+          "parentId": "part_icon-button-container",
+          "element": "icon"
+        }
+      ],
+      "properties": [
+        {
+          "id": "prop_icon-button-label",
+          "name": "label",
+          "description": "Spoken name of the action.",
+          "required": true,
+          "since": "1.0.0",
+          "type": "string"
+        },
+        {
+          "id": "prop_icon-button-size",
+          "name": "size",
+          "description": "Control size.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "md",
+          "type": "enum",
+          "allowedValues": [
+            {
+              "value": "sm"
+            },
+            {
+              "value": "md"
+            },
+            {
+              "value": "lg"
+            }
+          ]
+        },
+        {
+          "id": "prop_icon-button-disabled",
+          "name": "disabled",
+          "description": "The action is unavailable.",
+          "required": false,
+          "since": "1.0.0",
+          "default": false,
+          "type": "boolean"
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_icon-button-size",
+          "name": "Size",
+          "propertyId": "prop_icon-button-size",
+          "since": "1.0.0",
+          "options": [
+            {
+              "value": "sm",
+              "styles": [
+                {
+                  "partId": "part_icon-button-container",
+                  "property": "min-height",
+                  "tokenId": "tok_size-control-sm"
+                },
+                {
+                  "partId": "part_icon-button-container",
+                  "property": "min-width",
+                  "tokenId": "tok_size-control-sm"
+                }
+              ]
+            },
+            {
+              "value": "md",
+              "styles": [
+                {
+                  "partId": "part_icon-button-container",
+                  "property": "min-height",
+                  "tokenId": "tok_size-control-md"
+                },
+                {
+                  "partId": "part_icon-button-container",
+                  "property": "min-width",
+                  "tokenId": "tok_size-control-md"
+                }
+              ]
+            },
+            {
+              "value": "lg",
+              "styles": [
+                {
+                  "partId": "part_icon-button-container",
+                  "property": "min-height",
+                  "tokenId": "tok_size-control-lg"
+                },
+                {
+                  "partId": "part_icon-button-container",
+                  "property": "min-width",
+                  "tokenId": "tok_size-control-lg"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "states": [
+        {
+          "id": "state_icon-button-default",
+          "name": "default",
+          "description": "Resting.",
+          "trigger": "interaction",
+          "styles": []
+        },
+        {
+          "id": "state_icon-button-hover",
+          "name": "hover",
+          "description": "Pointer over.",
+          "trigger": "interaction",
+          "styles": [
+            {
+              "partId": "part_icon-button-container",
+              "property": "background-color",
+              "tokenId": "tok_color-surface-raised"
+            }
+          ]
+        },
+        {
+          "id": "state_icon-button-focus-visible",
+          "name": "focus-visible",
+          "description": "Focused by keyboard.",
+          "trigger": "interaction",
+          "styles": [
+            {
+              "partId": "part_icon-button-container",
+              "property": "outline-color",
+              "tokenId": "tok_color-focus-ring"
+            },
+            {
+              "partId": "part_icon-button-container",
+              "property": "outline-width",
+              "tokenId": "tok_border-width-focus"
+            }
+          ]
+        },
+        {
+          "id": "state_icon-button-disabled",
+          "name": "disabled",
+          "description": "Cannot be activated.",
+          "trigger": "property",
+          "propertyId": "prop_icon-button-disabled",
+          "styles": []
+        }
+      ],
+      "slots": [
+        {
+          "id": "slot_icon-button-icon",
+          "name": "icon",
+          "partId": "part_icon-button-icon",
+          "required": true,
+          "description": "The symbol.",
+          "accepts": [
+            "icon"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt_icon-button-press",
+          "name": "press",
+          "description": "The user activates the button.",
+          "payload": [],
+          "suppressedInStateIds": [
+            "state_icon-button-disabled"
+          ]
+        }
+      ],
+      "styles": [
+        {
+          "partId": "part_icon-button-container",
+          "property": "border-radius",
+          "tokenId": "tok_radius-full"
+        },
+        {
+          "partId": "part_icon-button-container",
+          "property": "border-color",
+          "tokenId": "tok_color-border-control"
+        },
+        {
+          "partId": "part_icon-button-container",
+          "property": "border-width",
+          "tokenId": "tok_border-width-default"
+        },
+        {
+          "partId": "part_icon-button-container",
+          "property": "background-color",
+          "tokenId": "tok_color-surface-default"
+        },
+        {
+          "partId": "part_icon-button-icon",
+          "property": "color",
+          "tokenId": "tok_color-text-default"
+        }
+      ],
+      "accessibility": {
+        "id": "a11y_icon-button",
+        "role": "button",
+        "nameSource": "The label property, read by assistive technology.",
+        "focus": "In the tab order unless disabled.",
+        "keyboard": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "Activates the button."
+          }
+        ],
+        "requirements": [],
+        "contrastPairs": [
+          {
+            "foregroundTokenId": "tok_color-text-default",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 3,
+            "context": "Icon"
+          }
+        ],
+        "announcements": []
+      },
+      "responsive": [],
+      "implementations": [],
+      "dependencies": [],
+      "documentation": {
+        "id": "doc_icon-button",
+        "summary": "Use for a familiar action where space is tight.",
+        "whenToUse": [
+          "Toolbars and row actions."
+        ],
+        "whenNotToUse": [
+          "The action is unfamiliar; use a labelled button."
+        ],
+        "do": [
+          "Give every icon button a label."
+        ],
+        "dont": [
+          "Do not rely on a tooltip as the name."
+        ],
+        "antiPatterns": [
+          {
+            "title": "Unnamed control",
+            "problem": "Screen readers announce only \"button\".",
+            "instead": "Set the label property."
+          }
+        ],
+        "examples": [
+          {
+            "id": "ex_icon-button-1",
+            "title": "Close",
+            "props": {
+              "label": "Close"
+            },
+            "slots": {
+              "icon": "x"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "Component",
+      "id": "cmp_text-input",
+      "name": "TextInput",
+      "version": "1.0.0",
+      "status": "draft",
+      "category": "forms",
+      "description": "A single-line text field with a label and message.",
+      "metadata": {
+        "createdAt": "2026-12-23T00:00:00Z",
+        "updatedAt": "2026-12-23T00:00:00Z",
+        "tags": []
+      },
+      "anatomy": [
+        {
+          "id": "part_text-input-field",
+          "name": "field",
+          "description": "Wraps label, control and message.",
+          "required": true,
+          "layout": "column"
+        },
+        {
+          "id": "part_text-input-label",
+          "name": "label",
+          "description": "Names the field.",
+          "required": true,
+          "parentId": "part_text-input-field",
+          "element": "text"
+        },
+        {
+          "id": "part_text-input-control",
+          "name": "control",
+          "description": "The text box.",
+          "required": true,
+          "parentId": "part_text-input-field",
+          "element": "input"
+        },
+        {
+          "id": "part_text-input-message",
+          "name": "message",
+          "description": "Hint or error text.",
+          "required": false,
+          "parentId": "part_text-input-field",
+          "element": "text"
+        }
+      ],
+      "properties": [
+        {
+          "id": "prop_text-input-label",
+          "name": "label",
+          "description": "Visible field name.",
+          "required": true,
+          "since": "1.0.0",
+          "type": "string"
+        },
+        {
+          "id": "prop_text-input-value",
+          "name": "value",
+          "description": "Current text.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "",
+          "type": "string"
+        },
+        {
+          "id": "prop_text-input-placeholder",
+          "name": "placeholder",
+          "description": "Example of the expected format.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "",
+          "type": "string"
+        },
+        {
+          "id": "prop_text-input-type",
+          "name": "type",
+          "description": "Kind of text expected.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "text",
+          "type": "enum",
+          "allowedValues": [
+            {
+              "value": "text"
+            },
+            {
+              "value": "email"
+            },
+            {
+              "value": "password"
+            },
+            {
+              "value": "search"
+            }
+          ]
+        },
+        {
+          "id": "prop_text-input-invalid",
+          "name": "invalid",
+          "description": "The value was rejected.",
+          "required": false,
+          "since": "1.0.0",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "id": "prop_text-input-disabled",
+          "name": "disabled",
+          "description": "Not editable.",
+          "required": false,
+          "since": "1.0.0",
+          "default": false,
+          "type": "boolean"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "id": "state_text-input-default",
+          "name": "default",
+          "description": "Resting.",
+          "trigger": "interaction",
+          "styles": []
+        },
+        {
+          "id": "state_text-input-focus-visible",
+          "name": "focus-visible",
+          "description": "Has focus.",
+          "trigger": "interaction",
+          "styles": [
+            {
+              "partId": "part_text-input-control",
+              "property": "outline-color",
+              "tokenId": "tok_color-focus-ring"
+            },
+            {
+              "partId": "part_text-input-control",
+              "property": "outline-width",
+              "tokenId": "tok_border-width-focus"
+            }
+          ]
+        },
+        {
+          "id": "state_text-input-invalid",
+          "name": "invalid",
+          "description": "Value rejected.",
+          "trigger": "property",
+          "propertyId": "prop_text-input-invalid",
+          "styles": [
+            {
+              "partId": "part_text-input-control",
+              "property": "border-color",
+              "tokenId": "tok_color-feedback-danger"
+            },
+            {
+              "partId": "part_text-input-message",
+              "property": "color",
+              "tokenId": "tok_color-feedback-danger"
+            }
+          ]
+        },
+        {
+          "id": "state_text-input-disabled",
+          "name": "disabled",
+          "description": "Not editable.",
+          "trigger": "property",
+          "propertyId": "prop_text-input-disabled",
+          "styles": [
+            {
+              "partId": "part_text-input-control",
+              "property": "background-color",
+              "tokenId": "tok_color-surface-raised"
+            }
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "id": "slot_text-input-message",
+          "name": "message",
+          "partId": "part_text-input-message",
+          "required": false,
+          "description": "Hint or error.",
+          "accepts": [
+            "text"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt_text-input-value-change",
+          "name": "valueChange",
+          "description": "The text changes.",
+          "payload": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "suppressedInStateIds": [
+            "state_text-input-disabled"
+          ]
+        }
+      ],
+      "styles": [
+        {
+          "partId": "part_text-input-field",
+          "property": "gap",
+          "tokenId": "tok_space-1"
+        },
+        {
+          "partId": "part_text-input-label",
+          "property": "color",
+          "tokenId": "tok_color-text-default"
+        },
+        {
+          "partId": "part_text-input-label",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_text-input-label",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_text-input-label",
+          "property": "font-weight",
+          "tokenId": "tok_font-weight-strong"
+        },
+        {
+          "partId": "part_text-input-control",
+          "property": "background-color",
+          "tokenId": "tok_color-surface-default"
+        },
+        {
+          "partId": "part_text-input-control",
+          "property": "border-color",
+          "tokenId": "tok_color-border-control"
+        },
+        {
+          "partId": "part_text-input-control",
+          "property": "border-width",
+          "tokenId": "tok_border-width-default"
+        },
+        {
+          "partId": "part_text-input-control",
+          "property": "border-radius",
+          "tokenId": "tok_radius-md"
+        },
+        {
+          "partId": "part_text-input-control",
+          "property": "color",
+          "tokenId": "tok_color-text-default"
+        },
+        {
+          "partId": "part_text-input-control",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_text-input-control",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_text-input-control",
+          "property": "min-height",
+          "tokenId": "tok_size-control-md"
+        },
+        {
+          "partId": "part_text-input-control",
+          "property": "padding-inline",
+          "tokenId": "tok_space-3"
+        },
+        {
+          "partId": "part_text-input-control",
+          "property": "min-width",
+          "tokenId": "tok_size-panel-sm"
+        },
+        {
+          "partId": "part_text-input-message",
+          "property": "color",
+          "tokenId": "tok_color-text-muted"
+        },
+        {
+          "partId": "part_text-input-message",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_text-input-message",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_text-input-message",
+          "property": "font-size",
+          "tokenId": "tok_font-size-sm"
+        }
+      ],
+      "accessibility": {
+        "id": "a11y_text-input",
+        "role": "textbox",
+        "nameSource": "The label, associated with the control.",
+        "focus": "In the tab order unless disabled.",
+        "keyboard": [
+          {
+            "keys": [
+              "Tab"
+            ],
+            "action": "Moves focus into and out of the field."
+          }
+        ],
+        "requirements": [
+          {
+            "criterion": "WCAG 2.2 3.3.2 Labels or Instructions",
+            "description": "Always show a visible label."
+          },
+          {
+            "criterion": "WCAG 2.2 3.3.1 Error Identification",
+            "description": "Describe errors in text and link them to the control."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "foregroundTokenId": "tok_color-text-default",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 4.5,
+            "context": "Typed text"
+          },
+          {
+            "foregroundTokenId": "tok_color-text-muted",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 4.5,
+            "context": "Hint"
+          },
+          {
+            "foregroundTokenId": "tok_color-feedback-danger",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 4.5,
+            "context": "Error text"
+          },
+          {
+            "foregroundTokenId": "tok_color-border-control",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 3,
+            "context": "Control border"
+          }
+        ],
+        "announcements": [
+          {
+            "stateId": "state_text-input-invalid",
+            "politeness": "assertive",
+            "message": "The error message"
+          }
+        ]
+      },
+      "responsive": [],
+      "implementations": [],
+      "dependencies": [],
+      "documentation": {
+        "id": "doc_text-input",
+        "summary": "Use for short free text.",
+        "whenToUse": [
+          "Names, addresses, search terms."
+        ],
+        "whenNotToUse": [
+          "Long answers; use a text area."
+        ],
+        "do": [
+          "Say what went wrong and how to fix it."
+        ],
+        "dont": [
+          "Do not use the placeholder as the label."
+        ],
+        "antiPatterns": [
+          {
+            "title": "Placeholder as label",
+            "problem": "The name disappears once typing starts.",
+            "instead": "Keep a visible label."
+          }
+        ],
+        "examples": [
+          {
+            "id": "ex_text-input-1",
+            "title": "Email field",
+            "props": {
+              "label": "Work email",
+              "type": "email"
+            },
+            "slots": {
+              "message": "We only use this to contact you."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "Component",
+      "id": "cmp_checkbox",
+      "name": "Checkbox",
+      "version": "1.0.0",
+      "status": "draft",
+      "category": "forms",
+      "description": "Turns one option on or off.",
+      "metadata": {
+        "createdAt": "2026-12-23T00:00:00Z",
+        "updatedAt": "2026-12-23T00:00:00Z",
+        "tags": []
+      },
+      "anatomy": [
+        {
+          "id": "part_checkbox-row",
+          "name": "row",
+          "description": "Box and label.",
+          "required": true,
+          "layout": "row"
+        },
+        {
+          "id": "part_checkbox-box",
+          "name": "box",
+          "description": "The check square.",
+          "required": true,
+          "parentId": "part_checkbox-row",
+          "element": "checkbox"
+        },
+        {
+          "id": "part_checkbox-label",
+          "name": "label",
+          "description": "What is being chosen.",
+          "required": true,
+          "parentId": "part_checkbox-row",
+          "element": "text"
+        }
+      ],
+      "properties": [
+        {
+          "id": "prop_checkbox-label",
+          "name": "label",
+          "description": "Visible option name.",
+          "required": true,
+          "since": "1.0.0",
+          "type": "string"
+        },
+        {
+          "id": "prop_checkbox-checked",
+          "name": "checked",
+          "description": "The option is on.",
+          "required": false,
+          "since": "1.0.0",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "id": "prop_checkbox-disabled",
+          "name": "disabled",
+          "description": "Not changeable.",
+          "required": false,
+          "since": "1.0.0",
+          "default": false,
+          "type": "boolean"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "id": "state_checkbox-default",
+          "name": "default",
+          "description": "Unchecked.",
+          "trigger": "interaction",
+          "styles": []
+        },
+        {
+          "id": "state_checkbox-checked",
+          "name": "checked",
+          "description": "The option is on.",
+          "trigger": "property",
+          "propertyId": "prop_checkbox-checked",
+          "styles": [
+            {
+              "partId": "part_checkbox-box",
+              "property": "background-color",
+              "tokenId": "tok_color-action-primary"
+            },
+            {
+              "partId": "part_checkbox-box",
+              "property": "border-color",
+              "tokenId": "tok_color-action-primary"
+            },
+            {
+              "partId": "part_checkbox-box",
+              "property": "color",
+              "tokenId": "tok_color-action-on-primary"
+            }
+          ]
+        },
+        {
+          "id": "state_checkbox-focus-visible",
+          "name": "focus-visible",
+          "description": "Focused by keyboard.",
+          "trigger": "interaction",
+          "styles": [
+            {
+              "partId": "part_checkbox-box",
+              "property": "outline-color",
+              "tokenId": "tok_color-focus-ring"
+            },
+            {
+              "partId": "part_checkbox-box",
+              "property": "outline-width",
+              "tokenId": "tok_border-width-focus"
+            }
+          ]
+        },
+        {
+          "id": "state_checkbox-disabled",
+          "name": "disabled",
+          "description": "Not changeable.",
+          "trigger": "property",
+          "propertyId": "prop_checkbox-disabled",
+          "styles": []
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "id": "evt_checkbox-checked-change",
+          "name": "checkedChange",
+          "description": "The option is toggled.",
+          "payload": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            }
+          ],
+          "suppressedInStateIds": [
+            "state_checkbox-disabled"
+          ]
+        }
+      ],
+      "styles": [
+        {
+          "partId": "part_checkbox-row",
+          "property": "gap",
+          "tokenId": "tok_space-2"
+        },
+        {
+          "partId": "part_checkbox-row",
+          "property": "min-height",
+          "tokenId": "tok_size-target-min"
+        },
+        {
+          "partId": "part_checkbox-box",
+          "property": "background-color",
+          "tokenId": "tok_color-surface-default"
+        },
+        {
+          "partId": "part_checkbox-box",
+          "property": "border-color",
+          "tokenId": "tok_color-border-control"
+        },
+        {
+          "partId": "part_checkbox-box",
+          "property": "border-width",
+          "tokenId": "tok_border-width-default"
+        },
+        {
+          "partId": "part_checkbox-box",
+          "property": "border-radius",
+          "tokenId": "tok_radius-sm"
+        },
+        {
+          "partId": "part_checkbox-box",
+          "property": "width",
+          "tokenId": "tok_size-check"
+        },
+        {
+          "partId": "part_checkbox-box",
+          "property": "min-height",
+          "tokenId": "tok_size-check"
+        },
+        {
+          "partId": "part_checkbox-label",
+          "property": "color",
+          "tokenId": "tok_color-text-default"
+        },
+        {
+          "partId": "part_checkbox-label",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_checkbox-label",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        }
+      ],
+      "accessibility": {
+        "id": "a11y_checkbox",
+        "role": "checkbox",
+        "nameSource": "The label beside the box.",
+        "focus": "In the tab order unless disabled.",
+        "keyboard": [
+          {
+            "keys": [
+              "Space"
+            ],
+            "action": "Toggles the option."
+          }
+        ],
+        "requirements": [],
+        "contrastPairs": [
+          {
+            "foregroundTokenId": "tok_color-border-control",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 3,
+            "context": "Box edge"
+          },
+          {
+            "foregroundTokenId": "tok_color-action-on-primary",
+            "backgroundTokenId": "tok_color-action-primary",
+            "minRatio": 3,
+            "context": "Tick"
+          }
+        ],
+        "announcements": []
+      },
+      "responsive": [],
+      "implementations": [],
+      "dependencies": [],
+      "documentation": {
+        "id": "doc_checkbox",
+        "summary": "Use for independent choices.",
+        "whenToUse": [
+          "Zero or more options from a short list."
+        ],
+        "whenNotToUse": [
+          "Only one option may be chosen; use radios."
+        ],
+        "do": [
+          "Phrase labels positively."
+        ],
+        "dont": [
+          "Do not apply a change on toggle without saying so."
+        ],
+        "antiPatterns": [
+          {
+            "title": "Negative label",
+            "problem": "\"Do not send email\" is confusing when checked.",
+            "instead": "Ask what the person wants."
+          }
+        ],
+        "examples": [
+          {
+            "id": "ex_checkbox-1",
+            "title": "Consent",
+            "props": {
+              "label": "Send me release notes"
+            },
+            "slots": {}
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "Component",
+      "id": "cmp_radio",
+      "name": "Radio",
+      "version": "1.0.0",
+      "status": "draft",
+      "category": "forms",
+      "description": "One choice within a group.",
+      "metadata": {
+        "createdAt": "2026-12-23T00:00:00Z",
+        "updatedAt": "2026-12-23T00:00:00Z",
+        "tags": []
+      },
+      "anatomy": [
+        {
+          "id": "part_radio-row",
+          "name": "row",
+          "description": "Circle and label.",
+          "required": true,
+          "layout": "row"
+        },
+        {
+          "id": "part_radio-dot",
+          "name": "dot",
+          "description": "The selection circle.",
+          "required": true,
+          "parentId": "part_radio-row",
+          "element": "radio"
+        },
+        {
+          "id": "part_radio-label",
+          "name": "label",
+          "description": "The choice.",
+          "required": true,
+          "parentId": "part_radio-row",
+          "element": "text"
+        }
+      ],
+      "properties": [
+        {
+          "id": "prop_radio-label",
+          "name": "label",
+          "description": "Visible choice.",
+          "required": true,
+          "since": "1.0.0",
+          "type": "string"
+        },
+        {
+          "id": "prop_radio-checked",
+          "name": "checked",
+          "description": "This choice is selected.",
+          "required": false,
+          "since": "1.0.0",
+          "default": false,
+          "type": "boolean"
+        },
+        {
+          "id": "prop_radio-disabled",
+          "name": "disabled",
+          "description": "Not selectable.",
+          "required": false,
+          "since": "1.0.0",
+          "default": false,
+          "type": "boolean"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "id": "state_radio-default",
+          "name": "default",
+          "description": "Not selected.",
+          "trigger": "interaction",
+          "styles": []
+        },
+        {
+          "id": "state_radio-checked",
+          "name": "checked",
+          "description": "Selected.",
+          "trigger": "property",
+          "propertyId": "prop_radio-checked",
+          "styles": [
+            {
+              "partId": "part_radio-dot",
+              "property": "border-color",
+              "tokenId": "tok_color-action-primary"
+            },
+            {
+              "partId": "part_radio-dot",
+              "property": "color",
+              "tokenId": "tok_color-action-primary"
+            }
+          ]
+        },
+        {
+          "id": "state_radio-focus-visible",
+          "name": "focus-visible",
+          "description": "Focused by keyboard.",
+          "trigger": "interaction",
+          "styles": [
+            {
+              "partId": "part_radio-dot",
+              "property": "outline-color",
+              "tokenId": "tok_color-focus-ring"
+            },
+            {
+              "partId": "part_radio-dot",
+              "property": "outline-width",
+              "tokenId": "tok_border-width-focus"
+            }
+          ]
+        },
+        {
+          "id": "state_radio-disabled",
+          "name": "disabled",
+          "description": "Not selectable.",
+          "trigger": "property",
+          "propertyId": "prop_radio-disabled",
+          "styles": []
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "id": "evt_radio-select",
+          "name": "select",
+          "description": "The choice is selected.",
+          "payload": [],
+          "suppressedInStateIds": [
+            "state_radio-disabled"
+          ]
+        }
+      ],
+      "styles": [
+        {
+          "partId": "part_radio-row",
+          "property": "gap",
+          "tokenId": "tok_space-2"
+        },
+        {
+          "partId": "part_radio-row",
+          "property": "min-height",
+          "tokenId": "tok_size-target-min"
+        },
+        {
+          "partId": "part_radio-dot",
+          "property": "background-color",
+          "tokenId": "tok_color-surface-default"
+        },
+        {
+          "partId": "part_radio-dot",
+          "property": "border-color",
+          "tokenId": "tok_color-border-control"
+        },
+        {
+          "partId": "part_radio-dot",
+          "property": "border-width",
+          "tokenId": "tok_border-width-default"
+        },
+        {
+          "partId": "part_radio-dot",
+          "property": "border-radius",
+          "tokenId": "tok_radius-full"
+        },
+        {
+          "partId": "part_radio-dot",
+          "property": "width",
+          "tokenId": "tok_size-check"
+        },
+        {
+          "partId": "part_radio-dot",
+          "property": "min-height",
+          "tokenId": "tok_size-check"
+        },
+        {
+          "partId": "part_radio-label",
+          "property": "color",
+          "tokenId": "tok_color-text-default"
+        },
+        {
+          "partId": "part_radio-label",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_radio-label",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        }
+      ],
+      "accessibility": {
+        "id": "a11y_radio",
+        "role": "radio",
+        "nameSource": "The label beside the circle.",
+        "focus": "The group has one tab stop; arrows move within it.",
+        "keyboard": [
+          {
+            "keys": [
+              "ArrowDown",
+              "ArrowUp"
+            ],
+            "action": "Moves the selection within the group."
+          },
+          {
+            "keys": [
+              "Space"
+            ],
+            "action": "Selects the focused choice."
+          }
+        ],
+        "requirements": [],
+        "contrastPairs": [
+          {
+            "foregroundTokenId": "tok_color-border-control",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 3,
+            "context": "Circle edge"
+          }
+        ],
+        "announcements": []
+      },
+      "responsive": [],
+      "implementations": [],
+      "dependencies": [],
+      "documentation": {
+        "id": "doc_radio",
+        "summary": "Use when exactly one of a few options applies.",
+        "whenToUse": [
+          "Two to five visible options."
+        ],
+        "whenNotToUse": [
+          "Long lists; use a select."
+        ],
+        "do": [
+          "Group radios under a question."
+        ],
+        "dont": [
+          "Do not use a single radio on its own."
+        ],
+        "antiPatterns": [
+          {
+            "title": "Nothing preselected with no way back",
+            "problem": "People cannot clear their answer.",
+            "instead": "Offer a \"None\" choice."
+          }
+        ],
+        "examples": [
+          {
+            "id": "ex_radio-1",
+            "title": "Plan choice",
+            "props": {
+              "label": "Monthly"
+            },
+            "slots": {}
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "Component",
+      "id": "cmp_select",
+      "name": "Select",
+      "version": "1.0.0",
+      "status": "draft",
+      "category": "forms",
+      "description": "Chooses one value from a list.",
+      "metadata": {
+        "createdAt": "2026-12-23T00:00:00Z",
+        "updatedAt": "2026-12-23T00:00:00Z",
+        "tags": []
+      },
+      "anatomy": [
+        {
+          "id": "part_select-field",
+          "name": "field",
+          "description": "Wraps label and control.",
+          "required": true,
+          "layout": "column"
+        },
+        {
+          "id": "part_select-label",
+          "name": "label",
+          "description": "Names the field.",
+          "required": true,
+          "parentId": "part_select-field",
+          "element": "text"
+        },
+        {
+          "id": "part_select-control",
+          "name": "control",
+          "description": "Shows the chosen value.",
+          "required": true,
+          "parentId": "part_select-field",
+          "element": "select"
+        }
+      ],
+      "properties": [
+        {
+          "id": "prop_select-label",
+          "name": "label",
+          "description": "Visible field name.",
+          "required": true,
+          "since": "1.0.0",
+          "type": "string"
+        },
+        {
+          "id": "prop_select-value",
+          "name": "value",
+          "description": "Chosen option.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "India",
+          "type": "string"
+        },
+        {
+          "id": "prop_select-disabled",
+          "name": "disabled",
+          "description": "Not changeable.",
+          "required": false,
+          "since": "1.0.0",
+          "default": false,
+          "type": "boolean"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "id": "state_select-default",
+          "name": "default",
+          "description": "Closed.",
+          "trigger": "interaction",
+          "styles": []
+        },
+        {
+          "id": "state_select-focus-visible",
+          "name": "focus-visible",
+          "description": "Has focus.",
+          "trigger": "interaction",
+          "styles": [
+            {
+              "partId": "part_select-control",
+              "property": "outline-color",
+              "tokenId": "tok_color-focus-ring"
+            },
+            {
+              "partId": "part_select-control",
+              "property": "outline-width",
+              "tokenId": "tok_border-width-focus"
+            }
+          ]
+        },
+        {
+          "id": "state_select-disabled",
+          "name": "disabled",
+          "description": "Not changeable.",
+          "trigger": "property",
+          "propertyId": "prop_select-disabled",
+          "styles": [
+            {
+              "partId": "part_select-control",
+              "property": "background-color",
+              "tokenId": "tok_color-surface-raised"
+            }
+          ]
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "id": "evt_select-value-change",
+          "name": "valueChange",
+          "description": "A new option is chosen.",
+          "payload": [
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "suppressedInStateIds": [
+            "state_select-disabled"
+          ]
+        }
+      ],
+      "styles": [
+        {
+          "partId": "part_select-field",
+          "property": "gap",
+          "tokenId": "tok_space-1"
+        },
+        {
+          "partId": "part_select-label",
+          "property": "color",
+          "tokenId": "tok_color-text-default"
+        },
+        {
+          "partId": "part_select-label",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_select-label",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_select-label",
+          "property": "font-weight",
+          "tokenId": "tok_font-weight-strong"
+        },
+        {
+          "partId": "part_select-control",
+          "property": "background-color",
+          "tokenId": "tok_color-surface-default"
+        },
+        {
+          "partId": "part_select-control",
+          "property": "border-color",
+          "tokenId": "tok_color-border-control"
+        },
+        {
+          "partId": "part_select-control",
+          "property": "border-width",
+          "tokenId": "tok_border-width-default"
+        },
+        {
+          "partId": "part_select-control",
+          "property": "border-radius",
+          "tokenId": "tok_radius-md"
+        },
+        {
+          "partId": "part_select-control",
+          "property": "color",
+          "tokenId": "tok_color-text-default"
+        },
+        {
+          "partId": "part_select-control",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_select-control",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_select-control",
+          "property": "min-height",
+          "tokenId": "tok_size-control-md"
+        },
+        {
+          "partId": "part_select-control",
+          "property": "padding-inline",
+          "tokenId": "tok_space-3"
+        },
+        {
+          "partId": "part_select-control",
+          "property": "min-width",
+          "tokenId": "tok_size-panel-sm"
+        }
+      ],
+      "accessibility": {
+        "id": "a11y_select",
+        "role": "combobox",
+        "nameSource": "The visible label.",
+        "focus": "In the tab order unless disabled.",
+        "keyboard": [
+          {
+            "keys": [
+              "Enter",
+              "Space"
+            ],
+            "action": "Opens the list."
+          },
+          {
+            "keys": [
+              "ArrowDown",
+              "ArrowUp"
+            ],
+            "action": "Moves through options."
+          },
+          {
+            "keys": [
+              "Escape"
+            ],
+            "action": "Closes without choosing."
+          }
+        ],
+        "requirements": [],
+        "contrastPairs": [
+          {
+            "foregroundTokenId": "tok_color-text-default",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 4.5,
+            "context": "Chosen value"
+          },
+          {
+            "foregroundTokenId": "tok_color-border-control",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 3,
+            "context": "Control border"
+          }
+        ],
+        "announcements": []
+      },
+      "responsive": [],
+      "implementations": [],
+      "dependencies": [],
+      "documentation": {
+        "id": "doc_select",
+        "summary": "Use to pick one value from many.",
+        "whenToUse": [
+          "More than five options."
+        ],
+        "whenNotToUse": [
+          "Two or three options; use radios."
+        ],
+        "do": [
+          "Order options predictably."
+        ],
+        "dont": [
+          "Do not submit on change."
+        ],
+        "antiPatterns": [
+          {
+            "title": "Options hidden for a yes or no",
+            "problem": "It adds clicks for a simple choice.",
+            "instead": "Use a checkbox or radios."
+          }
+        ],
+        "examples": [
+          {
+            "id": "ex_select-1",
+            "title": "Country",
+            "props": {
+              "label": "Country"
+            },
+            "slots": {}
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "Component",
+      "id": "cmp_badge",
+      "name": "Badge",
+      "version": "1.0.0",
+      "status": "draft",
+      "category": "data-display",
+      "description": "A short status label.",
+      "metadata": {
+        "createdAt": "2026-12-23T00:00:00Z",
+        "updatedAt": "2026-12-23T00:00:00Z",
+        "tags": []
+      },
+      "anatomy": [
+        {
+          "id": "part_badge-container",
+          "name": "container",
+          "description": "The pill.",
+          "required": true,
+          "layout": "row"
+        },
+        {
+          "id": "part_badge-label",
+          "name": "label",
+          "description": "The status word.",
+          "required": true,
+          "parentId": "part_badge-container",
+          "element": "text"
+        }
+      ],
+      "properties": [
+        {
+          "id": "prop_badge-tone",
+          "name": "tone",
+          "description": "What the status means.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "neutral",
+          "type": "enum",
+          "allowedValues": [
+            {
+              "value": "neutral"
+            },
+            {
+              "value": "success"
+            },
+            {
+              "value": "warning"
+            },
+            {
+              "value": "danger"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_badge-tone",
+          "name": "Tone",
+          "propertyId": "prop_badge-tone",
+          "since": "1.0.0",
+          "options": [
+            {
+              "value": "neutral",
+              "styles": [
+                {
+                  "partId": "part_badge-container",
+                  "property": "background-color",
+                  "tokenId": "tok_color-surface-raised"
+                },
+                {
+                  "partId": "part_badge-label",
+                  "property": "color",
+                  "tokenId": "tok_color-text-default"
+                }
+              ]
+            },
+            {
+              "value": "success",
+              "styles": [
+                {
+                  "partId": "part_badge-container",
+                  "property": "background-color",
+                  "tokenId": "tok_color-feedback-success-surface"
+                },
+                {
+                  "partId": "part_badge-label",
+                  "property": "color",
+                  "tokenId": "tok_color-feedback-success"
+                }
+              ]
+            },
+            {
+              "value": "warning",
+              "styles": [
+                {
+                  "partId": "part_badge-container",
+                  "property": "background-color",
+                  "tokenId": "tok_color-feedback-warning-surface"
+                },
+                {
+                  "partId": "part_badge-label",
+                  "property": "color",
+                  "tokenId": "tok_color-feedback-warning"
+                }
+              ]
+            },
+            {
+              "value": "danger",
+              "styles": [
+                {
+                  "partId": "part_badge-container",
+                  "property": "background-color",
+                  "tokenId": "tok_color-feedback-danger-surface"
+                },
+                {
+                  "partId": "part_badge-label",
+                  "property": "color",
+                  "tokenId": "tok_color-feedback-danger"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "states": [],
+      "slots": [
+        {
+          "id": "slot_badge-label",
+          "name": "label",
+          "partId": "part_badge-label",
+          "required": true,
+          "description": "Status text.",
+          "accepts": [
+            "text"
+          ]
+        }
+      ],
+      "events": [],
+      "styles": [
+        {
+          "partId": "part_badge-container",
+          "property": "border-radius",
+          "tokenId": "tok_radius-full"
+        },
+        {
+          "partId": "part_badge-container",
+          "property": "padding-inline",
+          "tokenId": "tok_space-2"
+        },
+        {
+          "partId": "part_badge-label",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_badge-label",
+          "property": "font-size",
+          "tokenId": "tok_font-size-sm"
+        },
+        {
+          "partId": "part_badge-label",
+          "property": "font-weight",
+          "tokenId": "tok_font-weight-strong"
+        }
+      ],
+      "accessibility": {
+        "id": "a11y_badge",
+        "role": "status",
+        "nameSource": "Its own text.",
+        "focus": "Not focusable.",
+        "keyboard": [],
+        "requirements": [
+          {
+            "criterion": "WCAG 2.2 1.4.1 Use of Color",
+            "description": "The words carry the meaning, not the colour."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "foregroundTokenId": "tok_color-text-default",
+            "backgroundTokenId": "tok_color-surface-raised",
+            "minRatio": 4.5,
+            "context": "Neutral"
+          },
+          {
+            "foregroundTokenId": "tok_color-feedback-success",
+            "backgroundTokenId": "tok_color-feedback-success-surface",
+            "minRatio": 4.5,
+            "context": "Success"
+          },
+          {
+            "foregroundTokenId": "tok_color-feedback-warning",
+            "backgroundTokenId": "tok_color-feedback-warning-surface",
+            "minRatio": 4.5,
+            "context": "Warning"
+          },
+          {
+            "foregroundTokenId": "tok_color-feedback-danger",
+            "backgroundTokenId": "tok_color-feedback-danger-surface",
+            "minRatio": 4.5,
+            "context": "Danger"
+          }
+        ],
+        "announcements": []
+      },
+      "responsive": [],
+      "implementations": [],
+      "dependencies": [],
+      "documentation": {
+        "id": "doc_badge",
+        "summary": "Use to label the state of an item.",
+        "whenToUse": [
+          "Status in lists and headers."
+        ],
+        "whenNotToUse": [
+          "Something the person can press; use a button."
+        ],
+        "do": [
+          "Keep to one or two words."
+        ],
+        "dont": [
+          "Do not use colour as the only signal."
+        ],
+        "antiPatterns": [
+          {
+            "title": "Badge as button",
+            "problem": "It gives no sign that it can be pressed.",
+            "instead": "Use a button."
+          }
+        ],
+        "examples": [
+          {
+            "id": "ex_badge-1",
+            "title": "Success",
+            "props": {
+              "tone": "success"
+            },
+            "slots": {
+              "label": "Published"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "Component",
+      "id": "cmp_alert",
+      "name": "Alert",
+      "version": "1.0.0",
+      "status": "draft",
+      "category": "feedback",
+      "description": "A message that needs attention.",
+      "metadata": {
+        "createdAt": "2026-12-23T00:00:00Z",
+        "updatedAt": "2026-12-23T00:00:00Z",
+        "tags": []
+      },
+      "anatomy": [
+        {
+          "id": "part_alert-container",
+          "name": "container",
+          "description": "The message box.",
+          "required": true,
+          "layout": "column"
+        },
+        {
+          "id": "part_alert-title",
+          "name": "title",
+          "description": "What happened.",
+          "required": true,
+          "parentId": "part_alert-container",
+          "element": "heading"
+        },
+        {
+          "id": "part_alert-message",
+          "name": "message",
+          "description": "What to do next.",
+          "required": false,
+          "parentId": "part_alert-container",
+          "element": "text"
+        }
+      ],
+      "properties": [
+        {
+          "id": "prop_alert-tone",
+          "name": "tone",
+          "description": "Kind of message.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "info",
+          "type": "enum",
+          "allowedValues": [
+            {
+              "value": "info"
+            },
+            {
+              "value": "success"
+            },
+            {
+              "value": "warning"
+            },
+            {
+              "value": "danger"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_alert-tone",
+          "name": "Tone",
+          "propertyId": "prop_alert-tone",
+          "since": "1.0.0",
+          "options": [
+            {
+              "value": "info",
+              "styles": [
+                {
+                  "partId": "part_alert-container",
+                  "property": "background-color",
+                  "tokenId": "tok_color-feedback-info-surface"
+                }
+              ]
+            },
+            {
+              "value": "success",
+              "styles": [
+                {
+                  "partId": "part_alert-container",
+                  "property": "background-color",
+                  "tokenId": "tok_color-feedback-success-surface"
+                }
+              ]
+            },
+            {
+              "value": "warning",
+              "styles": [
+                {
+                  "partId": "part_alert-container",
+                  "property": "background-color",
+                  "tokenId": "tok_color-feedback-warning-surface"
+                }
+              ]
+            },
+            {
+              "value": "danger",
+              "styles": [
+                {
+                  "partId": "part_alert-container",
+                  "property": "background-color",
+                  "tokenId": "tok_color-feedback-danger-surface"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "states": [],
+      "slots": [
+        {
+          "id": "slot_alert-title",
+          "name": "title",
+          "partId": "part_alert-title",
+          "required": true,
+          "description": "Headline.",
+          "accepts": [
+            "text"
+          ]
+        },
+        {
+          "id": "slot_alert-message",
+          "name": "message",
+          "partId": "part_alert-message",
+          "required": false,
+          "description": "Detail.",
+          "accepts": [
+            "text"
+          ]
+        }
+      ],
+      "events": [],
+      "styles": [
+        {
+          "partId": "part_alert-container",
+          "property": "border-radius",
+          "tokenId": "tok_radius-md"
+        },
+        {
+          "partId": "part_alert-container",
+          "property": "padding-inline",
+          "tokenId": "tok_space-4"
+        },
+        {
+          "partId": "part_alert-container",
+          "property": "padding-block",
+          "tokenId": "tok_space-3"
+        },
+        {
+          "partId": "part_alert-container",
+          "property": "gap",
+          "tokenId": "tok_space-1"
+        },
+        {
+          "partId": "part_alert-container",
+          "property": "min-width",
+          "tokenId": "tok_size-panel-md"
+        },
+        {
+          "partId": "part_alert-title",
+          "property": "color",
+          "tokenId": "tok_color-text-default"
+        },
+        {
+          "partId": "part_alert-title",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_alert-title",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_alert-title",
+          "property": "font-weight",
+          "tokenId": "tok_font-weight-strong"
+        },
+        {
+          "partId": "part_alert-message",
+          "property": "color",
+          "tokenId": "tok_color-text-default"
+        },
+        {
+          "partId": "part_alert-message",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_alert-message",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        }
+      ],
+      "accessibility": {
+        "id": "a11y_alert",
+        "role": "alert",
+        "nameSource": "The title.",
+        "focus": "Not focusable.",
+        "keyboard": [],
+        "requirements": [],
+        "contrastPairs": [
+          {
+            "foregroundTokenId": "tok_color-text-default",
+            "backgroundTokenId": "tok_color-feedback-info-surface",
+            "minRatio": 4.5,
+            "context": "Info"
+          },
+          {
+            "foregroundTokenId": "tok_color-text-default",
+            "backgroundTokenId": "tok_color-feedback-success-surface",
+            "minRatio": 4.5,
+            "context": "Success"
+          },
+          {
+            "foregroundTokenId": "tok_color-text-default",
+            "backgroundTokenId": "tok_color-feedback-warning-surface",
+            "minRatio": 4.5,
+            "context": "Warning"
+          },
+          {
+            "foregroundTokenId": "tok_color-text-default",
+            "backgroundTokenId": "tok_color-feedback-danger-surface",
+            "minRatio": 4.5,
+            "context": "Danger"
+          }
+        ],
+        "announcements": []
+      },
+      "responsive": [],
+      "implementations": [],
+      "dependencies": [],
+      "documentation": {
+        "id": "doc_alert",
+        "summary": "Use to report a result or a problem in place.",
+        "whenToUse": [
+          "Errors and confirmations tied to the page."
+        ],
+        "whenNotToUse": [
+          "Messages that should interrupt; use a dialog."
+        ],
+        "do": [
+          "Say what to do next."
+        ],
+        "dont": [
+          "Do not stack several alerts."
+        ],
+        "antiPatterns": [
+          {
+            "title": "Vague failure",
+            "problem": "\"Something went wrong\" gives no way forward.",
+            "instead": "Name the problem and the fix."
+          }
+        ],
+        "examples": [
+          {
+            "id": "ex_alert-1",
+            "title": "Saved",
+            "props": {
+              "tone": "success"
+            },
+            "slots": {
+              "title": "Changes saved",
+              "message": "Your team can see them now."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "Component",
+      "id": "cmp_card",
+      "name": "Card",
+      "version": "1.0.0",
+      "status": "draft",
+      "category": "layout",
+      "description": "Groups related content and actions.",
+      "metadata": {
+        "createdAt": "2026-12-23T00:00:00Z",
+        "updatedAt": "2026-12-23T00:00:00Z",
+        "tags": []
+      },
+      "anatomy": [
+        {
+          "id": "part_card-surface",
+          "name": "surface",
+          "description": "The card.",
+          "required": true,
+          "layout": "column"
+        },
+        {
+          "id": "part_card-title",
+          "name": "title",
+          "description": "Heading.",
+          "required": true,
+          "parentId": "part_card-surface",
+          "element": "heading"
+        },
+        {
+          "id": "part_card-body",
+          "name": "body",
+          "description": "Main content.",
+          "required": true,
+          "parentId": "part_card-surface",
+          "element": "text"
+        },
+        {
+          "id": "part_card-actions",
+          "name": "actions",
+          "description": "Follow-up actions.",
+          "required": false,
+          "parentId": "part_card-surface",
+          "layout": "row"
+        }
+      ],
+      "properties": [
+        {
+          "id": "prop_card-elevation",
+          "name": "elevation",
+          "description": "Whether the card lifts off the page.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "flat",
+          "type": "enum",
+          "allowedValues": [
+            {
+              "value": "flat"
+            },
+            {
+              "value": "raised"
+            }
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": "var_card-elevation",
+          "name": "Elevation",
+          "propertyId": "prop_card-elevation",
+          "since": "1.0.0",
+          "options": [
+            {
+              "value": "flat",
+              "styles": []
+            },
+            {
+              "value": "raised",
+              "styles": [
+                {
+                  "partId": "part_card-surface",
+                  "property": "box-shadow",
+                  "tokenId": "tok_elevation-raised"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "states": [],
+      "slots": [
+        {
+          "id": "slot_card-title",
+          "name": "title",
+          "partId": "part_card-title",
+          "required": true,
+          "description": "Heading.",
+          "accepts": [
+            "text"
+          ]
+        },
+        {
+          "id": "slot_card-body",
+          "name": "body",
+          "partId": "part_card-body",
+          "required": true,
+          "description": "Content.",
+          "accepts": [
+            "text"
+          ]
+        },
+        {
+          "id": "slot_card-actions",
+          "name": "actions",
+          "partId": "part_card-actions",
+          "required": false,
+          "description": "Buttons.",
+          "accepts": [
+            "component"
+          ],
+          "allowedComponentIds": [
+            "cmp_button"
+          ]
+        }
+      ],
+      "events": [],
+      "styles": [
+        {
+          "partId": "part_card-surface",
+          "property": "background-color",
+          "tokenId": "tok_color-surface-raised"
+        },
+        {
+          "partId": "part_card-surface",
+          "property": "border-radius",
+          "tokenId": "tok_radius-lg"
+        },
+        {
+          "partId": "part_card-surface",
+          "property": "padding-inline",
+          "tokenId": "tok_space-5"
+        },
+        {
+          "partId": "part_card-surface",
+          "property": "padding-block",
+          "tokenId": "tok_space-5"
+        },
+        {
+          "partId": "part_card-surface",
+          "property": "gap",
+          "tokenId": "tok_space-3"
+        },
+        {
+          "partId": "part_card-surface",
+          "property": "width",
+          "tokenId": "tok_size-panel-md"
+        },
+        {
+          "partId": "part_card-title",
+          "property": "color",
+          "tokenId": "tok_color-text-default"
+        },
+        {
+          "partId": "part_card-title",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_card-title",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_card-title",
+          "property": "font-size",
+          "tokenId": "tok_font-size-title"
+        },
+        {
+          "partId": "part_card-title",
+          "property": "font-weight",
+          "tokenId": "tok_font-weight-strong"
+        },
+        {
+          "partId": "part_card-body",
+          "property": "color",
+          "tokenId": "tok_color-text-muted"
+        },
+        {
+          "partId": "part_card-body",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_card-body",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_card-actions",
+          "property": "gap",
+          "tokenId": "tok_space-2"
+        }
+      ],
+      "accessibility": {
+        "id": "a11y_card",
+        "role": "group",
+        "nameSource": "The title.",
+        "focus": "Not focusable.",
+        "keyboard": [],
+        "requirements": [],
+        "contrastPairs": [
+          {
+            "foregroundTokenId": "tok_color-text-default",
+            "backgroundTokenId": "tok_color-surface-raised",
+            "minRatio": 4.5,
+            "context": "Title"
+          },
+          {
+            "foregroundTokenId": "tok_color-text-muted",
+            "backgroundTokenId": "tok_color-surface-raised",
+            "minRatio": 4.5,
+            "context": "Body"
+          }
+        ],
+        "announcements": []
+      },
+      "responsive": [
+        {
+          "maxWidth": 640,
+          "description": "Fills the width of the screen.",
+          "styles": [
+            {
+              "partId": "part_card-surface",
+              "property": "padding-inline",
+              "tokenId": "tok_space-4"
+            },
+            {
+              "partId": "part_card-surface",
+              "property": "padding-block",
+              "tokenId": "tok_space-4"
+            }
+          ]
+        }
+      ],
+      "implementations": [],
+      "dependencies": [
+        {
+          "id": "dep_card-button",
+          "componentId": "cmp_button",
+          "range": "^1.0.0",
+          "kind": "required"
+        }
+      ],
+      "documentation": {
+        "id": "doc_card",
+        "summary": "Use to group one subject with its actions.",
+        "whenToUse": [
+          "Collections of similar items."
+        ],
+        "whenNotToUse": [
+          "Framing a single block of page text."
+        ],
+        "do": [
+          "Keep one primary action."
+        ],
+        "dont": [
+          "Do not nest cards."
+        ],
+        "antiPatterns": [
+          {
+            "title": "Card inside card",
+            "problem": "Borders compete and hierarchy is lost.",
+            "instead": "Use spacing and headings."
+          }
+        ],
+        "examples": [
+          {
+            "id": "ex_card-1",
+            "title": "Project summary",
+            "props": {},
+            "slots": {
+              "title": "Release plan",
+              "body": "Three items are waiting for review.",
+              "actions": "Open"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "Component",
+      "id": "cmp_dialog",
+      "name": "Dialog",
+      "version": "1.0.0",
+      "status": "draft",
+      "category": "overlay",
+      "description": "A focused task or decision above the page.",
+      "metadata": {
+        "createdAt": "2026-12-23T00:00:00Z",
+        "updatedAt": "2026-12-23T00:00:00Z",
+        "tags": []
+      },
+      "anatomy": [
+        {
+          "id": "part_dialog-panel",
+          "name": "panel",
+          "description": "The dialog surface.",
+          "required": true,
+          "layout": "column"
+        },
+        {
+          "id": "part_dialog-title",
+          "name": "title",
+          "description": "The question.",
+          "required": true,
+          "parentId": "part_dialog-panel",
+          "element": "heading"
+        },
+        {
+          "id": "part_dialog-body",
+          "name": "body",
+          "description": "Consequences and detail.",
+          "required": true,
+          "parentId": "part_dialog-panel",
+          "element": "text"
+        },
+        {
+          "id": "part_dialog-actions",
+          "name": "actions",
+          "description": "Confirm and cancel.",
+          "required": true,
+          "parentId": "part_dialog-panel",
+          "layout": "row"
+        }
+      ],
+      "properties": [
+        {
+          "id": "prop_dialog-open",
+          "name": "open",
+          "description": "The dialog is showing.",
+          "required": false,
+          "since": "1.0.0",
+          "default": true,
+          "type": "boolean"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "id": "state_dialog-default",
+          "name": "default",
+          "description": "Open.",
+          "trigger": "interaction",
+          "styles": []
+        },
+        {
+          "id": "state_dialog-focus-visible",
+          "name": "focus-visible",
+          "description": "Focused on open.",
+          "trigger": "interaction",
+          "styles": [
+            {
+              "partId": "part_dialog-panel",
+              "property": "outline-color",
+              "tokenId": "tok_color-focus-ring"
+            },
+            {
+              "partId": "part_dialog-panel",
+              "property": "outline-width",
+              "tokenId": "tok_border-width-focus"
+            }
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "id": "slot_dialog-title",
+          "name": "title",
+          "partId": "part_dialog-title",
+          "required": true,
+          "description": "Heading.",
+          "accepts": [
+            "text"
+          ]
+        },
+        {
+          "id": "slot_dialog-body",
+          "name": "body",
+          "partId": "part_dialog-body",
+          "required": true,
+          "description": "Content.",
+          "accepts": [
+            "text"
+          ]
+        },
+        {
+          "id": "slot_dialog-actions",
+          "name": "actions",
+          "partId": "part_dialog-actions",
+          "required": true,
+          "description": "Buttons.",
+          "accepts": [
+            "component"
+          ],
+          "allowedComponentIds": [
+            "cmp_button"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt_dialog-dismiss",
+          "name": "dismiss",
+          "description": "The person closes the dialog without confirming.",
+          "payload": []
+        }
+      ],
+      "styles": [
+        {
+          "partId": "part_dialog-panel",
+          "property": "background-color",
+          "tokenId": "tok_color-surface-overlay"
+        },
+        {
+          "partId": "part_dialog-panel",
+          "property": "border-radius",
+          "tokenId": "tok_radius-lg"
+        },
+        {
+          "partId": "part_dialog-panel",
+          "property": "padding-inline",
+          "tokenId": "tok_space-6"
+        },
+        {
+          "partId": "part_dialog-panel",
+          "property": "padding-block",
+          "tokenId": "tok_space-6"
+        },
+        {
+          "partId": "part_dialog-panel",
+          "property": "gap",
+          "tokenId": "tok_space-4"
+        },
+        {
+          "partId": "part_dialog-panel",
+          "property": "width",
+          "tokenId": "tok_size-panel-md"
+        },
+        {
+          "partId": "part_dialog-panel",
+          "property": "box-shadow",
+          "tokenId": "tok_elevation-overlay"
+        },
+        {
+          "partId": "part_dialog-title",
+          "property": "color",
+          "tokenId": "tok_color-text-default"
+        },
+        {
+          "partId": "part_dialog-title",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_dialog-title",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_dialog-title",
+          "property": "font-size",
+          "tokenId": "tok_font-size-title"
+        },
+        {
+          "partId": "part_dialog-title",
+          "property": "font-weight",
+          "tokenId": "tok_font-weight-strong"
+        },
+        {
+          "partId": "part_dialog-body",
+          "property": "color",
+          "tokenId": "tok_color-text-muted"
+        },
+        {
+          "partId": "part_dialog-body",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_dialog-body",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_dialog-actions",
+          "property": "gap",
+          "tokenId": "tok_space-2"
+        }
+      ],
+      "accessibility": {
+        "id": "a11y_dialog",
+        "role": "dialog",
+        "nameSource": "The title.",
+        "focus": "Focus moves inside, is trapped, and returns to the trigger on close.",
+        "keyboard": [
+          {
+            "keys": [
+              "Escape"
+            ],
+            "action": "Closes the dialog."
+          },
+          {
+            "keys": [
+              "Tab"
+            ],
+            "action": "Cycles focus inside the dialog."
+          }
+        ],
+        "requirements": [
+          {
+            "criterion": "WCAG 2.2 2.4.3 Focus Order",
+            "description": "Return focus to where the person was."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "foregroundTokenId": "tok_color-text-default",
+            "backgroundTokenId": "tok_color-surface-overlay",
+            "minRatio": 4.5,
+            "context": "Title"
+          },
+          {
+            "foregroundTokenId": "tok_color-text-muted",
+            "backgroundTokenId": "tok_color-surface-overlay",
+            "minRatio": 4.5,
+            "context": "Body"
+          }
+        ],
+        "announcements": []
+      },
+      "responsive": [],
+      "implementations": [],
+      "dependencies": [
+        {
+          "id": "dep_dialog-button",
+          "componentId": "cmp_button",
+          "range": "^1.0.0",
+          "kind": "required"
+        }
+      ],
+      "documentation": {
+        "id": "doc_dialog",
+        "summary": "Use when the person must decide before continuing.",
+        "whenToUse": [
+          "Confirming destructive actions."
+        ],
+        "whenNotToUse": [
+          "Information that can sit in the page."
+        ],
+        "do": [
+          "Label the confirm button with the action."
+        ],
+        "dont": [
+          "Do not open a dialog from a dialog."
+        ],
+        "antiPatterns": [
+          {
+            "title": "OK and Cancel",
+            "problem": "Neither says what will happen.",
+            "instead": "Use \"Delete project\" and \"Keep project\"."
+          }
+        ],
+        "examples": [
+          {
+            "id": "ex_dialog-1",
+            "title": "Confirm delete",
+            "props": {},
+            "slots": {
+              "title": "Delete project?",
+              "body": "This cannot be undone.",
+              "actions": "Delete project"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "schemaVersion": "1.1.0",
+      "kind": "Component",
+      "id": "cmp_tabs",
+      "name": "Tabs",
+      "version": "1.0.0",
+      "status": "draft",
+      "category": "navigation",
+      "description": "Switches between related views.",
+      "metadata": {
+        "createdAt": "2026-12-23T00:00:00Z",
+        "updatedAt": "2026-12-23T00:00:00Z",
+        "tags": []
+      },
+      "anatomy": [
+        {
+          "id": "part_tabs-list",
+          "name": "list",
+          "description": "The row of tabs.",
+          "required": true,
+          "layout": "row"
+        },
+        {
+          "id": "part_tabs-tab",
+          "name": "tab",
+          "description": "One view name.",
+          "required": true,
+          "parentId": "part_tabs-list",
+          "element": "list",
+          "itemsPropertyId": "prop_tabs-items"
+        }
+      ],
+      "properties": [
+        {
+          "id": "prop_tabs-items",
+          "name": "items",
+          "description": "Tab names separated by commas.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "Overview,Activity,Settings",
+          "type": "string"
+        },
+        {
+          "id": "prop_tabs-selected",
+          "name": "selected",
+          "description": "The visible view.",
+          "required": false,
+          "since": "1.0.0",
+          "default": "Overview",
+          "type": "string"
+        }
+      ],
+      "variants": [],
+      "states": [
+        {
+          "id": "state_tabs-default",
+          "name": "default",
+          "description": "Unselected tab.",
+          "trigger": "interaction",
+          "styles": []
+        },
+        {
+          "id": "state_tabs-selected",
+          "name": "selected",
+          "description": "The current tab.",
+          "trigger": "interaction",
+          "styles": [
+            {
+              "partId": "part_tabs-tab",
+              "property": "background-color",
+              "tokenId": "tok_color-action-primary"
+            },
+            {
+              "partId": "part_tabs-tab",
+              "property": "color",
+              "tokenId": "tok_color-action-on-primary"
+            }
+          ]
+        },
+        {
+          "id": "state_tabs-focus-visible",
+          "name": "focus-visible",
+          "description": "Focused by keyboard.",
+          "trigger": "interaction",
+          "styles": [
+            {
+              "partId": "part_tabs-tab",
+              "property": "outline-color",
+              "tokenId": "tok_color-focus-ring"
+            },
+            {
+              "partId": "part_tabs-tab",
+              "property": "outline-width",
+              "tokenId": "tok_border-width-focus"
+            }
+          ]
+        }
+      ],
+      "slots": [],
+      "events": [
+        {
+          "id": "evt_tabs-selection-change",
+          "name": "selectionChange",
+          "description": "Another tab is chosen.",
+          "payload": [
+            {
+              "name": "selected",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "styles": [
+        {
+          "partId": "part_tabs-list",
+          "property": "gap",
+          "tokenId": "tok_space-1"
+        },
+        {
+          "partId": "part_tabs-tab",
+          "property": "color",
+          "tokenId": "tok_color-text-muted"
+        },
+        {
+          "partId": "part_tabs-tab",
+          "property": "font-family",
+          "tokenId": "tok_font-family-sans"
+        },
+        {
+          "partId": "part_tabs-tab",
+          "property": "font-size",
+          "tokenId": "tok_font-size-body"
+        },
+        {
+          "partId": "part_tabs-tab",
+          "property": "padding-inline",
+          "tokenId": "tok_space-3"
+        },
+        {
+          "partId": "part_tabs-tab",
+          "property": "min-height",
+          "tokenId": "tok_size-control-sm"
+        },
+        {
+          "partId": "part_tabs-tab",
+          "property": "border-radius",
+          "tokenId": "tok_radius-md"
+        },
+        {
+          "partId": "part_tabs-tab",
+          "property": "font-weight",
+          "tokenId": "tok_font-weight-strong"
+        }
+      ],
+      "accessibility": {
+        "id": "a11y_tabs",
+        "role": "tablist",
+        "nameSource": "A label describing the set of views.",
+        "focus": "One tab stop; arrow keys move between tabs.",
+        "keyboard": [
+          {
+            "keys": [
+              "ArrowLeft",
+              "ArrowRight"
+            ],
+            "action": "Moves between tabs."
+          },
+          {
+            "keys": [
+              "Home",
+              "End"
+            ],
+            "action": "Jumps to the first or last tab."
+          }
+        ],
+        "requirements": [],
+        "contrastPairs": [
+          {
+            "foregroundTokenId": "tok_color-text-muted",
+            "backgroundTokenId": "tok_color-surface-default",
+            "minRatio": 4.5,
+            "context": "Unselected tab"
+          },
+          {
+            "foregroundTokenId": "tok_color-action-on-primary",
+            "backgroundTokenId": "tok_color-action-primary",
+            "minRatio": 4.5,
+            "context": "Selected tab"
+          }
+        ],
+        "announcements": []
+      },
+      "responsive": [],
+      "implementations": [],
+      "dependencies": [],
+      "documentation": {
+        "id": "doc_tabs",
+        "summary": "Use to switch between views of one subject.",
+        "whenToUse": [
+          "Two to seven peer views."
+        ],
+        "whenNotToUse": [
+          "Steps that must happen in order."
+        ],
+        "do": [
+          "Keep names short."
+        ],
+        "dont": [
+          "Do not use tabs to filter a list."
+        ],
+        "antiPatterns": [
+          {
+            "title": "Tabs that navigate away",
+            "problem": "People lose their place.",
+            "instead": "Use links in navigation."
+          }
+        ],
+        "examples": [
+          {
+            "id": "ex_tabs-1",
+            "title": "Project views",
+            "props": {},
+            "slots": {}
+          }
+        ]
+      }
+    }
+  ]
+}

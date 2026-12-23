@@ -1,5 +1,5 @@
 /** Expected failures are values. Exceptions are reserved for programmer errors. */
-export type ErrorCode = 'parse.invalid-json' | 'parse.too-large' | 'parse.too-deep' | 'parse.forbidden-key' | 'migration.unsupported-version' | 'migration.no-path' | 'validation.failed' | 'storage.unavailable' | 'storage.conflict';
+export type ErrorCode = 'parse.invalid-json' | 'parse.invalid-yaml' | 'parse.too-large' | 'parse.too-deep' | 'parse.forbidden-key' | 'migration.unsupported-version' | 'migration.no-path' | 'validation.failed' | 'storage.unavailable' | 'storage.conflict';
 
 export interface LatticeError {
   code: ErrorCode;

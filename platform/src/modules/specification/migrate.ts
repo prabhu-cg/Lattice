@@ -1,6 +1,6 @@
 import { fail, ok, type Result } from '../../shared/result.ts';
 
-export const CURRENT_SCHEMA_VERSION = '1.0.0';
+export const CURRENT_SCHEMA_VERSION = '1.1.0';
 
 export interface Migration {
   from: string;
@@ -9,8 +9,21 @@ export interface Migration {
   migrate(document: Record<string, unknown>): Record<string, unknown>;
 }
 
-/** 1.0.0 is the first format version, so there is nothing to migrate from yet. */
-export const migrations: Migration[] = [];
+type Doc = Record<string, any>;
+
+/** 1.1 added optional fields. Token tiers are inferred: a token that only aliases is semantic. */
+const toTier = (token: Doc): Doc => ({ tier: Object.values(token.values ?? {}).every((v: any) => v && typeof v === 'object' && 'ref' in v) ? 'semantic' : 'global', ...token });
+const upgrade = (doc: Doc): Doc => {
+  const next: Doc = { ...doc, schemaVersion: '1.1.0' };
+  if (doc.kind === 'TokenCollection' && Array.isArray(doc.tokens)) next.tokens = doc.tokens.map(toTier);
+  if (doc.kind === 'Bundle') {
+    if (doc.workspace) next.workspace = upgrade(doc.workspace);
+    for (const key of ['designSystems', 'tokenCollections', 'components']) if (Array.isArray(doc[key])) next[key] = doc[key].map(upgrade);
+  }
+  return next;
+};
+
+export const migrations: Migration[] = [{ from: '1.0.0', to: '1.1.0', migrate: upgrade }];
 
 const major = (v: string) => Number(v.split('.')[0]);
 

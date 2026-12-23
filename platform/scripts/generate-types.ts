@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { compile } from 'json-schema-to-typescript';
 
-const dir = 'schemas/1.0';
+const dir = 'schemas/1.1';
 export const output = 'src/modules/specification/generated.ts';
 type Json = Record<string, unknown>;
 
@@ -38,7 +38,7 @@ export async function generate(): Promise<string> {
 
   const all = { type: 'object', additionalProperties: false, properties: { bundle: { $ref: '#/$defs/Bundle' } }, required: ['bundle'], $defs: defs };
   return compile(all as never, 'SchemaRoot', {
-    bannerComment: '/* Generated from schemas/1.0 by `npm run generate:types`. Do not edit. */',
+    bannerComment: '/* Generated from schemas/1.1 by `npm run generate:types`. Do not edit. */',
     unreachableDefinitions: true,
     maxItems: -1,
   });

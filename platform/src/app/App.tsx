@@ -1,15 +1,17 @@
-import { ArrowUpRight, Download, FolderOpen, Moon, Sun, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
-import { acme } from '../../samples/acme/index.ts';
-import { canonicalJsonExporter } from '../modules/export/index.ts';
-import { openProject, type OpenedProject } from '../modules/import/index.ts';
-import { createTokenIndex } from '../modules/tokens/index.ts';
-import { defaultLimits } from '../shared/json.ts';
-import { plural } from './ui.tsx';
-import { ComponentView, componentTabs, type ComponentTab } from './views/Component.tsx';
-import { Start } from './views/Start.tsx';
-import { Tokens } from './views/Tokens.tsx';
-import { Validation } from './views/Validation.tsx';
+import { ArrowUpRight, Menu, Moon, Redo2, Sun, Undo2 } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { categoryNames, foundationCategories } from '../modules/foundations/index.ts';
+import { validateProject } from '../modules/validation/index.ts';
+import { copyProject } from '../modules/workspace/index.ts';
+import { repository, useProject } from './store.ts';
+import { IconButton } from './ui.tsx';
+import { Components } from './views/Components.tsx';
+import { Dashboard, createDemo, openProjectRoute } from './views/Dashboard.tsx';
+import { Export } from './views/Export.tsx';
+import { Foundations } from './views/Foundations.tsx';
+import { Settings } from './views/Settings.tsx';
+import { Studio, studioTabs, type StudioTab } from './views/Studio.tsx';
+import { Validation, locate } from './views/Validation.tsx';
 
 const siteUrl = import.meta.env.VITE_SITE_URL as string | undefined;
 const readRoute = () => location.hash.replace(/^#\//, '').split('/');
@@ -17,164 +19,155 @@ const readRoute = () => location.hash.replace(/^#\//, '').split('/');
 function useRoute() {
   const [route, setRoute] = useState(readRoute);
   useEffect(() => {
-    const update = () => setRoute(readRoute());
+    const update = () => {
+      // Commit a field still being edited while its screen is there to receive it.
+      (document.activeElement as HTMLElement | null)?.blur();
+      setRoute(readRoute());
+    };
     addEventListener('hashchange', update);
     return () => removeEventListener('hashchange', update);
   }, []);
   return route;
 }
 
-export function App() {
-  const [project, setProject] = useState<OpenedProject>();
-  const [error, setError] = useState<string>();
-  const [busy, setBusy] = useState(false);
-  const [dragging, setDragging] = useState(false);
+function Bar({ children, end }: { children?: React.ReactNode; end?: React.ReactNode }) {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
-  const [mode, setMode] = useState('light');
-  const input = useRef<HTMLInputElement>(null);
-  const main = useRef<HTMLElement>(null);
-  const [section, id, tabName] = useRoute();
-
-  const bundle = project?.bundle;
-  const index = useMemo(() => createTokenIndex(bundle?.tokenCollections ?? []), [bundle]);
-  const component = section === 'components' ? (bundle?.components.find((c) => c.id === id) ?? bundle?.components[0]) : undefined;
-  const tab: ComponentTab = componentTabs.find((t) => t.id === tabName)?.id ?? 'overview';
-  const view = !bundle ? 'validation' : section === 'tokens' || section === 'validation' ? section : 'components';
-
-  useEffect(() => {
-    document.title = project ? `${view === 'components' ? (component?.name ?? bundle?.components[0]?.name) : view === 'tokens' ? 'Tokens' : 'Validation'} · Lattice preview` : 'Lattice preview';
-  }, [project, view, component, bundle]);
-
-  const show = (opened: OpenedProject) => {
-    setProject(opened);
-    setError(undefined);
-    const first = opened.bundle?.components[0];
-    // Problems first: a file with issues opens on its report.
-    location.hash = opened.report.issues.length || !first ? '#/validation' : `#/components/${first.id}`;
-  };
-
-  const load = (text: string, name: string) => {
-    const result = openProject(text);
-    if (result.ok) show(result.value);
-    else setError(`Could not open ${name}. ${result.error.message}`);
-  };
-
-  // `?example` opens the sample directly, so it can be linked to. A route in the hash is kept.
-  useEffect(() => {
-    if (!new URLSearchParams(location.search).has('example')) return;
-    const wanted = location.hash;
-    load(JSON.stringify(acme), 'the example');
-    if (wanted) location.hash = wanted;
-  }, []);
-
-  const openFile = async (file: File | undefined) => {
-    if (!file) return;
-    if (file.size > defaultLimits.maxBytes) return setError(`Could not open ${file.name}. The file is larger than 5 MB.`);
-    setBusy(true);
-    try {
-      load(await file.text(), file.name);
-    } catch {
-      setError(`Could not read ${file.name}. Check that the file still exists and try again.`);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const exportProject = () => {
-    if (!bundle) return;
-    const result = canonicalJsonExporter.export(bundle);
-    if (!result.ok) return setError(result.error.message);
-    for (const file of result.value) {
-      const url = URL.createObjectURL(new Blob([file.contents], { type: file.mediaType }));
-      Object.assign(document.createElement('a'), { href: url, download: file.name }).click();
-      URL.revokeObjectURL(url);
-    }
-  };
-
-  const toggleTheme = () => {
+  const toggle = () => {
     const next = !dark;
     document.documentElement.classList.toggle('dark', next);
     try { localStorage.setItem('lattice-theme', next ? 'dark' : 'light'); } catch { /* theme lasts this page */ }
     setDark(next);
   };
+  return (
+    <header className="bar">
+      <a className="brand" href="#/" aria-label="Lattice, all projects">
+        <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="24" height="24" />
+        <span>Lattice</span>
+      </a>
+      {children}
+      <div className="bar__end">
+        {end}
+        {siteUrl && <a className="site" href={siteUrl}><span className="hide-s">Website</span><span className="sr-only"> (marketing site)</span><ArrowUpRight size={16} aria-hidden="true" /></a>}
+        <button type="button" className="icon-btn" onClick={toggle} aria-pressed={dark} aria-label="Dark theme">{dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}</button>
+      </div>
+    </header>
+  );
+}
 
-  const drag = {
-    onDragOver: (e: DragEvent) => { e.preventDefault(); setDragging(true); },
-    onDragLeave: (e: DragEvent) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragging(false); },
-    onDrop: (e: DragEvent) => { e.preventDefault(); setDragging(false); void openFile(e.dataTransfer.files[0]); },
-  };
+const statusText = { saved: 'Saved', saving: 'Saving…', error: 'Not saved', conflict: 'Not saved' };
 
-  const count = (componentIndex: number) => project?.report.issues.filter((i) => i.path.startsWith(`/components/${componentIndex}/`)).length ?? 0;
-  const link = (hash: string, active: boolean, label: string, badge?: number) => (
-    <li key={hash}>
-      <a href={hash} aria-current={active ? 'page' : undefined}>
+function Project({ workspaceId, route }: { workspaceId: string; route: string[] }) {
+  const project = useProject(workspaceId);
+  const { bundle, undo, redo } = project;
+  const [section = 'components', id, sub] = route;
+  const base = `#/p/${workspaceId}`;
+  const main = useRef<HTMLElement>(null);
+  const [menu, setMenu] = useState(false);
+  const issues = useMemo(() => (bundle ? validateProject(bundle).issues : []), [bundle]);
+  const component = section === 'components' ? bundle?.components.find((c) => c.id === id) : undefined;
+  const category = [...foundationCategories].find((c) => c === id) ?? 'color';
+  const heading = component?.name ?? (section === 'foundations' ? categoryNames[category] : section.charAt(0).toUpperCase() + section.slice(1));
+
+  useEffect(() => { document.title = `${heading} · ${bundle?.workspace.name ?? 'Project'} · Lattice`; }, [heading, bundle]);
+  useEffect(() => { scrollTo(0, 0); setMenu(false); }, [section, id]);
+  useEffect(() => {
+    const key = (event: KeyboardEvent) => {
+      // Text fields keep their own undo.
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'z' || (event.target as HTMLElement).closest('input, textarea, select, dialog')) return;
+      event.preventDefault();
+      (event.shiftKey ? redo : undo)();
+    };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, [undo, redo]);
+
+  if (project.loadError) return <><Bar /><main className="content"><h1>Project not opened</h1><p className="lead">{project.loadError}</p><p><a href="#/">Back to projects</a></p></main></>;
+  if (!bundle) return <><Bar /><main className="content"><p role="status">Opening…</p></main></>;
+
+  const count = (href: string) => issues.filter((i) => locate(i, bundle, base).href.startsWith(href)).length;
+  const link = (href: string, label: string, active: boolean, badge?: number) => (
+    <li key={href}>
+      <a href={href} aria-current={active ? 'page' : undefined}>
         {label}
         {Boolean(badge) && <span className="badge"><span className="sr-only">, </span>{badge}<span className="sr-only"> issues</span></span>}
       </a>
     </li>
   );
+  const keepMine = async () => {
+    const copy = copyProject(bundle, `${bundle.workspace.name} (my changes)`);
+    const result = await repository.create(copy);
+    if (result.ok) location.hash = openProjectRoute(copy.workspace.id);
+  };
 
   return (
-    <div className="app" {...drag}>
+    <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>Skip to content</a>
-      <header className="bar">
-        <span className="brand">
-          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="24" height="24" />
-          Lattice <span className="chip chip--neutral">Preview</span>
-        </span>
-        {project && <span className="project">{bundle?.workspace.name ?? 'Unreadable project'}</span>}
-        <div className="bar__end">
-          {project && (
-            <>
-              <button type="button" className="btn btn--outline btn--sm" onClick={() => input.current?.click()} aria-label="Open file"><FolderOpen size={16} aria-hidden="true" /><span className="hide-s">Open file</span></button>
-              {bundle && <button type="button" className="btn btn--primary btn--sm" onClick={exportProject} aria-label="Export JSON"><Download size={16} aria-hidden="true" /><span className="hide-s">Export JSON</span></button>}
-              <button type="button" className="icon-btn" onClick={() => { setProject(undefined); setError(undefined); location.hash = ''; }} aria-label="Close project"><X size={16} aria-hidden="true" /></button>
-            </>
-          )}
-          {siteUrl && <a className="site" href={siteUrl}><span className="hide-s">Website</span><span className="sr-only"> (marketing site)</span><ArrowUpRight size={16} aria-hidden="true" /></a>}
-          <button type="button" className="icon-btn" onClick={toggleTheme} aria-pressed={dark} aria-label="Dark theme">{dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}</button>
-        </div>
-      </header>
-
-      <input ref={input} type="file" accept=".json,application/json" hidden onChange={(e) => { void openFile(e.target.files?.[0]); e.target.value = ''; }} />
-      {error && (
+      <Bar end={
+        <>
+          <span className={`save save--${project.status}`} role="status">{statusText[project.status]}</span>
+          <IconButton label="Undo" disabled={!project.canUndo} onClick={undo}><Undo2 size={16} aria-hidden="true" /></IconButton>
+          <IconButton label="Redo" disabled={!project.canRedo} onClick={redo}><Redo2 size={16} aria-hidden="true" /></IconButton>
+        </>
+      }>
+        <span className="project">{bundle.workspace.name}</span>
+      </Bar>
+      {project.status === 'conflict' && (
         <div className="alert" role="alert">
-          <p>{error}{project && ' The previous project is still open.'}</p>
-          <button type="button" className="icon-btn" onClick={() => setError(undefined)} aria-label="Dismiss"><X size={16} aria-hidden="true" /></button>
+          <p>{project.saveError} Your latest edits here are not saved.</p>
+          <span className="actions">
+            <button type="button" className="btn btn--outline btn--sm" onClick={() => void keepMine()}>Keep mine as a copy</button>
+            <button type="button" className="btn btn--outline btn--sm" onClick={() => void project.reload()}>Discard mine and reload</button>
+          </span>
         </div>
       )}
-
-      {!project ? (
-        <main id="main" ref={main} tabIndex={-1}>
-          <Start busy={busy} dragging={dragging} onOpen={() => input.current?.click()} onExample={() => load(JSON.stringify(acme), 'the example')} />
+      {project.status === 'error' && (
+        <div className="alert" role="alert"><p>{project.saveError}</p><button type="button" className="btn btn--outline btn--sm" onClick={() => void project.retry()}>Try again</button></div>
+      )}
+      <div className="shell">
+        <nav className={menu ? 'side side--open' : 'side'} aria-label="Project">
+          <button type="button" className="btn btn--outline btn--sm menu-toggle" aria-expanded={menu} onClick={() => setMenu(!menu)}><Menu size={16} aria-hidden="true" />Menu</button>
+          <ul>
+            {link('#/', 'All projects', false)}
+            {link(`${base}/components`, 'Components', section === 'components' && !component, count(`${base}/components`))}
+          </ul>
+          {bundle.components.length > 0 && <ul className="side__sub">{bundle.components.map((c) => link(`${base}/components/${c.id}`, c.name, component?.id === c.id))}</ul>}
+          <h2 id="nav-foundations">Foundations</h2>
+          <ul aria-labelledby="nav-foundations">{foundationCategories.map((c) => link(`${base}/foundations/${c}`, categoryNames[c], section === 'foundations' && category === c, count(`${base}/foundations/${c}`)))}</ul>
+          <h2 id="nav-project">Project</h2>
+          <ul aria-labelledby="nav-project">
+            {link(`${base}/validation`, 'Validation', section === 'validation', issues.length)}
+            {link(`${base}/export`, 'Export', section === 'export')}
+            {link(`${base}/settings`, 'Settings', section === 'settings')}
+          </ul>
+        </nav>
+        <main id="main" ref={main} tabIndex={-1} className="content">
+          {section === 'components' && (component
+            ? <Studio bundle={bundle} component={component} tab={studioTabs.find((t) => t.id === sub)?.id ?? ('design' as StudioTab)} issues={issues} base={base} apply={project.apply} />
+            : <Components bundle={bundle} base={base} apply={project.apply} />)}
+          {section === 'foundations' && <Foundations key={category} bundle={bundle} category={category} selected={sub} base={base} apply={project.apply} />}
+          {section === 'validation' && <Validation issues={issues} bundle={bundle} base={base} />}
+          {section === 'export' && <Export bundle={bundle} base={base} />}
+          {section === 'settings' && <Settings bundle={bundle} apply={project.apply} />}
         </main>
-      ) : (
-        <div className="shell">
-          <nav className="side" aria-label="Project">
-            {bundle && (
-              <>
-                <h2 id="nav-components">Components</h2>
-                <ul aria-labelledby="nav-components">
-                  {bundle.components.map((c, i) => link(`#/components/${c.id}`, view === 'components' && component?.id === c.id, c.name, count(i)))}
-                </ul>
-              </>
-            )}
-            <h2 id="nav-project">Project</h2>
-            <ul aria-labelledby="nav-project">
-              {bundle && link('#/tokens', view === 'tokens', 'Tokens')}
-              {link('#/validation', view === 'validation', 'Validation', project.report.issues.length)}
-            </ul>
-            {bundle && <p className="side__note">{plural(bundle.components.length, 'component')}, {plural(bundle.tokenCollections.length, 'token collection')}</p>}
-          </nav>
-          <main id="main" ref={main} tabIndex={-1} className="content">
-            {view === 'validation' && <Validation report={project.report} bundle={bundle} />}
-            {view === 'tokens' && bundle && <Tokens bundle={bundle} index={index} />}
-            {view === 'components' && bundle && (component ?? bundle.components[0]) && (
-              <ComponentView component={component ?? bundle.components[0]!} bundle={bundle} index={index} tab={tab} mode={mode} onMode={setMode} onTab={(t) => (location.hash = `#/components/${(component ?? bundle.components[0]!).id}/${t}`)} />
-            )}
-          </main>
-        </div>
-      )}
+      </div>
+    </>
+  );
+}
+
+export function App() {
+  const [first, id, ...rest] = useRoute();
+
+  // `?example` opens the demo project, so the website can link to it.
+  useEffect(() => {
+    if (!new URLSearchParams(location.search).has('example')) return;
+    const clean = `${location.pathname}${location.hash}`;
+    history.replaceState(null, '', clean);
+    if (!location.hash.startsWith('#/p/')) void createDemo();
+  }, []);
+
+  return (
+    <div className="app">
+      {first === 'p' && id ? <Project key={id} workspaceId={id} route={rest} /> : <><Bar /><main className="content content--narrow"><Dashboard /></main></>}
     </div>
   );
 }

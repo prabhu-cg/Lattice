@@ -7,7 +7,7 @@ const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, 
 ajv.addSchema(Object.values(schemas));
 
 const names: Record<DocumentKind, string> = { Workspace: 'workspace', DesignSystem: 'design-system', TokenCollection: 'token-collection', Component: 'component', Bundle: 'bundle' };
-const validator = (kind: DocumentKind): ValidateFunction => ajv.getSchema(`urn:lattice:schema:1.0:${names[kind]}`)!;
+const validator = (kind: DocumentKind): ValidateFunction => ajv.getSchema(`urn:lattice:schema:1.1:${names[kind]}`)!;
 
 function toIssue(error: ErrorObject): Issue {
   const extra = error.params as { additionalProperty?: string; unevaluatedProperty?: string; allowedValues?: unknown[]; allowedValue?: unknown };

@@ -64,6 +64,12 @@ function checkTokens(bundle: Bundle, index: TokenIndex, add: Add) {
       // DTCG export addresses tokens by path, so paths must be unambiguous, including token-versus-group.
       if (paths.has(name)) add('token.duplicate-path', `${at}/path`, `The path "${name}" is used twice.`);
       paths.add(name);
+      if (token.path.some((segment) => !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(segment))) add('token.naming', `${at}/path`, `"${name}" should use lowercase words, digits and hyphens in each part.`, 'warning');
+      const targets = Object.values(token.values).flatMap((v) => (typeof v === 'object' && v !== null && 'ref' in v ? [index.get(v.ref as string)?.token] : []));
+      const literal = Object.values(token.values).length > targets.length;
+      if (token.tier === 'global' && targets.length) add('token.tier', `${at}/values`, `"${name}" is a global token, so it should hold a value rather than an alias.`, 'warning');
+      if (token.tier === 'semantic' && literal) add('token.tier', `${at}/values`, `"${name}" is a semantic token, so it should alias another token.`, 'warning');
+      if (token.tier && token.tier !== 'component' && targets.some((t) => t?.tier === 'component')) add('token.tier', `${at}/values`, `"${name}" aliases a component token. Aliases should point down a tier.`, 'warning');
       if (token.values[collection.defaultModeId] === undefined) add('token.no-default', `${at}/values`, `"${name}" has no value for the default mode.`);
       for (const modeId of Object.keys(token.values)) if (!modes.has(modeId)) add('token.unknown-mode', `${at}/values/${modeId}`, `"${modeId}" is not a mode of this collection.`);
       for (const mode of collection.modes) {

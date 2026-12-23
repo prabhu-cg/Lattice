@@ -13,7 +13,7 @@ Guarantees: deterministic and ordered (errors first, then by path), pure, no net
 | `token.{default-mode,duplicate-path,path-is-group,no-default,unknown-mode,type-mismatch,alias-missing,alias-cycle,alias-type-mismatch}` | error |
 | `component.duplicate-name`, `variant.{property,value}`, `state.{property,announcement}`, `responsive.no-condition` | error |
 | `property.{default-not-allowed,default-out-of-range}` | error |
-| `property.required-default`, `variant.incomplete` | warning |
+| `property.required-default`, `variant.incomplete`, `token.naming`, `token.tier` | warning |
 | `accessibility.{contrast,focus-visible}` | error |
 | `accessibility.contrast-unchecked` (non-sRGB or translucent) | warning |
 | `dependency.{range,missing,version,cycle}` | error |
@@ -26,10 +26,10 @@ Passing validation does not prove a component is accessible. It proves the decla
 
 ## Import
 
-`openProject(text)` parses safely, migrates, checks the kind and validates. It returns a report always, and the bundle only when the structure is valid.
+`readDocument(text, fileName)` parses JSON or YAML under the same limits. `openValue` migrates and validates a project, returning the bundle only when the structure is valid. `readComponent` and `addComponent` take a single component and refuse one that would add an error or replace an existing component.
 
-Foreign importers (Phase 3) implement `Importer` and must return every item they could not map in `unmapped`.
+Foreign importers arrive in Phase 3.
 
 ## Export
 
-`Exporter.export(bundle)` returns files (`name`, `mediaType`, `contents`) and never writes to disk; the app saves them with browser file APIs. Implemented: `lattice-json`, which round-trips exactly. Planned: JSON Schema of component props, Markdown, DTCG, CSS custom properties.
+`exportProject` and `exportComponent` validate first and return `Result`; with errors they produce nothing. A component export ignores errors in other components. Outputs: project JSON (round-trips exactly), component JSON, props JSON Schema (2020-12), TypeScript props, Markdown, DTCG per theme with ids in `$extensions["com.lattice"]`, and CSS custom properties.

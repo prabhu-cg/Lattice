@@ -1,35 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:lattice:schema:1.0:bundle",
+  "$id": "urn:lattice:schema:1.1:bundle",
   "title": "Bundle",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
-      "$ref": "urn:lattice:schema:1.0:common#/$defs/SchemaVersion"
+      "$ref": "urn:lattice:schema:1.1:common#/$defs/SchemaVersion"
     },
     "kind": {
       "const": "Bundle"
     },
     "workspace": {
-      "$ref": "urn:lattice:schema:1.0:workspace"
+      "$ref": "urn:lattice:schema:1.1:workspace"
     },
     "designSystems": {
       "type": "array",
       "items": {
-        "$ref": "urn:lattice:schema:1.0:design-system"
+        "$ref": "urn:lattice:schema:1.1:design-system"
       }
     },
     "tokenCollections": {
       "type": "array",
       "items": {
-        "$ref": "urn:lattice:schema:1.0:token-collection"
+        "$ref": "urn:lattice:schema:1.1:token-collection"
       }
     },
     "components": {
       "type": "array",
       "items": {
-        "$ref": "urn:lattice:schema:1.0:component"
+        "$ref": "urn:lattice:schema:1.1:component"
       }
     }
   },

@@ -1,6 +1,6 @@
 # Canonical data model
 
-Schemas in `schemas/1.0/` are normative. TypeScript types in `src/modules/specification/generated.ts` are generated from them.
+Schemas in `schemas/1.1/` are normative. TypeScript types in `src/modules/specification/generated.ts` are generated from them.
 
 ## Relationships
 
@@ -62,7 +62,7 @@ Differences, by design:
 
 - Aliases are `{ "ref": "tok_id" }`, not `{group.token}`, so renaming never breaks them. Export rewrites them to paths.
 - A token holds one value per mode. A missing mode falls back to the collection's default.
-- Composite values (shadow, typography, border) are literal in 1.0; they cannot alias inside.
+- Composite values (shadow, typography, border) are literal in 1.x; they cannot alias inside.
 
 ## Schema migration
 
@@ -70,4 +70,4 @@ Differences, by design:
 - Each migration is a pure `from → to` function, chained until current, then validated.
 - Additive changes are a minor format version with an identity-like step. Breaking changes are major and need a fixture of the old format in `tests/fixtures`.
 - The original is snapshotted before a migrated project is saved (Phase 1).
-- 1.0.0 is the first version, so the registry is empty; the runner is tested with a synthetic step.
+- The registry has one step, 1.0.0 to 1.1.0, tested with a saved 1.0 file (`tests/fixtures/acme-1.0.json`).

@@ -1,31 +1,41 @@
 import { CircleCheck } from 'lucide-react';
 import type { Bundle } from '../../modules/specification/index.ts';
-import type { ValidationReport } from '../../modules/validation/index.ts';
-import { Chip, plural, Table } from '../ui.tsx';
+import type { Issue } from '../../modules/validation/index.ts';
+import { Chip, Table, plural } from '../ui.tsx';
 
-export function Validation({ report, bundle }: { report: ValidationReport; bundle?: Bundle }) {
-  const errors = report.issues.filter((i) => i.severity === 'error').length;
-  const warnings = report.issues.length - errors;
+/** Where an issue lives, in words and as a link to the editor that fixes it. */
+export function locate(issue: Issue, bundle: Bundle, base: string) {
+  const [, area, i, sub, j] = issue.path.split('/');
+  if (area === 'components') {
+    const c = bundle.components[Number(i)];
+    if (c) return { label: c.name, href: `${base}/components/${c.id}` };
+  }
+  if (area === 'tokenCollections') {
+    const c = bundle.tokenCollections[Number(i)];
+    const t = sub === 'tokens' ? c?.tokens[Number(j)] : undefined;
+    if (c) return { label: t ? t.path.join('.') : c.name, href: `${base}/foundations/${c.category}${t ? `/${t.id}` : ''}` };
+  }
+  return { label: 'Project', href: `${base}/settings` };
+}
+
+export function Validation({ issues, bundle, base }: { issues: Issue[]; bundle: Bundle; base: string }) {
+  const errors = issues.filter((i) => i.severity === 'error').length;
   return (
     <>
-      <header className="title">
-        <h1>Validation</h1>
-        {errors > 0 && <Chip kind="error">{plural(errors, 'error')}</Chip>}
-        {warnings > 0 && <Chip kind="warning">{plural(warnings, 'warning')}</Chip>}
-      </header>
-      {!bundle && <p className="notice">The file’s structure is wrong, so it cannot be browsed yet. Fix the items below and open it again.</p>}
-      {report.issues.length === 0 && bundle ? (
+      <div className="page-head"><h1>Validation</h1></div>
+      {issues.length === 0 ? (
         <div className="clear">
-          <CircleCheck size={32} aria-hidden="true" />
-          <p><strong>No issues.</strong> Checked {plural(bundle.components.length, 'component')} and {plural(bundle.tokenCollections.reduce((n, c) => n + c.tokens.length, 0), 'token')}.</p>
-          <p className="muted">This shows the declared requirements are complete and consistent. It does not replace testing the built component.</p>
+          <CircleCheck size={28} aria-hidden="true" />
+          <p><strong>No errors and no warnings.</strong> The structure, references, token aliases, contrast pairs and dependencies all check out. The project can be exported.</p>
         </div>
       ) : (
-        <Table label="Validation issues" head={['Severity', 'Problem', 'Where']} rows={report.issues.map((i) => [
-          <Chip kind={i.severity}>{i.severity === 'error' ? 'Error' : 'Warning'}</Chip>,
-          <><span>{i.message}</span><br /><code className="muted">{i.code}</code></>,
-          <code>{i.path}</code>,
-        ])} />
+        <>
+          <p className="lead">{plural(errors, 'error')} and {plural(issues.length - errors, 'warning')}. Errors block export; warnings do not.</p>
+          <Table label="Validation issues" head={['Severity', 'Problem', 'Where', 'Rule']} rows={issues.map((i) => {
+            const at = locate(i, bundle, base);
+            return [<Chip kind={i.severity}>{i.severity === 'error' ? 'Error' : 'Warning'}</Chip>, i.message, <a href={at.href}>{at.label}</a>, <code className="muted">{i.code}</code>];
+          })} />
+        </>
       )}
     </>
   );

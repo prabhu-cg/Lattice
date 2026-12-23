@@ -11,3 +11,5 @@ dist/
 **/.impeccable/review/
 **/.impeccable/shots/
 .impeccable/config.local.json
+test-results/
+playwright-report/

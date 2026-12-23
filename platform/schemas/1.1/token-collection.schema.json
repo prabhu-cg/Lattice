@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:lattice:schema:1.0:token-collection",
+  "$id": "urn:lattice:schema:1.1:token-collection",
   "$defs": {
     "TokenType": {
       "title": "TokenType",
@@ -378,13 +378,21 @@
           "type": "string"
         },
         "since": {
-          "$ref": "urn:lattice:schema:1.0:common#/$defs/SemVer"
+          "$ref": "urn:lattice:schema:1.1:common#/$defs/SemVer"
         },
         "deprecated": {
-          "$ref": "urn:lattice:schema:1.0:common#/$defs/Deprecation"
+          "$ref": "urn:lattice:schema:1.1:common#/$defs/Deprecation"
         },
         "values": {
           "type": "object"
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "global",
+            "semantic",
+            "component"
+          ]
         }
       },
       "required": [
@@ -633,7 +641,7 @@
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
-      "$ref": "urn:lattice:schema:1.0:common#/$defs/SchemaVersion"
+      "$ref": "urn:lattice:schema:1.1:common#/$defs/SchemaVersion"
     },
     "kind": {
       "const": "TokenCollection"
@@ -648,7 +656,7 @@
       "minLength": 1
     },
     "version": {
-      "$ref": "urn:lattice:schema:1.0:common#/$defs/SemVer"
+      "$ref": "urn:lattice:schema:1.1:common#/$defs/SemVer"
     },
     "description": {
       "type": "string"
@@ -660,7 +668,9 @@
         "typography",
         "spacing",
         "radius",
+        "border",
         "elevation",
+        "breakpoint",
         "motion",
         "mixed"
       ]

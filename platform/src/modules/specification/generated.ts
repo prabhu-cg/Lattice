@@ -1,10 +1,10 @@
-/* Generated from schemas/1.0 by `npm run generate:types`. Do not edit. */
+/* Generated from schemas/1.1 by `npm run generate:types`. Do not edit. */
 
 /**
  * This interface was referenced by `SchemaRoot`'s JSON-Schema
  * via the `definition` "SchemaVersion".
  */
-export type SchemaVersion = "1.0.0";
+export type SchemaVersion = "1.1.0";
 /**
  * This interface was referenced by `SchemaRoot`'s JSON-Schema
  * via the `definition` "Timestamp".
@@ -133,6 +133,7 @@ export interface Workspace {
   revision: number;
   updatedAt: Timestamp;
   designSystemIds: string[];
+  description?: string;
 }
 /**
  * This interface was referenced by `SchemaRoot`'s JSON-Schema
@@ -148,6 +149,7 @@ export interface DesignSystem {
   description?: string;
   tokenCollectionIds: string[];
   componentIds: string[];
+  cssPrefix?: string;
 }
 /**
  * This interface was referenced by `SchemaRoot`'s JSON-Schema
@@ -160,7 +162,7 @@ export interface TokenCollection {
   name: string;
   version: SemVer;
   description?: string;
-  category: "color" | "typography" | "spacing" | "radius" | "elevation" | "motion" | "mixed";
+  category: "color" | "typography" | "spacing" | "radius" | "border" | "elevation" | "breakpoint" | "motion" | "mixed";
   /**
    * @minItems 1
    */
@@ -204,6 +206,7 @@ export interface Token {
   values: {
     [k: string]: TokenValue;
   };
+  tier?: "global" | "semantic" | "component";
 }
 /**
  * This interface was referenced by `SchemaRoot`'s JSON-Schema
@@ -343,6 +346,9 @@ export interface AnatomyPart {
   description: string;
   required: boolean;
   parentId?: string;
+  element?: "box" | "text" | "heading" | "icon" | "input" | "checkbox" | "radio" | "select" | "list";
+  layout?: "row" | "column";
+  itemsPropertyId?: string;
 }
 /**
  * This interface was referenced by `SchemaRoot`'s JSON-Schema
@@ -597,6 +603,7 @@ export interface ComponentDocumentation {
   dont: string[];
   antiPatterns: AntiPattern[];
   examples: ComponentExample[];
+  supplementary?: string;
 }
 export interface AntiPattern {
   title: string;
