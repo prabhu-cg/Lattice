@@ -28,7 +28,15 @@ Passing validation does not prove a component is accessible. It proves the decla
 
 `readDocument(text, fileName)` parses JSON or YAML under the same limits. `openValue` migrates and validates a project, returning the bundle only when the structure is valid. `readComponent` and `addComponent` take a single component and refuse one that would add an error or replace an existing component.
 
-Foreign importers arrive in Phase 3.
+Foreign sources implement `Adapter { id, label, accept, help, read(files, now): Draft }`. `analyse(draft, bundle)` reports findings and suggests a decision for each entity; `commit(draft, bundle, decisions)` returns a new bundle, or nothing if the choices would add a schema, id, reference or alias error. Other new problems are returned as notes. See [import](import.md).
+
+## Framework adapters
+
+`FrameworkAdapter { framework, label, generate(bundle, componentId): Result<ExportFile[]> }`. The first file is the component. See [adapters](adapters.md).
+
+## Context and MCP
+
+`exportContext(bundle)` returns `AGENTS.md`, `DESIGN.md`, `COMPONENTS.md`, per-component Markdown, component and project JSON, and DTCG files, or nothing when the project has errors. The MCP tools are listed in [MCP](mcp.md); their names are public.
 
 ## Export
 

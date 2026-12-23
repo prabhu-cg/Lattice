@@ -2,7 +2,7 @@ import { Mark } from '../ui/Logo';
 
 const modules = ['Foundations', 'Components', 'Specification', 'Validation', 'Documentation', 'Integrations'];
 
-/** Consistent frame for every concept mockup of the planned Lattice interface. */
+/** Consistent frame for every concept mockup of the Lattice interface. */
 export function Window({ active, crumb, chip, children }: { active: string; crumb: string; chip?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="window">

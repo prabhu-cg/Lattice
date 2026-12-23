@@ -16,7 +16,7 @@ const submit = mode === 'email' ? 'Open email draft' : 'Request early access';
     <div class="wrap split">
       <div>
         <h2 style="font-size: 1.75rem">What to expect</h2>
-        <Checks items={['Lattice is not released; there is nothing to install yet.', 'We will use your details only to contact you about early access.', 'No newsletter you did not ask for, and no resale of details.']} />
+        <Checks items={['Lattice is in early preview; there is no released product to install yet.', 'We will use your details only to contact you about early access.', 'No newsletter you did not ask for, and no resale of details.']} />
         {site.contactEmail && <p style="margin-top: 1.5rem">Prefer email? Write to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}
       </div>
       <div>

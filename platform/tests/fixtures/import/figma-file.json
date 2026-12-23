@@ -1,0 +1,7 @@
+{ "name": "Kit", "components": { "2:1": { "key": "a", "name": "State=Default", "description": "" }, "3:1": { "key": "b", "name": "Icon", "description": "A glyph." } },
+  "componentSets": { "1:1": { "key": "s", "name": "Button", "description": "Press to act.", "documentationLinks": [{ "uri": "https://example.com/button" }] } },
+  "document": { "id": "0:0", "type": "DOCUMENT", "children": [ { "id": "0:1", "type": "CANVAS", "children": [
+    { "id": "1:1", "name": "Button", "type": "COMPONENT_SET",
+      "componentPropertyDefinitions": { "State": { "type": "VARIANT", "defaultValue": "Default", "variantOptions": ["Default", "Hover"] }, "Label#4:0": { "type": "TEXT", "defaultValue": "Go" }, "Show icon#4:1": { "type": "BOOLEAN", "defaultValue": true }, "Swap#4:2": { "type": "INSTANCE_SWAP", "defaultValue": "3:1" } },
+      "children": [ { "id": "2:1", "name": "State=Default", "type": "COMPONENT", "children": [ { "id": "2:2", "name": "Icon", "type": "INSTANCE", "componentId": "3:1" }, { "id": "2:3", "name": "Label", "type": "TEXT" } ] } ] },
+    { "id": "3:1", "name": "Icon", "type": "COMPONENT", "children": [] } ] } ] } }

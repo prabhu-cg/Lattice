@@ -18,6 +18,6 @@ export const capabilities: { name: string; text: string; release: ReleaseId; gly
   { name: 'Machine-Readable Specifications', glyph: 'spec', release: 'v1.0', text: 'One canonical, versionable definition for every component.' },
   { name: 'Component Validation', glyph: 'validation', release: 'v1.0', text: 'Deterministic rules that report what is missing and where.' },
   { name: 'Documentation Generator', glyph: 'docs', release: 'v1.0', text: 'Reference pages produced from the specification itself.' },
-  { name: 'Import Engine', glyph: 'import', release: 'v1.1', text: 'Map DTCG and structured files into the canonical model.' },
+  { name: 'Import Engine', glyph: 'import', release: 'v1.1', text: 'Bring in DTCG, Storybook, TypeScript, CSS or Figma, and review before anything changes.' },
   { name: 'Integration and Distribution', glyph: 'distribution', release: 'v1.5', text: 'Registry, versioning, GitHub and hosted documentation.' },
 ];

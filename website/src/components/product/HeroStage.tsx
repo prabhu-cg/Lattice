@@ -29,7 +29,7 @@ export function HeroStage() {
             <Screen />
           </div>
         ))}
-        <p className="caption">Concept mockup of the planned Lattice interface, using example data. Not a released product.</p>
+        <p className="caption">Concept mockup of the Lattice interface, using example data. Not a screenshot.</p>
       </div>
     </div>
   );

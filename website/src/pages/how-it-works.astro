@@ -7,8 +7,8 @@ import { ReleaseBadge } from '../components/ui/Status';
 import { DocOutput, ImportFlow, TokenHierarchy, ValidationFlow } from '../components/diagrams/Diagrams';
 import { IntegrationScreen, SpecScreen } from '../components/product/Screens';
 ---
-<Base title="How Lattice works: from new or imported system to distribution" description="The planned Lattice workflow: create or import a design system, define tokens and components, validate and document them, then export and integrate.">
-  <PageHero title="From first token to published system" lead="Two ways in, one path after that. Here is the planned workflow, step by step, using a Button as the example." />
+<Base title="How Lattice works: from new or imported system to distribution" description="The Lattice workflow: create or import a design system, define tokens and components, validate and document them, then export and integrate.">
+  <PageHero title="From first token to published system" lead="Two ways in, one path after that. Here is the workflow, step by step, using a Button as the example." />
 
   <section class="band band--desk">
     <div class="wrap">
@@ -22,7 +22,7 @@ import { IntegrationScreen, SpecScreen } from '../components/product/Screens';
         <div>
           <h3 class="display">Import</h3>
           <ReleaseBadge release="v1.1" />
-          <Checks items={['Choose token files or structured sources.', 'Review how they map to the model.', 'Resolve what could not be mapped.']} />
+          <Checks items={['Choose token files, code definitions or a Figma export.', 'Review how they map to the model.', 'Resolve what could not be mapped.']} />
         </div>
       </div>
       <div style="margin-top: 3rem"><ImportFlow /></div>
@@ -48,7 +48,7 @@ import { IntegrationScreen, SpecScreen } from '../components/product/Screens';
         <DocOutput />
       </article>
       <article class="zig">
-        <div><h2>Step four: distribute</h2><p>Export files in V1.0. Integrations, a registry and MCP access follow in later releases, so developers and tools read the same source.</p><p class="muted">Concept mockup.</p></div>
+        <div><h2>Step four: distribute</h2><p>Export files, React or Vue code, or serve the system over a local MCP server, so developers and tools read the same source. A registry and hosted access are planned.</p><p class="muted">Concept mockup.</p></div>
         <IntegrationScreen />
       </article>
     </div>

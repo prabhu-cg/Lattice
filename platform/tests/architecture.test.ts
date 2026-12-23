@@ -15,9 +15,10 @@ const allowed: Record<string, string[]> = {
   studio: ['specification', 'foundations'],
   preview: ['specification', 'tokens'],
   export: ['specification', 'tokens', 'validation'],
-  import: ['specification', 'validation'],
-  documentation: ['specification'],
-  adapters: ['specification', 'export'],
+  import: ['specification', 'validation', 'tokens', 'studio', 'foundations'],
+  documentation: ['specification', 'tokens'],
+  adapters: ['specification', 'export', 'tokens'],
+  context: ['specification', 'tokens', 'export', 'validation', 'documentation', 'adapters'],
 };
 
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));

@@ -6,7 +6,7 @@ import { propsSchema, typescriptTypes } from './schema.ts';
 import { css, dtcg, modeNames } from './tokens.ts';
 
 export { propsSchema, typescriptTypes } from './schema.ts';
-export { css, dtcg, modeNames } from './tokens.ts';
+export { css, cssVarName, dtcg, modeNames } from './tokens.ts';
 
 export interface ExportFile {
   name: string;

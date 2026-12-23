@@ -139,7 +139,7 @@ export function DocsScreen() {
 
 export function IntegrationScreen() {
   return (
-    <Window active="Integrations" crumb="Developer and AI access" chip={<span className="chip chip--warn">Planned</span>}>
+    <Window active="Integrations" crumb="Developer and AI access" chip={<span className="chip chip--warn">Concept</span>}>
       <div className="pane pane--2">
         <div>
           <p className="label">An agent asks</p>

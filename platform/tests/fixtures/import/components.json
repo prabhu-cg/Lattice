@@ -1,0 +1,8 @@
+{ "v": 0, "components": {
+  "ui-button": { "id": "ui-button", "name": "Button", "description": "Starts an action.", "stories": [{ "name": "Primary", "snippet": "<Button>Go</Button>" }],
+    "reactDocgen": { "props": {
+      "variant": { "required": false, "tsType": { "name": "union", "elements": [{ "name": "literal", "value": "'solid'" }, { "name": "literal", "value": "'ghost'" }] }, "defaultValue": { "value": "'solid'" }, "description": "Emphasis" },
+      "disabled": { "required": false, "tsType": { "name": "boolean" } },
+      "children": { "required": true, "tsType": { "name": "ReactNode" } },
+      "onPress": { "required": false, "tsType": { "name": "signature", "raw": "() => void" } },
+      "items": { "required": false, "tsType": { "name": "Array", "raw": "Item[]" } } } } } } }

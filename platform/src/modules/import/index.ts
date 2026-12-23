@@ -1,4 +1,4 @@
-/** Import Engine: native Lattice projects and components, as JSON or YAML. */
+/** Import Engine: native Lattice files, and adapters that draft canonical entities from other sources. */
 import { parseJson, defaultLimits } from '../../shared/json.ts';
 import { fail, ok, type Result } from '../../shared/result.ts';
 import { migrate, type Bundle, type Component } from '../specification/index.ts';
@@ -60,3 +60,8 @@ export function addComponent(bundle: Bundle, component: Component): Result<Bundl
   const problems = validateProject(next).issues.filter((i) => i.severity === 'error' && (i.path.startsWith(at) || i.code === 'id.duplicate' || i.code === 'dependency.cycle'));
   return problems.length ? fail('validation.failed', `${component.name} does not fit this project. ${problems.slice(0, 3).map((p) => p.message).join(' ')}`, problems) : ok(next);
 }
+
+export { adapters, type Adapter } from './adapters/index.ts';
+export { fetchFigma, figmaFileKey } from './adapters/figma.ts';
+export { analyse, commit, normalisePath, type Action, type Analysis, type Committed, type Decision, type Decisions, type ReviewItem } from './review.ts';
+export { sources, type Diagnostic, type Draft, type InputFile, type SourceId } from './draft.ts';

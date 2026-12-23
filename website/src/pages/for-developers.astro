@@ -16,14 +16,14 @@ const formats = [
   ['CSS', 'Tokens as custom properties', 'v1.0'],
 ] as const;
 const integrations = [
-  ['TypeScript and Storybook', 'Connect types and stories to specifications.', 'v1.1'],
-  ['React and Vue adapters', 'Map a specification to its implementation in each framework.', 'v1.1'],
+  ['TypeScript and Storybook', 'Import prop types and Storybook metadata into specifications.', 'v1.1'],
+  ['React and Vue adapters', 'Generate a starting component from a specification in either framework.', 'v1.1'],
   ['Local MCP server', 'Let MCP-capable tools on your machine query the system.', 'v1.1'],
   ['GitHub integration', 'Keep specification versions alongside repository history.', 'v1.5'],
 ] as const;
 ---
-<Base title="Lattice for developers: component specifications and validation" description="Machine-readable component specifications with properties, events and token references, deterministic validation, standard export formats and planned MCP access.">
-  <PageHero title="A specification you can parse, diff and test" lead="Lattice is being designed so that component knowledge arrives as structured data with types, events and dependencies, not as a screenshot and a paragraph.">
+<Base title="Lattice for developers: component specifications and validation" description="Machine-readable component specifications with properties, events and token references, deterministic validation, standard export formats and a local MCP server.">
+  <PageHero title="A specification you can parse, diff and test" lead="With Lattice, component knowledge arrives as structured data with types, events and dependencies, not as a screenshot and a paragraph.">
     <div class="actions">
       <ButtonLink to="/early-access" arrow>Get Early Access</ButtonLink>
       <ButtonLink to="/roadmap" variant="outline">See the roadmap</ButtonLink>
@@ -75,7 +75,7 @@ const integrations = [
 
   <section class="band">
     <div class="wrap split split--even">
-      <div class="head"><h2>Context for your tools, over MCP</h2><p>An assistant can ask for a component's props or keyboard behaviour and get the specified answer. Compatibility depends on the client supporting MCP.</p></div>
+      <div class="head"><h2>Context for your tools, over MCP</h2><p>An assistant can ask for a component's props or keyboard behaviour and get the specified answer. The server runs from a copy of the Lattice repository and cannot change anything. Compatibility depends on the client supporting MCP.</p></div>
       <McpConnect />
     </div>
   </section>

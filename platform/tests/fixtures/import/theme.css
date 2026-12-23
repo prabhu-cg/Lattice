@@ -1,0 +1,14 @@
+/* theme */
+:root {
+  --ds-color-blue: #3341b8;
+  --ds-color-primary: var(--ds-color-blue);
+  --ds-color-primary-hover: rgb(20 30 90 / 0.9);
+  --ds-space-2: 8px;
+  --ds-radius-md: 0.5rem;
+  --ds-shadow-raised: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --ds-motion-fast: 150ms;
+  --ds-font-sans: "Inter", system-ui, sans-serif;
+  --ds-fluid: clamp(1rem, 2vw, 2rem);
+}
+[data-theme="dark"] { --ds-color-primary: #a9b4ff; }
+.card { --ds-local: 2px; }

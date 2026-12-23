@@ -1,25 +1,45 @@
 import { Download } from 'lucide-react';
 import { useState } from 'react';
+import { adapters } from '../../modules/adapters/index.ts';
+import { exportContext } from '../../modules/context/index.ts';
 import { componentMarkdown } from '../../modules/documentation/index.ts';
-import { blockingIssues, exportProject, fileStem, type ProjectFormat } from '../../modules/export/index.ts';
+import { blockingIssues, exportProject, fileStem, type ExportFile, type ProjectFormat } from '../../modules/export/index.ts';
+import { ok, type Result } from '../../shared/result.ts';
 import type { Bundle } from '../../modules/specification/index.ts';
 import { download } from '../download.ts';
 import { plural } from '../ui.tsx';
 
-const outputs: [ProjectFormat, string, string][] = [
+type Output = ProjectFormat | 'context' | 'react' | 'vue';
+
+const outputs: [Output, string, string][] = [
   ['project', 'Complete project', 'One .lattice.json file with everything. Use it as your backup; importing it restores the same ids.'],
   ['dtcg', 'Design tokens (DTCG)', 'DTCG 2025.10 JSON, one file per theme.'],
   ['css', 'CSS custom properties', 'Variables for :root, with overrides for the dark theme.'],
   ['docs', 'Documentation', 'One Markdown file per component, including your notes.'],
   ['schemas', 'JSON Schemas', 'A JSON Schema of each component’s properties.'],
   ['types', 'TypeScript types', 'A props interface for each component.'],
+  ['react', 'React components', 'A component, its stylesheet, an example and a mapping table for each component.'],
+  ['vue', 'Vue components', 'The same for Vue 3, using slots and emitted events.'],
+  ['context', 'AI context', 'DESIGN.md, COMPONENTS.md, a file per component, JSON specifications and agent instructions. No AI service is called.'],
 ];
 
 export function Export({ bundle, base }: { bundle: Bundle; base: string }) {
   const [error, setError] = useState<string>();
   const blocked = blockingIssues(bundle).length;
-  const run = (format: ProjectFormat) => {
-    const result = exportProject(bundle, format, componentMarkdown);
+  const build = (format: Output): Result<ExportFile[]> => {
+    if (format === 'context') return exportContext(bundle);
+    if (format !== 'react' && format !== 'vue') return exportProject(bundle, format, componentMarkdown);
+    const adapter = adapters.find((a) => a.framework === format)!;
+    const files = new Map<string, ExportFile>();
+    for (const component of bundle.components) {
+      const result = adapter.generate(bundle, component.id);
+      if (!result.ok) return result;
+      for (const file of result.value) files.set(file.name, file);
+    }
+    return ok([...files.values()]);
+  };
+  const run = (format: Output) => {
+    const result = build(format);
     if (!result.ok) return setError(result.error.message);
     if (!result.value.length) return setError('There are no components to export yet.');
     setError(undefined);
@@ -38,6 +58,12 @@ export function Export({ bundle, base }: { bundle: Bundle; base: string }) {
           </li>
         ))}
       </ul>
+      <section className="after-list">
+        <h2>Use with an MCP client</h2>
+        <p>A local server lets coding agents read this design system. It is optional and cannot change anything. Download the complete project, then point your client at the server in your copy of the Lattice repository:</p>
+        <pre><code>{`node platform/src/mcp/main.ts /path/to/${fileStem(bundle.workspace.name)}.lattice.json`}</code></pre>
+        <p className="muted">Setup for common clients is in <code>platform/docs/mcp.md</code>.</p>
+      </section>
       {blocked > 0 && (
         <p className="muted storage-note">To back up work that is not finished, <button type="button" className="link" onClick={() => void download([{ name: `${fileStem(bundle.workspace.name)}.draft.lattice.json`, mediaType: 'application/json', contents: `${JSON.stringify(bundle, null, 2)}\n` }], 'draft')}>download a draft backup</button>. It can be imported again and keeps the errors.</p>
       )}

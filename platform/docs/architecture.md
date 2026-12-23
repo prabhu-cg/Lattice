@@ -13,13 +13,13 @@ A modular monolith: one deployable static app, one package, hard internal bounda
 | 5 | `specification` | Model types, format version, migrations | implemented |
 | 6 | `validation` | Schema and semantic rules | implemented |
 | 7 | `preview` | Render a component from its specification | implemented |
-| 8 | `documentation` | Human-readable docs | Markdown |
-| 9 | `import` | Bring data in | native projects and components, JSON and YAML |
+| 8 | `documentation` | Human-readable docs and derived guidance | Markdown |
+| 9 | `import` | Bring data in | DTCG, Lattice, Storybook, TypeScript, CSS, Figma; review and commit |
 | 10 | `export` | Write data out | JSON, JSON Schema, TypeScript, Markdown, DTCG, CSS |
-| 11 | `adapters` | Framework output | contract |
-| 12 | MCP | Read-only access for agents | later phase, not scaffolded |
+| 11 | `adapters` | Framework output | React and Vue |
+| 12 | `context` | Read-only queries and the AI context export | implemented |
 
-"Contract" means a typed interface and nothing that pretends to work.
+`src/mcp/` is a second entry point beside the app: a local stdio server that answers from `context`.
 
 ## Dependency rules
 
@@ -31,10 +31,14 @@ graph TD
   studio & workspace --> foundations
   foundations & export --> tokens
   tokens --> specification
+  import --> studio & foundations & tokens
   adapters --> export
+  context --> adapters & documentation & export & validation
+  app --> adapters & context
+  mcp --> context & import
 ```
 
-A module imports another only through its `index.ts`, and only along these arrows. Modules never import `app`. `tests/architecture.test.ts` enforces the exact table.
+A module imports another only through its `index.ts`, and only along these arrows. Modules never import `app` or `mcp`. `tests/architecture.test.ts` enforces the exact table.
 
 ## Error handling
 
@@ -48,15 +52,16 @@ IndexedDB database `lattice`, version 1: `projects` (one record per project: sum
 
 ## Security boundaries
 
-The only untrusted input is a file the user opens.
+The untrusted inputs are files the user chooses and, only when asked for, Figma API responses. Imported source code is parsed, never run; imported CSS is read, never applied.
 
 - All JSON, and YAML after conversion, passes through `parseJson`: 5 MB and depth 40 limits, `__proto__`, `constructor` and `prototype` rejected.
 - Structural validation precedes any use. An invalid structure is never browsed.
 - Specification text is rendered as text. No `dangerouslySetInnerHTML`, no `eval`, no dynamic code from documents.
 - Remote `$ref`s are never fetched. Ajv only knows the bundled schemas.
 - Previews map known token properties to styles; documents cannot supply raw CSS or HTML.
-- Nothing leaves the browser. No analytics.
-- MCP (later) is read-only and local first.
+- Nothing leaves the browser except a Figma read the user starts, which sends their token to `api.figma.com` only. The token is not stored. No analytics.
+- Figma files may be up to 40 MB and depth 200; other JSON keeps the limits above.
+- MCP is local, read-only, and reads only the paths it was started with.
 
 ## Performance budgets
 
@@ -64,7 +69,7 @@ The only untrusted input is a file the user opens.
 |---|---|---|
 | Validate 300 components | 1.5 s | test |
 | Open a typical project | 300 ms | manual |
-| App JavaScript, gzipped | 180 KB (162 KB today; YAML and zip load on demand) | review at build |
+| App JavaScript, gzipped | 180 KB (172 KB on first load; import parsers (98 KB), YAML and zip load on demand) | review at build |
 
 Over 1,000 components, move validation to a Web Worker; the functions are already pure.
 
@@ -72,7 +77,9 @@ Over 1,000 components, move validation to a Web Worker; the functions are alread
 
 | Layer | What |
 |---|---|
-| Unit | validation rules, tokens, parsing, migration, templates, edits, preview, exporters, import |
+| Unit | validation rules, tokens, parsing, migration, templates, edits, preview, exporters, import adapters and review, guidance, context export |
+| Generated code | React type-checked and rendered, Vue compiled and rendered, for every template |
+| MCP | tools called in memory and over stdio |
 | Persistence | IndexedDB repository against `fake-indexeddb` |
 | Contract | samples and demo validate; generated types match schemas; round trips |
 | Architecture | import boundaries, property/token map |

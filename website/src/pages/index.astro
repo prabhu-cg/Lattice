@@ -37,7 +37,7 @@ const steps = [
         <ButtonLink to="/platform" arrow>Explore Lattice</ButtonLink>
         <ButtonLink to="/early-access" variant="outline">Get Early Access</ButtonLink>
       </div>
-      {site.appUrl && <p class="hero__preview">An early preview lets you build, check and export a system in your browser. <a href={`${site.appUrl.replace(/\/$/, '')}/?example`}>Try it with the demo</a></p>}
+      {site.appUrl && <p class="hero__preview">An early preview lets you build or import a system, check it and export it in your browser. <a href={`${site.appUrl.replace(/\/$/, '')}/?example`}>Try it with the demo</a></p>}
     </div>
     <HeroStage />
   </section>
@@ -83,7 +83,7 @@ const steps = [
     <div class="wrap">
       <div class="head">
         <h2>Product capabilities</h2>
-        <p>Lattice is not released yet. None of these is complete; each shows the release that delivers it.</p>
+        <p>Lattice is in early preview. Each capability shows its release and whether you can use it yet.</p>
       </div>
       <ul class="grid-ruled">
         {capabilities.map((c) => (
@@ -123,7 +123,7 @@ const steps = [
       <div class="head">
         <h2>Make your design system understandable to AI.</h2>
         <p>Lattice aims to give AI-powered development tools and agents structured design-system context, so they can read real props, tokens and rules instead of guessing.</p>
-        <p>The planned route is the Model Context Protocol (MCP). The core stays deterministic: AI reads the system, it does not define it.</p>
+        <p>The route is the Model Context Protocol (MCP), through a read-only server you run on your own machine. The core stays deterministic: AI reads the system, it does not define it.</p>
       </div>
       <McpConnect />
     </div>

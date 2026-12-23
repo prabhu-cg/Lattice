@@ -20,6 +20,12 @@ npm run build    # output: website/dist
 
 The app uses hash routes, so no rewrite rules are needed. Projects are stored per origin: moving to another domain does not move them, and preview deployments each have their own. Export before changing domains.
 
+## V1.1
+
+Nothing new to configure. The import screen is a separate script loaded when first opened. The MCP server is not deployed; it runs on each user's machine from a copy of the repository. If you add a Content-Security-Policy, allow `connect-src https://api.figma.com` for the live Figma read.
+
+Existing data needs no conversion: see [moving to 1.1](migration-1.1.md).
+
 ## Other static hosts
 
 Upload `website/dist`. For a subpath, build with `BASE_PATH=/your-path`.

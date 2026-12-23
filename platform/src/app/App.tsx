@@ -1,5 +1,5 @@
 import { ArrowUpRight, Menu, Moon, Redo2, Sun, Undo2 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { categoryNames, foundationCategories } from '../modules/foundations/index.ts';
 import { validateProject } from '../modules/validation/index.ts';
 import { copyProject } from '../modules/workspace/index.ts';
@@ -12,6 +12,9 @@ import { Foundations } from './views/Foundations.tsx';
 import { Settings } from './views/Settings.tsx';
 import { Studio, studioTabs, type StudioTab } from './views/Studio.tsx';
 import { Validation, locate } from './views/Validation.tsx';
+
+// The parsers are only needed here, so they are not part of the first load.
+const Import = lazy(() => import('./views/Import.tsx').then((m) => ({ default: m.Import })));
 
 const siteUrl = import.meta.env.VITE_SITE_URL as string | undefined;
 const readRoute = () => location.hash.replace(/^#\//, '').split('/');
@@ -135,6 +138,7 @@ function Project({ workspaceId, route }: { workspaceId: string; route: string[] 
           <ul aria-labelledby="nav-foundations">{foundationCategories.map((c) => link(`${base}/foundations/${c}`, categoryNames[c], section === 'foundations' && category === c, count(`${base}/foundations/${c}`)))}</ul>
           <h2 id="nav-project">Project</h2>
           <ul aria-labelledby="nav-project">
+            {link(`${base}/import`, 'Import', section === 'import')}
             {link(`${base}/validation`, 'Validation', section === 'validation', issues.length)}
             {link(`${base}/export`, 'Export', section === 'export')}
             {link(`${base}/settings`, 'Settings', section === 'settings')}
@@ -145,6 +149,7 @@ function Project({ workspaceId, route }: { workspaceId: string; route: string[] 
             ? <Studio bundle={bundle} component={component} tab={studioTabs.find((t) => t.id === sub)?.id ?? ('design' as StudioTab)} issues={issues} base={base} apply={project.apply} />
             : <Components bundle={bundle} base={base} apply={project.apply} />)}
           {section === 'foundations' && <Foundations key={category} bundle={bundle} category={category} selected={sub} base={base} apply={project.apply} />}
+          {section === 'import' && <Suspense fallback={<p role="status">Opening…</p>}><Import bundle={bundle} base={base} apply={project.apply} /></Suspense>}
           {section === 'validation' && <Validation issues={issues} bundle={bundle} base={base} />}
           {section === 'export' && <Export bundle={bundle} base={base} />}
           {section === 'settings' && <Settings bundle={bundle} apply={project.apply} />}

@@ -62,6 +62,18 @@ It is a specification preview, not your framework's rendering.
 
 A single component exports from its own page. While errors remain, the export page offers a draft backup of the project so unfinished work is not trapped.
 
+## Bringing in an existing system
+
+**Import** reads DTCG tokens, Lattice JSON, Storybook metadata, TypeScript definitions, CSS custom properties and Figma. You get an analysis first and decide, item by item, what to add, map, replace or skip. Details and limits are in [import](import.md).
+
+For a clean start, create the project from nothing and import into it.
+
+## Code and agent context
+
+- A component's **Code** view also shows React and Vue source; see [adapters](adapters.md).
+- **Export → AI context** writes plain Markdown and JSON for people or agents. No AI service is involved.
+- The optional local [MCP server](mcp.md) reads an exported project.
+
 ## Not included
 
-Importing DTCG, Figma, Storybook or TypeScript; generating framework code; MCP; collaboration. See the roadmap.
+Writing back to Figma or Storybook, Angular or Web Component adapters, hosted MCP, collaboration. See the [roadmap](roadmap.md).

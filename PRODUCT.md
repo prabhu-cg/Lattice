@@ -25,7 +25,7 @@ A deterministic, structured, standards-oriented core: one canonical design-syste
 ## Capabilities and Constraints
 
 - Pillars: Create, Import, Define, Validate, Document, Connect.
-- Nothing is released yet. Every capability is planned or in development, and statuses are set in one config file.
+- Early preview: V1.0 and V1.1 are built and marked available; V1.5 and V2.0 are planned. Statuses are set in one config file.
 - Roadmap: V1.0 core platform, V1.1 import and integrations (includes local MCP), V1.5 registry and distribution (includes hosted MCP), V2.0 collaboration and enterprise.
 - No invented dates, testimonials, logos, metrics, team, history or integration claims. No claim of universal AI compatibility.
 - Product visuals are concept mockups and are labelled as such, never as screenshots.

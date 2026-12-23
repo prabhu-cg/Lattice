@@ -1,5 +1,6 @@
 import { Copy, Download, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { adapters } from '../../modules/adapters/index.ts';
 import { componentMarkdown } from '../../modules/documentation/index.ts';
 import { exportComponent, propsSchema, typescriptTypes, type ComponentFormat } from '../../modules/export/index.ts';
 import type { Bundle, Component } from '../../modules/specification/index.ts';
@@ -17,16 +18,23 @@ import type { Issue } from '../../modules/validation/index.ts';
 export const studioTabs = [{ id: 'design', label: 'Design' }, { id: 'code', label: 'Code' }, { id: 'docs', label: 'Docs' }] as const;
 export type StudioTab = (typeof studioTabs)[number]['id'];
 
+type CodeFormat = ComponentFormat | 'react' | 'vue';
 const formats: [ComponentFormat, string][] = [['json', 'Canonical JSON'], ['schema', 'JSON Schema of properties'], ['types', 'TypeScript types'], ['markdown', 'Markdown documentation']];
+const codeFormats: [CodeFormat, string][] = [...formats, ['react', 'React component'], ['vue', 'Vue component']];
+
+function generated(bundle: Bundle, id: string, framework: 'react' | 'vue') {
+  const result = adapters.find((a) => a.framework === framework)!.generate(bundle, id);
+  return result.ok ? result.value[0]!.contents : result.error.message;
+}
 
 function Code({ component, bundle, apply }: { component: Component; bundle: Bundle; apply: Apply }) {
-  const [format, setFormat] = useState<ComponentFormat>('json');
+  const [format, setFormat] = useState<CodeFormat>('json');
   const source = JSON.stringify(component, null, 2);
   const [draft, setDraft] = useState(source);
   const [error, setError] = useState<string>();
   const [copied, setCopied] = useState(false);
   useEffect(() => { setDraft(source); setError(undefined); }, [source]);
-  const shown = format === 'json' ? draft : format === 'schema' ? JSON.stringify(propsSchema(component), null, 2) : format === 'types' ? typescriptTypes(component) : componentMarkdown(bundle, component);
+  const shown = format === 'json' ? draft : format === 'schema' ? JSON.stringify(propsSchema(component), null, 2) : format === 'types' ? typescriptTypes(component) : format === 'markdown' ? componentMarkdown(bundle, component) : generated(bundle, component.id, format);
 
   const applyDraft = () => {
     const parsed = parseJson(draft);
@@ -41,7 +49,7 @@ function Code({ component, bundle, apply }: { component: Component; bundle: Bund
   return (
     <div className="code-pane">
       <div className="playground__bar">
-        <SelectField label="Format" value={format} options={formats} onChange={(v) => { setFormat(v as ComponentFormat); setCopied(false); }} />
+        <SelectField label="Format" value={format} options={codeFormats} onChange={(v) => { setFormat(v as CodeFormat); setCopied(false); }} />
         <button type="button" className="btn btn--outline btn--sm" onClick={() => void navigator.clipboard.writeText(shown).then(() => setCopied(true), () => setError('The browser would not allow copying.'))}><Copy size={15} aria-hidden="true" />{copied ? 'Copied' : 'Copy'}</button>
         {format === 'json' && draft !== source && (
           <>
@@ -81,6 +89,13 @@ export function Studio({ bundle, component, tab, issues, base, apply }: { bundle
     const result = exportComponent(bundle, component.id, format, componentMarkdown);
     if (!result.ok) return setError(result.error.message);
     void download([result.value], component.name);
+    setExporting(false);
+  };
+
+  const saveCode = (framework: 'react' | 'vue') => {
+    const result = adapters.find((a) => a.framework === framework)!.generate(bundle, component.id);
+    if (!result.ok) return setError(result.error.message);
+    void download(result.value, `${component.name}-${framework}`);
     setExporting(false);
   };
 
@@ -125,7 +140,9 @@ export function Studio({ bundle, component, tab, issues, base, apply }: { bundle
       {exporting && (
         <Dialog title={`Export ${component.name}`} onClose={() => setExporting(false)}>
           {error && <p className="bad" role="alert">{error}</p>}
-          <div className="export-list">{formats.map(([f, label]) => <button key={f} type="button" className="btn btn--outline" onClick={() => save(f)}>{label}</button>)}</div>
+          <div className="export-list">{formats.map(([f, label]) => <button key={f} type="button" className="btn btn--outline" onClick={() => save(f)}>{label}</button>)}
+            {adapters.map((a) => <button key={a.framework} type="button" className="btn btn--outline" onClick={() => saveCode(a.framework)}>{a.label} component, styles and mapping</button>)}
+          </div>
         </Dialog>
       )}
       {deleting && (dependants.length ? (

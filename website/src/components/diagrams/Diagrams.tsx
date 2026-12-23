@@ -199,14 +199,14 @@ export function ValidationFlow() {
 }
 
 export function ImportFlow() {
-  const sources = ['DTCG token files', 'Structured JSON', 'TypeScript types', 'Storybook stories'];
+  const sources = ['DTCG token files', 'CSS and Figma files', 'TypeScript types', 'Storybook metadata'];
   return (
     <Figure
       title="Import workflow"
       narrow={[sources.map((t): Item => [t, undefined, 'desk']), [['Parse and map', 'explicit rules', 'soft']], [['Canonical model', 'one structure', 'core'], ['Review list', 'unmapped items']]]}
-      desc="Token files, structured JSON, TypeScript types and Storybook stories are parsed, mapped to the canonical model and reviewed, with unmapped items listed for a person to resolve."
+      desc="Token files, CSS and Figma files, TypeScript types and Storybook metadata are parsed, mapped to the canonical model and reviewed, with unmapped items listed for a person to resolve."
       viewBox="0 0 640 290"
-      caption="Planned for V1.1. Nothing is dropped silently: what cannot be mapped is listed."
+      caption="Nothing is dropped silently: what cannot be mapped is listed."
     >
       {sources.map((s, i) => (
         <g key={s}>
@@ -253,9 +253,9 @@ export function McpConnect() {
     <Figure
       title="AI and MCP connectivity"
       narrow={[[['Design system', 'canonical model', 'core']], [['MCP server', 'read-only queries', 'soft']], clients.map((c): Item => [c])]}
-      desc="The design-system model is exposed by a planned Lattice MCP server, which MCP-capable clients such as coding agents, editor assistants and internal tools can query."
+      desc="The design-system model is exposed by the Lattice MCP server, which MCP-capable clients such as coding agents, editor assistants and internal tools can query."
       viewBox="0 0 640 260"
-      caption="Planned: local MCP in V1.1, hosted MCP in V1.5. Works only with clients that support MCP."
+      caption="Local MCP server in V1.1; hosted MCP is planned for V1.5. Works only with clients that support MCP."
     >
       <path d="M160 130 H235" className="d-line" />
       {clients.map((c, i) => (

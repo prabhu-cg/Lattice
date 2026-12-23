@@ -1,0 +1,6 @@
+{ "color": { "$type": "color",
+    "palette": { "Blue": { "$value": { "colorSpace": "srgb", "components": [0.1, 0.2, 0.8] } }, "white": { "$value": "#ffffff" } },
+    "brand": { "$value": "{color.palette.Blue}", "$description": "Main brand colour" } },
+  "space": { "$type": "dimension", "sm": { "$value": "4px" } },
+  "broken": { "$type": "color", "$value": "{color.nothing}" },
+  "grad": { "$type": "gradient", "$value": [] } }

@@ -19,15 +19,16 @@ npm run validate -- /path/to/file.lattice.json   # without a path: the sample pr
 | `src/modules/` | The product modules, each with a public `index.ts` |
 | `src/shared/` | Result type and safe JSON parsing |
 | `src/app/` | The React app |
+| `src/mcp/` | Optional local MCP server |
 | `samples/demo.lattice.json` | The demo system (`node scripts/build-demo.ts`) |
 | `samples/acme/` | Small fixture used by tests |
 | `e2e/` | Browser workflow tests |
 | `tests/` | Rules, security, migration, boundaries, performance budget |
-| `docs/` | [User guide](docs/user-guide.md), [deployment](docs/deployment.md), architecture, data model, contracts, decisions, roadmap |
+| `docs/` | [User guide](docs/user-guide.md), [deployment](docs/deployment.md), [import](docs/import.md), [adapters](docs/adapters.md), [MCP](docs/mcp.md), [1.1 migration](docs/migration-1.1.md), architecture, data model, contracts, decisions, roadmap |
 
 ## Status
 
-V1.0 MVP: create or import a system, edit tokens and components, preview, validate, document and export. Not yet: foreign imports, code generation, MCP. See [the roadmap](docs/roadmap.md).
+V1.1: everything in the V1.0 MVP, plus reviewed imports from six sources, derived documentation, React and Vue output, AI context export and a local read-only MCP server. Not yet tried against a real Figma account. See [the roadmap](docs/roadmap.md).
 
 ## Deployment
 

@@ -31,12 +31,13 @@ export function dtcg(bundle: Bundle, mode: string): Record<string, unknown> {
   return root;
 }
 
+export const cssVarName = (prefix: string | undefined, path: string[]) => `--${[...(prefix ? [prefix] : []), ...path].join('-').toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`;
+
 export function css(bundle: Bundle): Result<string> {
   const prefix = bundle.designSystems[0]?.cssPrefix;
   const tokens = bundle.tokenCollections.flatMap((c) => c.tokens);
   const index = createTokenIndex(bundle.tokenCollections);
-  const name = (path: string[]) => `--${[...(prefix ? [prefix] : []), ...path].join('-').toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`;
-  const names = new Map(tokens.map((t) => [t.id, name(t.path)]));
+  const names = new Map(tokens.map((t) => [t.id, cssVarName(prefix, t.path)]));
   if (new Set(names.values()).size !== names.size) return fail('validation.failed', 'Two token paths produce the same CSS variable name. Rename one of them.');
 
   const declarations = (token: Token, mode: string): string[] => {
