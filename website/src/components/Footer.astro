@@ -12,13 +12,12 @@ import { href } from '../lib/url';
       </div>
       <nav aria-labelledby="f-product">
         <h2 id="f-product">Product</h2>
-        <ul>{nav.slice(0, 4).map((i) => <li><a href={href(i.href)}>{i.label}</a></li>)}{site.appUrl && <li><a href={site.appUrl}>Open preview</a></li>}</ul>
+        <ul>{nav.slice(0, 4).map((i) => <li><a href={href(i.href)}>{i.label}</a></li>)}<li><a href={site.appUrl}>Open Lattice</a></li></ul>
       </nav>
       <nav aria-labelledby="f-project">
         <h2 id="f-project">Project</h2>
         <ul>
           {nav.slice(4).map((i) => <li><a href={href(i.href)}>{i.label}</a></li>)}
-          <li><a href={href('/early-access')}>Get Early Access</a></li>
           <li><a href={href('/privacy')}>Privacy</a></li>
         </ul>
       </nav>

@@ -1,12 +1,16 @@
-import { Copy, FileUp, Pencil, Plus, Trash2 } from 'lucide-react';
-import { useEffect, useRef, useState, type DragEvent, type FormEvent } from 'react';
+import { Copy, FileUp, Monitor, Pencil, Plus, Trash2, Users } from 'lucide-react';
+import { Suspense, lazy, useEffect, useRef, useState, type DragEvent, type FormEvent } from 'react';
 import { demoProject } from '../../../samples/demo.ts';
 import { openValue, readDocument } from '../../modules/import/index.ts';
 import type { Bundle } from '../../modules/specification/index.ts';
 import { copyProject, newProject, type ProjectSummary } from '../../modules/workspace/index.ts';
 import { defaultLimits } from '../../shared/json.ts';
+import { cloudEnabled } from '../cloud.ts';
+import { hasSignedIn, sharedLabel, useLinks } from '../sharing.ts';
 import { repository } from '../store.ts';
 import { Check, Chip, Confirm, Dialog, IconButton, TextField, plural } from '../ui.tsx';
+
+const SharedWithYou = lazy(() => import('./SharedWithYou.tsx').then((m) => ({ default: m.SharedWithYou })));
 
 export const openProjectRoute = (id: string) => `#/p/${id}/components`;
 
@@ -31,6 +35,7 @@ export function Dashboard() {
   const [clash, setClash] = useState<Bundle>();
   const [dragging, setDragging] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const linked = useLinks();
 
   const refresh = async () => {
     const result = await repository.list();
@@ -114,6 +119,12 @@ export function Dashboard() {
               <a href={openProjectRoute(p.workspaceId)}>
                 <strong>{p.name}</strong>
                 <span className="muted">{plural(p.components, 'component')}, {plural(p.tokens, 'token')}</span>
+                {linked && (
+                  <span className="muted where">
+                    {linked.has(p.workspaceId) ? <Users size={14} aria-hidden="true" /> : <Monitor size={14} aria-hidden="true" />}
+                    {sharedLabel(linked.get(p.workspaceId))}
+                  </span>
+                )}
               </a>
               {i === 0 && projects.length > 1 && <Chip kind="neutral">Last opened</Chip>}
               <span className="muted projects__date">Edited {new Date(p.updatedAt).toLocaleDateString(undefined, { dateStyle: 'medium' })}</span>
@@ -126,7 +137,8 @@ export function Dashboard() {
           ))}
         </ul>
       )}
-      <p className="muted storage-note footnote">Projects are kept in this browser only. Export them to back them up: clearing site data removes them. Published releases are under <a href="#/registries">Registries</a>.</p>
+      {cloudEnabled && projects && hasSignedIn() && <Suspense fallback={null}><SharedWithYou here={projects.map((p) => p.workspaceId)} /></Suspense>}
+      <p className="muted storage-note footnote">{cloudEnabled ? 'Projects are kept in this browser unless you share them.' : 'Projects are kept in this browser only.'} Export them to back them up: clearing site data removes them. Published releases are under <a href="#/registries">Registries</a>.{cloudEnabled && !hasSignedIn() && <> Already in a team? <a href="#/cloud">Sign in</a>.</>}</p>
 
       {creating && (
         <Dialog title="New project" onClose={() => setCreating(false)}>

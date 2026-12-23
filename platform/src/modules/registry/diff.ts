@@ -1,22 +1,17 @@
 /** What changed between two snapshots, and how much it matters to someone who depends on them. */
 import semver from 'semver';
-import type { Bundle, Component, Token } from '../specification/index.ts';
+import { canonical, type Bundle, type Component, type Token } from '../specification/index.ts';
 import type { Change, Level } from './types.ts';
 
 const rank: Record<Level, number> = { patch: 1, minor: 2, major: 3 };
 export const highest = (levels: Level[]): Level | undefined => levels.sort((a, b) => rank[b] - rank[a])[0];
 export const atLeast = (actual: Level, required: Level) => rank[actual] >= rank[required];
 
-/** Key order never counts as a change. */
-export function canonical(value: unknown): string {
-  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
-  if (value && typeof value === 'object') return `{${Object.keys(value).sort().filter((k) => (value as Record<string, unknown>)[k] !== undefined).map((k) => `${JSON.stringify(k)}:${canonical((value as Record<string, unknown>)[k])}`).join(',')}}`;
-  return JSON.stringify(value);
-}
+export { canonical };
 const same = (a: unknown, b: unknown) => canonical(a) === canonical(b);
 
 /** Component content without its version number and timestamps. */
-export const content = (c: Component) => ({ ...c, version: undefined, metadata: { ...c.metadata, createdAt: undefined, updatedAt: undefined } });
+export const content = (c: Component) => ({ ...c, schemaVersion: undefined, version: undefined, metadata: { ...c.metadata, createdAt: undefined, updatedAt: undefined } });
 
 type Note = [Level, string];
 
@@ -105,6 +100,15 @@ export function compare(before: Bundle | undefined, after: Bundle): Change[] {
     const notes = componentNotes(a, b);
     if (!notes.length) notes.push(['patch', 'Description, documentation or styling changed.']);
     changes.push({ kind: 'component', id: b.id, name: b.name, type: a.status !== 'deprecated' && b.status === 'deprecated' ? 'deprecated' : 'changed', level: highest(notes.map((n) => n[0]))!, details: notes.map((n) => n[1]) });
+  }
+
+  const brands = byId(before?.brands ?? [], after.brands ?? []);
+  for (const b of brands.removed) changes.push({ kind: 'brand', id: b.id, name: b.name, type: 'removed', level: 'major', details: ['Brand removed.'] });
+  for (const b of brands.added) if (before) changes.push({ kind: 'brand', id: b.id, name: b.name, type: 'added', level: 'minor', details: ['New brand.'] });
+  for (const [a, b] of brands.kept) {
+    if (same(a, b)) continue;
+    const dropped = a.variants.some((v) => !b.variants.some((w) => w.componentId === v.componentId && w.variant.id === v.variant.id));
+    changes.push({ kind: 'brand', id: b.id, name: b.name, type: 'changed', level: dropped ? 'major' : 'minor', details: [dropped ? 'A brand variant was removed.' : 'Theme overrides or variants changed.'] });
   }
 
   const all = (bundle: Bundle | undefined) => bundle?.tokenCollections.flatMap((c) => c.tokens.map((token) => ({ id: token.id as string, token, values: Object.fromEntries(Object.entries(token.values).map(([mode, v]) => [c.modes.find((m) => m.id === mode)?.name ?? mode, v])) }))) ?? [];

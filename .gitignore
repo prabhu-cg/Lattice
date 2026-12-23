@@ -17,3 +17,4 @@ playwright-report/
 *.registry.json
 lattice-server.json
 audit.log
+dist-cloud/

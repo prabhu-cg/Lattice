@@ -1,6 +1,6 @@
 import { fail, ok, type Result } from '../../shared/result.ts';
 
-export const CURRENT_SCHEMA_VERSION = '1.1.0';
+export const CURRENT_SCHEMA_VERSION = '1.2.0';
 
 export interface Migration {
   from: string;
@@ -23,7 +23,20 @@ const upgrade = (doc: Doc): Doc => {
   return next;
 };
 
-export const migrations: Migration[] = [{ from: '1.0.0', to: '1.1.0', migrate: upgrade }];
+/** 1.2 only adds optional brands and human reviews, so only the version changes. */
+const restamp = (doc: Doc): Doc => {
+  const next: Doc = { ...doc, schemaVersion: '1.2.0' };
+  if (doc.kind === 'Bundle') {
+    if (doc.workspace) next.workspace = restamp(doc.workspace);
+    for (const key of ['designSystems', 'tokenCollections', 'components']) if (Array.isArray(doc[key])) next[key] = doc[key].map(restamp);
+  }
+  return next;
+};
+
+export const migrations: Migration[] = [
+  { from: '1.0.0', to: '1.1.0', migrate: upgrade },
+  { from: '1.1.0', to: '1.2.0', migrate: restamp },
+];
 
 const major = (v: string) => Number(v.split('.')[0]);
 

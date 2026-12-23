@@ -1,0 +1,5 @@
+project_id = "lattice"
+
+# Stripe signs its requests; it has no user token.
+[functions.stripe-webhook]
+verify_jwt = false

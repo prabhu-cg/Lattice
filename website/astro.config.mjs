@@ -10,7 +10,6 @@ const base = env.BASE_PATH || '/';
 
 if (process.argv.includes('build')) {
   if (site.startsWith('http://localhost')) console.warn('[lattice] PUBLIC_SITE_URL is not set: canonical and sitemap URLs point at localhost.');
-  if (!env.PUBLIC_FORM_ENDPOINT && !env.PUBLIC_CONTACT_EMAIL) console.warn('[lattice] No PUBLIC_FORM_ENDPOINT or PUBLIC_CONTACT_EMAIL: early access cannot accept requests.');
 }
 
 export default defineConfig({

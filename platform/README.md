@@ -30,7 +30,7 @@ npm run validate -- /path/to/file.lattice.json   # without a path: the sample pr
 
 ## Status
 
-V1.1 plus V1.5 distribution: registries with immutable versioned releases, packages, documentation publishing, optional GitHub integration and an optional self-run server. Not yet tried against a real Figma account, a real GitHub repository or a deployed server. See [the roadmap](docs/roadmap.md).
+V2.0: the local product (authoring, import, export, registries, publishing) plus brands, health reports and optional AI assistance, with optional [cloud workspaces](docs/cloud.md), [collaboration](docs/collaboration.md) and test-mode billing. The cloud, billing and AI parts are tested against stand-ins only; see the [security review](docs/security-review.md). See also [brands and governance](docs/brands-and-governance.md), [AI](docs/ai.md), [integrations](docs/integrations.md) and [operations](docs/operations.md).
 
 ## Deployment
 

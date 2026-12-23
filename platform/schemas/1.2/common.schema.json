@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:lattice:schema:1.1:common",
+  "$id": "urn:lattice:schema:1.2:common",
   "$defs": {
     "SemVer": {
       "title": "SemVer",
@@ -10,7 +10,7 @@
     "SchemaVersion": {
       "title": "SchemaVersion",
       "type": "string",
-      "const": "1.1.0"
+      "const": "1.2.0"
     },
     "Timestamp": {
       "title": "Timestamp",
@@ -23,7 +23,7 @@
       "additionalProperties": false,
       "properties": {
         "since": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/SemVer"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/SemVer"
         },
         "reason": {
           "type": "string",

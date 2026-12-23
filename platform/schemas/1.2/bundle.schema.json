@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lattice:schema:1.2:bundle",
+  "title": "Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "$ref": "urn:lattice:schema:1.2:common#/$defs/SchemaVersion"
+    },
+    "kind": {
+      "const": "Bundle"
+    },
+    "workspace": {
+      "$ref": "urn:lattice:schema:1.2:workspace"
+    },
+    "designSystems": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:lattice:schema:1.2:design-system"
+      }
+    },
+    "tokenCollections": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:lattice:schema:1.2:token-collection"
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:lattice:schema:1.2:component"
+      }
+    },
+    "brands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Brand"
+      },
+      "maxItems": 100
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/HumanReview"
+      },
+      "maxItems": 5000
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "workspace",
+    "designSystems",
+    "tokenCollections",
+    "components"
+  ],
+  "$defs": {
+    "BrandTokenOverride": {
+      "title": "BrandTokenOverride",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tokenId": {
+          "type": "string",
+          "pattern": "^tok_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "values": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "urn:lattice:schema:1.2:token-collection#/$defs/TokenValue"
+          }
+        }
+      },
+      "required": [
+        "tokenId",
+        "values"
+      ]
+    },
+    "BrandVariant": {
+      "title": "BrandVariant",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "componentId": {
+          "type": "string",
+          "pattern": "^cmp_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "variant": {
+          "$ref": "urn:lattice:schema:1.2:component#/$defs/ComponentVariant"
+        }
+      },
+      "required": [
+        "componentId",
+        "variant"
+      ]
+    },
+    "Brand": {
+      "title": "Brand",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^brand_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "parentId": {
+          "type": "string",
+          "pattern": "^brand_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BrandTokenOverride"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BrandVariant"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "overrides",
+        "variants"
+      ]
+    },
+    "HumanReview": {
+      "description": "A person's judgement. Automated checks never create one.",
+      "title": "HumanReview",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^rev_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "componentId": {
+          "type": "string",
+          "pattern": "^cmp_[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 80
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "accessibility",
+            "design",
+            "content"
+          ]
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "at": {
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/Timestamp"
+        },
+        "fingerprint": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "id",
+        "componentId",
+        "kind",
+        "result",
+        "reviewer",
+        "at",
+        "fingerprint"
+      ]
+    }
+  }
+}

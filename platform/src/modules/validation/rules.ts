@@ -37,7 +37,8 @@ function checkIds(bundle: Bundle, add: Add) {
     }
     for (const [key, child] of Object.entries(node)) walk(child, `${path}/${key}`);
   };
-  walk(bundle, '');
+  // A brand restyles a variant by reusing its id; checkBrands validates each brand as applied.
+  walk({ ...bundle, ...(bundle.brands && { brands: bundle.brands.map(({ id }) => ({ id })) }) }, '');
 }
 
 function checkReferences(bundle: Bundle, add: Add) {

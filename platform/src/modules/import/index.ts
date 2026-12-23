@@ -65,3 +65,4 @@ export { adapters, type Adapter } from './adapters/index.ts';
 export { fetchFigma, figmaFileKey } from './adapters/figma.ts';
 export { analyse, commit, normalisePath, type Action, type Analysis, type Committed, type Decision, type Decisions, type ReviewItem } from './review.ts';
 export { sources, type Diagnostic, type Draft, type InputFile, type SourceId } from './draft.ts';
+export { camel, draftComponent, pascal, type ComponentInput, type PropertyInput } from './draft.ts';

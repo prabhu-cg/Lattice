@@ -3,6 +3,8 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { categoryNames, foundationCategories } from '../modules/foundations/index.ts';
 import { validateProject } from '../modules/validation/index.ts';
 import { copyProject } from '../modules/workspace/index.ts';
+import { cloudEnabled } from './cloud.ts';
+import { hasSignedIn, sharedLabel, useLinks } from './sharing.ts';
 import { repository, useProject } from './store.ts';
 import { Mark } from './Logo.tsx';
 import { IconButton } from './ui.tsx';
@@ -19,7 +21,13 @@ const Import = lazy(() => import('./views/Import.tsx').then((m) => ({ default: m
 const Publish = lazy(() => import('./views/Publish.tsx').then((m) => ({ default: m.Publish })));
 const Registries = lazy(() => import('./views/Registries.tsx').then((m) => ({ default: m.Registries })));
 const GitHub = lazy(() => import('./views/GitHub.tsx').then((m) => ({ default: m.GitHub })));
-const headings: Record<string, string> = { github: 'GitHub' };
+const Brands = lazy(() => import('./views/Brands.tsx').then((m) => ({ default: m.Brands })));
+const Health = lazy(() => import('./views/Health.tsx').then((m) => ({ default: m.Health })));
+const Assist = lazy(() => import('./views/Assist.tsx').then((m) => ({ default: m.Assist })));
+const Share = lazy(() => import('./views/Share.tsx').then((m) => ({ default: m.Share })));
+const Cloud = lazy(() => import('./views/Cloud.tsx').then((m) => ({ default: m.Cloud })));
+const headings: Record<string, string> = { github: 'GitHub', assist: 'AI assist' };
+const opening = <p role="status">Opening…</p>;
 
 const siteUrl = import.meta.env.VITE_SITE_URL as string | undefined;
 const readRoute = () => location.hash.replace(/^#\//, '').split('/');
@@ -47,7 +55,7 @@ function Bar({ children, end }: { children?: React.ReactNode; end?: React.ReactN
     setDark(next);
   };
   return (
-    <header className="bar">
+    <header className={end ? 'bar bar--project' : 'bar'}>
       <a className="brand" href="#/" aria-label="Lattice, all projects">
         <Mark size={26} />
         <span>Lattice</span>
@@ -55,6 +63,7 @@ function Bar({ children, end }: { children?: React.ReactNode; end?: React.ReactN
       {children}
       <div className="bar__end">
         {end}
+        {cloudEnabled && !end && hasSignedIn() && <a className="site" href="#/cloud">Teams</a>}
         {siteUrl && <a className="site" href={siteUrl}><span className="hide-s">Website</span><span className="sr-only"> (marketing site)</span><ArrowUpRight size={16} aria-hidden="true" /></a>}
         <button type="button" className="icon-btn" onClick={toggle} aria-pressed={dark} aria-label="Dark theme">{dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}</button>
       </div>
@@ -67,6 +76,7 @@ const statusText = { saved: 'Saved', saving: 'Saving…', error: 'Not saved', co
 function Project({ workspaceId, route }: { workspaceId: string; route: string[] }) {
   const project = useProject(workspaceId);
   const { bundle, undo, redo } = project;
+  const linked = useLinks();
   const [section = 'components', id, sub] = route;
   const base = `#/p/${workspaceId}`;
   const main = useRef<HTMLElement>(null);
@@ -115,9 +125,13 @@ function Project({ workspaceId, route }: { workspaceId: string; route: string[] 
           <span className={`save save--${project.status}`} role="status">{statusText[project.status]}</span>
           <IconButton label="Undo" disabled={!project.canUndo} onClick={undo}><Undo2 size={16} aria-hidden="true" /></IconButton>
           <IconButton label="Redo" disabled={!project.canRedo} onClick={redo}><Redo2 size={16} aria-hidden="true" /></IconButton>
+          {cloudEnabled && <a className="btn btn--primary btn--sm" href={`${base}/share`} aria-current={section === 'share' ? 'page' : undefined}>Share</a>}
         </>
       }>
-        <span className="project">{bundle.workspace.name}</span>
+        <span className="project">
+          <span>{bundle.workspace.name}</span>
+          {linked && <small>{sharedLabel(linked.get(workspaceId))}</small>}
+        </span>
       </Bar>
       {project.status === 'conflict' && (
         <div className="alert" role="alert">
@@ -134,6 +148,7 @@ function Project({ workspaceId, route }: { workspaceId: string; route: string[] 
       <div className="shell">
         <nav className={menu ? 'side side--open' : 'side'} aria-label="Project">
           <button type="button" className="btn btn--outline btn--sm menu-toggle" aria-expanded={menu} onClick={() => setMenu(!menu)}><Menu size={16} aria-hidden="true" />Menu</button>
+          {linked && <p className="side__where muted">{sharedLabel(linked.get(workspaceId))}</p>}
           <ul>
             {link('#/', 'All projects', false)}
             {link('#/registries', 'Registries', false)}
@@ -144,6 +159,9 @@ function Project({ workspaceId, route }: { workspaceId: string; route: string[] 
           <ul aria-labelledby="nav-foundations">{foundationCategories.map((c) => link(`${base}/foundations/${c}`, categoryNames[c], section === 'foundations' && category === c, count(`${base}/foundations/${c}`)))}</ul>
           <h2 id="nav-project">Project</h2>
           <ul aria-labelledby="nav-project">
+            {link(`${base}/brands`, 'Brands', section === 'brands')}
+            {link(`${base}/health`, 'Health', section === 'health')}
+            {link(`${base}/assist`, 'AI assist', section === 'assist')}
             {link(`${base}/import`, 'Import', section === 'import')}
             {link(`${base}/validation`, 'Validation', section === 'validation', issues.length)}
             {link(`${base}/export`, 'Export', section === 'export')}
@@ -158,6 +176,10 @@ function Project({ workspaceId, route }: { workspaceId: string; route: string[] 
             : <Components bundle={bundle} base={base} apply={project.apply} />)}
           {section === 'foundations' && <Foundations key={category} bundle={bundle} category={category} selected={sub} base={base} apply={project.apply} />}
           {section === 'import' && <Suspense fallback={<p role="status">Opening…</p>}><Import bundle={bundle} base={base} apply={project.apply} /></Suspense>}
+          {section === 'brands' && <Suspense fallback={opening}><Brands bundle={bundle} apply={project.apply} base={base} {...(id && { selected: id })} /></Suspense>}
+          {section === 'health' && <Suspense fallback={opening}><Health bundle={bundle} apply={project.apply} base={base} /></Suspense>}
+          {section === 'assist' && <Suspense fallback={opening}><Assist bundle={bundle} apply={project.apply} /></Suspense>}
+          {section === 'share' && <Suspense fallback={opening}><Share bundle={bundle} apply={project.apply} flush={project.retry} reload={project.reload} /></Suspense>}
           {section === 'validation' && <Validation issues={issues} bundle={bundle} base={base} />}
           {section === 'export' && <Export bundle={bundle} base={base} />}
           {section === 'settings' && <Settings bundle={bundle} apply={project.apply} />}
@@ -183,6 +205,7 @@ export function App() {
   return (
     <div className="app">
       {first === 'p' && id ? <Project key={id} workspaceId={id} route={rest} />
+        : first === 'cloud' ? <><Bar /><main className="content content--narrow"><Suspense fallback={opening}><Cloud route={[id, ...rest].filter((part): part is string => Boolean(part))} /></Suspense></main></>
         : first === 'registries' || first === 'r' ? <><Bar /><main className="content content--narrow"><Suspense fallback={<p role="status">Opening…</p>}><Registries key={id ?? 'all'} {...(first === 'r' && id && { id })} /></Suspense></main></>
         : <><Bar /><main className="content content--narrow"><Dashboard /></main></>}
     </div>

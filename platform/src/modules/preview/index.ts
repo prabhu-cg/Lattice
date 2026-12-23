@@ -31,6 +31,11 @@ export interface PreviewNode {
   placeholder?: string;
   disabled?: boolean;
   invalid?: boolean;
+  /** Token styles to add while the pointer is over, or the keyboard is on, this component. */
+  hover?: Record<string, string>;
+  focus?: Record<string, string>;
+  /** Set on the outermost node of each component: what a person can do with it. */
+  component?: { role: string; name: string; disabled: boolean; events: string[] };
   children: PreviewNode[];
 }
 
@@ -107,7 +112,13 @@ export function buildPreview(request: PreviewRequest): Preview | undefined {
       const slot = component.slots.find((s) => s.partId === part.id);
       const content = slot ? (slots[slot.name] ?? '') : String(value(part.name) ?? '');
       const children = component.anatomy.filter((child) => child.parentId === part.id).flatMap((child) => node(child) ?? []);
-      const base = { key: `${prefix}${part.id}`, part: part.name, element, style, children };
+      const during = (state: string) => {
+        const own = component.states.find((s) => s.name === state)?.styles.filter((b) => b.partId === part.id) ?? [];
+        return own.length ? styleFor(own, index, mode, notes) : undefined;
+      };
+      const hover = during('hover');
+      const focus = during('focus-visible');
+      const base = { key: `${prefix}${part.id}`, part: part.name, element, style, children, ...(hover && { hover }), ...(focus && { focus }) };
 
       // A slot that holds components shows the real referenced component.
       if (slot?.accepts.includes('component')) {
@@ -127,7 +138,7 @@ export function buildPreview(request: PreviewRequest): Preview | undefined {
         const items = String(source ? (value(source.name) ?? '') : '').split(',').map((s) => s.trim()).filter(Boolean);
         const chosen = String(value('selected') ?? value('value') ?? items[0] ?? '');
         const picked = styleFor([...bindings, ...selectedStyles].filter((b) => b.partId === part.id), index, mode, notes);
-        return { ...base, element: 'box', style: { 'flex-direction': 'row', ...(style.gap && { gap: style.gap }) }, children: items.map((item, i) => ({ key: `${base.key}-${i}`, part: part.name, element: 'text' as const, text: item, selected: item === chosen, style: item === chosen ? picked : style, children: [] })) };
+        return { ...base, element: 'box', style: { 'flex-direction': 'row', ...(style.gap && { gap: style.gap }) }, children: items.map((item, i) => ({ key: `${base.key}-${i}`, part: part.name, element: 'text' as const, ...(hover && { hover }), ...(focus && { focus }), text: item, selected: item === chosen, style: item === chosen ? picked : style, children: [] })) };
       }
       if (element === 'checkbox' || element === 'radio') return { ...base, checked: value('checked') === true || forcedState === 'checked', disabled };
       if (element === 'input') return { ...base, text: String(value('value') ?? ''), placeholder: String(value('placeholder') ?? ''), inputType: String(value('type') ?? 'text'), disabled, invalid };
@@ -142,6 +153,8 @@ export function buildPreview(request: PreviewRequest): Preview | undefined {
     const rendered = roots.flatMap((p) => node(p) ?? []);
     const root = rendered.length === 1 ? rendered[0]! : { key: `${prefix}root`, part: 'root', element: 'box' as const, style: { 'flex-direction': 'column' }, children: rendered };
     if (disabled) root.style.opacity = '0.55';
+    const inert = disabled || value('loading') === true;
+    root.component = { role: component.accessibility.role, name: String(props.label ?? slots.label ?? component.name), disabled: inert, events: component.events.map((e) => e.name) };
     return root;
   };
 

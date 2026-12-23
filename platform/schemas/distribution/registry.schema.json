@@ -72,7 +72,8 @@
                   "enum": [
                     "component",
                     "token",
-                    "system"
+                    "system",
+                    "brand"
                   ]
                 },
                 "id": {

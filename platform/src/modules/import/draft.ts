@@ -155,7 +155,7 @@ export function draftComponent(input: ComponentInput, source: SourceId, at: stri
   const announcements = states.filter((s) => s.name === 'loading').map((s) => ({ stateId: s.id, politeness: 'polite' as const, message: 'Loading' }));
 
   const component: Component = {
-    schemaVersion: '1.1.0', kind: 'Component', id: `cmp_${key}`, name, version: input.version ?? '1.0.0', status: 'draft', category: input.category ?? guessCategory(name),
+    schemaVersion: '1.2.0', kind: 'Component', id: `cmp_${key}`, name, version: input.version ?? '1.0.0', status: 'draft', category: input.category ?? guessCategory(name),
     description: description || NO_DESCRIPTION,
     metadata: { createdAt: now, updatedAt: now, tags: ['imported', source] },
     anatomy: anatomy as Component['anatomy'],

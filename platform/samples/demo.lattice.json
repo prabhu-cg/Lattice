@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "kind": "Bundle",
   "workspace": {
-    "schemaVersion": "1.1.0",
+    "schemaVersion": "1.2.0",
     "kind": "Workspace",
     "id": "wsp_demo",
     "name": "Meridian UI (demo)",
@@ -15,7 +15,7 @@
   },
   "designSystems": [
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "DesignSystem",
       "id": "dsy_meridian",
       "name": "Meridian UI",
@@ -49,7 +49,7 @@
   ],
   "tokenCollections": [
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "TokenCollection",
       "id": "col_color",
       "name": "Colour",
@@ -1003,7 +1003,7 @@
       ]
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "TokenCollection",
       "id": "col_typography",
       "name": "Typography",
@@ -1180,7 +1180,7 @@
       ]
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "TokenCollection",
       "id": "col_spacing",
       "name": "Spacing and sizing",
@@ -1427,7 +1427,7 @@
       ]
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "TokenCollection",
       "id": "col_radius",
       "name": "Radius",
@@ -1508,7 +1508,7 @@
       ]
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "TokenCollection",
       "id": "col_border",
       "name": "Border",
@@ -1559,7 +1559,7 @@
       ]
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "TokenCollection",
       "id": "col_elevation",
       "name": "Elevation",
@@ -1656,7 +1656,7 @@
       ]
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "TokenCollection",
       "id": "col_breakpoint",
       "name": "Breakpoints",
@@ -1721,7 +1721,7 @@
       ]
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "TokenCollection",
       "id": "col_motion",
       "name": "Motion",
@@ -1776,7 +1776,7 @@
   ],
   "components": [
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "Component",
       "id": "cmp_button",
       "name": "Button",
@@ -1995,7 +1995,23 @@
           "name": "hover",
           "description": "Pointer over the button.",
           "trigger": "interaction",
-          "styles": []
+          "styles": [
+            {
+              "partId": "part_button-container",
+              "property": "outline-width",
+              "tokenId": "tok_border-width-default"
+            },
+            {
+              "partId": "part_button-container",
+              "property": "outline-color",
+              "tokenId": "tok_color-border-control"
+            },
+            {
+              "partId": "part_button-container",
+              "property": "box-shadow",
+              "tokenId": "tok_elevation-raised"
+            }
+          ]
         },
         {
           "id": "state_button-focus-visible",
@@ -2212,7 +2228,7 @@
       }
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "Component",
       "id": "cmp_icon-button",
       "name": "IconButton",
@@ -2499,7 +2515,7 @@
       }
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "Component",
       "id": "cmp_text-input",
       "name": "TextInput",
@@ -2898,7 +2914,7 @@
       }
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "Component",
       "id": "cmp_checkbox",
       "name": "Checkbox",
@@ -3166,7 +3182,7 @@
       }
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "Component",
       "id": "cmp_radio",
       "name": "Radio",
@@ -3425,7 +3441,7 @@
       }
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "Component",
       "id": "cmp_select",
       "name": "Select",
@@ -3709,7 +3725,7 @@
       }
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "Component",
       "id": "cmp_badge",
       "name": "Badge",
@@ -3955,7 +3971,7 @@
       }
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "Component",
       "id": "cmp_alert",
       "name": "Alert",
@@ -4230,7 +4246,7 @@
       }
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "Component",
       "id": "cmp_card",
       "name": "Card",
@@ -4520,7 +4536,7 @@
       }
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "Component",
       "id": "cmp_dialog",
       "name": "Dialog",
@@ -4818,7 +4834,7 @@
       }
     },
     {
-      "schemaVersion": "1.1.0",
+      "schemaVersion": "1.2.0",
       "kind": "Component",
       "id": "cmp_tabs",
       "name": "Tabs",

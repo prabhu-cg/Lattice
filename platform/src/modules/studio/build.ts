@@ -43,7 +43,7 @@ export function buildComponent(t: Template, now: string): Component {
     });
 
   return {
-    schemaVersion: '1.1.0',
+    schemaVersion: '1.2.0',
     kind: 'Component',
     id: `cmp_${key}`,
     name: t.name,

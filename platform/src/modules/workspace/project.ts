@@ -10,10 +10,10 @@ export function newProject(name: string, options: { starter: boolean; descriptio
   const title = name.trim() || 'Untitled system';
   const collections = options.starter ? starterCollections() : [];
   return {
-    schemaVersion: '1.1.0',
+    schemaVersion: '1.2.0',
     kind: 'Bundle',
-    workspace: { schemaVersion: '1.1.0', kind: 'Workspace', id: `wsp_${key}`, name: title, revision: 1, updatedAt: stamp(), designSystemIds: [`dsy_${key}`], ...(options.description && { description: options.description }) },
-    designSystems: [{ schemaVersion: '1.1.0', kind: 'DesignSystem', id: `dsy_${key}`, name: title, version: '0.1.0', status: 'draft', tokenCollectionIds: collections.map((c) => c.id), componentIds: [], cssPrefix: 'ds' }],
+    workspace: { schemaVersion: '1.2.0', kind: 'Workspace', id: `wsp_${key}`, name: title, revision: 1, updatedAt: stamp(), designSystemIds: [`dsy_${key}`], ...(options.description && { description: options.description }) },
+    designSystems: [{ schemaVersion: '1.2.0', kind: 'DesignSystem', id: `dsy_${key}`, name: title, version: '0.1.0', status: 'draft', tokenCollectionIds: collections.map((c) => c.id), componentIds: [], cssPrefix: 'ds' }],
     tokenCollections: collections,
     components: [],
   };

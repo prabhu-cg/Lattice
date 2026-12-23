@@ -5,11 +5,10 @@ export const site = {
   tagline: 'Design Systems, Intelligently Defined.',
   category: 'Generative Design System Engineering Platform',
   contactEmail: (env.PUBLIC_CONTACT_EMAIL ?? '').trim(),
-  formEndpoint: (env.PUBLIC_FORM_ENDPOINT ?? '').trim(),
-  /** Public issue tracker: how to reach us while there is no form or address. */
+  /** Public issue tracker: how to reach us. */
   issuesUrl: (env.PUBLIC_ISSUES_URL ?? 'https://github.com/prabhu-cg/Lattice/issues').trim(),
-  /** Address of the app preview. Every link to it is hidden when empty. */
-  appUrl: (env.PUBLIC_APP_URL ?? '').trim(),
+  /** Where "Open Lattice" goes. The deployed site serves the app under /app/. */
+  appUrl: (env.PUBLIC_APP_URL || `${(env.BASE_URL ?? '/').replace(/\/$/, '')}/app/`).trim(),
   social: [
     { label: 'GitHub', href: env.PUBLIC_GITHUB_URL ?? '' },
     { label: 'LinkedIn', href: env.PUBLIC_LINKEDIN_URL ?? '' },

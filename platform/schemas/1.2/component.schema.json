@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:lattice:schema:1.1:component",
+  "$id": "urn:lattice:schema:1.2:component",
   "$defs": {
     "PropertyValue": {
       "title": "PropertyValue",
@@ -146,10 +146,10 @@
           "type": "boolean"
         },
         "since": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/SemVer"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/SemVer"
         },
         "deprecated": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/Deprecation"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/Deprecation"
         },
         "type": {
           "const": "boolean"
@@ -189,10 +189,10 @@
           "type": "boolean"
         },
         "since": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/SemVer"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/SemVer"
         },
         "deprecated": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/Deprecation"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/Deprecation"
         },
         "type": {
           "const": "string"
@@ -232,10 +232,10 @@
           "type": "boolean"
         },
         "since": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/SemVer"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/SemVer"
         },
         "deprecated": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/Deprecation"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/Deprecation"
         },
         "type": {
           "const": "number"
@@ -281,10 +281,10 @@
           "type": "boolean"
         },
         "since": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/SemVer"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/SemVer"
         },
         "deprecated": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/Deprecation"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/Deprecation"
         },
         "type": {
           "const": "enum"
@@ -390,7 +390,7 @@
           "minItems": 1
         },
         "since": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/SemVer"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/SemVer"
         }
       },
       "required": [
@@ -971,7 +971,7 @@
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
-      "$ref": "urn:lattice:schema:1.1:common#/$defs/SchemaVersion"
+      "$ref": "urn:lattice:schema:1.2:common#/$defs/SchemaVersion"
     },
     "kind": {
       "const": "Component"
@@ -986,10 +986,10 @@
       "pattern": "^[A-Z][A-Za-z0-9]*$"
     },
     "version": {
-      "$ref": "urn:lattice:schema:1.1:common#/$defs/SemVer"
+      "$ref": "urn:lattice:schema:1.2:common#/$defs/SemVer"
     },
     "status": {
-      "$ref": "urn:lattice:schema:1.1:common#/$defs/LifecycleStatus"
+      "$ref": "urn:lattice:schema:1.2:common#/$defs/LifecycleStatus"
     },
     "category": {
       "type": "string",
@@ -1013,10 +1013,10 @@
       "additionalProperties": false,
       "properties": {
         "createdAt": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/Timestamp"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/Timestamp"
         },
         "updatedAt": {
-          "$ref": "urn:lattice:schema:1.1:common#/$defs/Timestamp"
+          "$ref": "urn:lattice:schema:1.2:common#/$defs/Timestamp"
         },
         "tags": {
           "type": "array",
@@ -1034,7 +1034,7 @@
       ]
     },
     "deprecated": {
-      "$ref": "urn:lattice:schema:1.1:common#/$defs/Deprecation"
+      "$ref": "urn:lattice:schema:1.2:common#/$defs/Deprecation"
     },
     "anatomy": {
       "type": "array",

@@ -2,7 +2,9 @@
   "buildPath": "code",
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "platform/dist-cloud/**"
+    ],
     "ignoreValues": [
       {
         "rule": "design-system-font",

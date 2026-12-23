@@ -173,7 +173,7 @@ describe('review and mapping', () => {
     expect(validateProject(commitAll(draft).bundle).valid).toBe(true);
   });
   it('rejects invalid Lattice files with a location', () => {
-    const draft = read('lattice', { name: 'bad.json', contents: '{"schemaVersion":"1.1.0","kind":"Component"}' });
+    const draft = read('lattice', { name: 'bad.json', contents: '{"schemaVersion":"1.2.0","kind":"Component"}' });
     expect(draft.diagnostics[0]).toMatchObject({ severity: 'error', at: 'bad.json' });
   });
 });

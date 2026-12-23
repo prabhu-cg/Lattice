@@ -78,9 +78,10 @@ test('preview controls change variant, size, content, state and theme', async ({
   await expect(canvas(page, 'container')).toHaveCSS('min-height', '48px');
   await controls.getByLabel('label (slot)').fill('Publish');
   await expect(canvas(page, 'label')).toHaveText('Publish');
-  await controls.getByLabel('State').selectOption('focus-visible');
+  await expect(controls.getByRole('group', { name: 'Interaction' }).getByRole('radio')).toHaveCount(3);
+  await controls.getByRole('radio', { name: 'Focus visible' }).check();
   await expect(canvas(page, 'container')).toHaveCSS('outline-width', '2px');
-  await controls.getByLabel('Theme').selectOption('dark');
+  await controls.getByRole('radio', { name: 'Dark' }).check();
   await expect(canvas(page, 'container')).toHaveCSS('background-color', 'rgb(26, 27, 34)');
 });
 
@@ -141,7 +142,7 @@ test('invalid imports are explained and change nothing', async ({ page }) => {
   const input = page.locator('input[type=file]');
   await input.setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{ nope') });
   await expect(page.getByRole('alert')).toContainText('not valid JSON');
-  await input.setInputFiles({ name: 'bad.yaml', mimeType: 'text/yaml', buffer: Buffer.from('schemaVersion: "1.1.0"\nkind: Bundle\n') });
+  await input.setInputFiles({ name: 'bad.yaml', mimeType: 'text/yaml', buffer: Buffer.from('schemaVersion: "1.2.0"\nkind: Bundle\n') });
   await expect(page.getByRole('alert')).toContainText('structural problem');
   await expect(page.getByRole('heading', { name: 'Start a design system' })).toBeVisible();
 });

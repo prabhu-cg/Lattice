@@ -4,7 +4,7 @@ import type { Bundle } from '../specification/index.ts';
 export type Level = 'major' | 'minor' | 'patch';
 
 export interface Change {
-  kind: 'component' | 'token' | 'system';
+  kind: 'component' | 'token' | 'system' | 'brand';
   id: string;
   name: string;
   type: 'added' | 'removed' | 'changed' | 'deprecated';

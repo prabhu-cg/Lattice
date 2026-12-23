@@ -33,3 +33,5 @@ Nothing new to configure for the website and app. GitHub export calls `https://a
 ## Other static hosts
 
 Upload `website/dist`. For a subpath, build with `BASE_PATH=/your-path`.
+
+Cloud workspaces are optional and set up separately: see [cloud.md](cloud.md).

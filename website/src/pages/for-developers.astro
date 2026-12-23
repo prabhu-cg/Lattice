@@ -1,4 +1,5 @@
 ---
+import OpenLattice from '../components/ui/OpenLattice.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import FinalCta from '../components/FinalCta.astro';
@@ -25,7 +26,7 @@ const integrations = [
 <Base title="Lattice for developers: component specifications and validation" description="Machine-readable component specifications with properties, events and token references, deterministic validation, standard export formats and a local MCP server.">
   <PageHero title="A specification you can parse, diff and test" lead="With Lattice, component knowledge arrives as structured data with types, events and dependencies, not as a screenshot and a paragraph.">
     <div class="actions">
-      <ButtonLink to="/early-access" arrow>Get Early Access</ButtonLink>
+      <OpenLattice arrow />
       <ButtonLink to="/roadmap" variant="outline">See the roadmap</ButtonLink>
     </div>
   </PageHero>

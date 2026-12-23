@@ -8,7 +8,7 @@ import tokens from './tokens.json' with { type: 'json' };
 import workspace from './workspace.json' with { type: 'json' };
 
 export const acme = {
-  schemaVersion: '1.1.0',
+  schemaVersion: '1.2.0',
   kind: 'Bundle',
   workspace,
   designSystems: [designSystem],

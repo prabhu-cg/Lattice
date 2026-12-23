@@ -1,10 +1,10 @@
-/* Generated from schemas/1.1 by `npm run generate:types`. Do not edit. */
+/* Generated from schemas/1.2 by `npm run generate:types`. Do not edit. */
 
 /**
  * This interface was referenced by `SchemaRoot`'s JSON-Schema
  * via the `definition` "SchemaVersion".
  */
-export type SchemaVersion = "1.1.0";
+export type SchemaVersion = "1.2.0";
 /**
  * This interface was referenced by `SchemaRoot`'s JSON-Schema
  * via the `definition` "Timestamp".
@@ -120,6 +120,14 @@ export interface Bundle {
   designSystems: DesignSystem[];
   tokenCollections: TokenCollection[];
   components: Component[];
+  /**
+   * @maxItems 100
+   */
+  brands?: Brand[];
+  /**
+   * @maxItems 5000
+   */
+  reviews?: HumanReview[];
 }
 /**
  * This interface was referenced by `SchemaRoot`'s JSON-Schema
@@ -624,4 +632,50 @@ export interface ComponentExample {
   slots: {
     [k: string]: string;
   };
+}
+/**
+ * This interface was referenced by `SchemaRoot`'s JSON-Schema
+ * via the `definition` "Brand".
+ */
+export interface Brand {
+  id: string;
+  name: string;
+  description?: string;
+  parentId?: string;
+  overrides: BrandTokenOverride[];
+  variants: BrandVariant[];
+}
+/**
+ * This interface was referenced by `SchemaRoot`'s JSON-Schema
+ * via the `definition` "BrandTokenOverride".
+ */
+export interface BrandTokenOverride {
+  tokenId: string;
+  values: {
+    [k: string]: TokenValue;
+  };
+}
+/**
+ * This interface was referenced by `SchemaRoot`'s JSON-Schema
+ * via the `definition` "BrandVariant".
+ */
+export interface BrandVariant {
+  componentId: string;
+  variant: ComponentVariant;
+}
+/**
+ * A person's judgement. Automated checks never create one.
+ *
+ * This interface was referenced by `SchemaRoot`'s JSON-Schema
+ * via the `definition` "HumanReview".
+ */
+export interface HumanReview {
+  id: string;
+  componentId: string;
+  kind: "accessibility" | "design" | "content";
+  result: "passed" | "failed";
+  reviewer: string;
+  at: Timestamp;
+  fingerprint: string;
+  notes?: string;
 }

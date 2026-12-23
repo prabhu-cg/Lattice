@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:lattice:schema:1.1:design-system",
+  "$id": "urn:lattice:schema:1.2:design-system",
   "title": "DesignSystem",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "schemaVersion": {
-      "$ref": "urn:lattice:schema:1.1:common#/$defs/SchemaVersion"
+      "$ref": "urn:lattice:schema:1.2:common#/$defs/SchemaVersion"
     },
     "kind": {
       "const": "DesignSystem"
@@ -21,10 +21,10 @@
       "minLength": 1
     },
     "version": {
-      "$ref": "urn:lattice:schema:1.1:common#/$defs/SemVer"
+      "$ref": "urn:lattice:schema:1.2:common#/$defs/SemVer"
     },
     "status": {
-      "$ref": "urn:lattice:schema:1.1:common#/$defs/LifecycleStatus"
+      "$ref": "urn:lattice:schema:1.2:common#/$defs/LifecycleStatus"
     },
     "description": {
       "type": "string"

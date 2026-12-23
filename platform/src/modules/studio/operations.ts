@@ -65,7 +65,7 @@ export function addBlank(bundle: Bundle, rawName: string, category: Component['c
   const id = uniqueId('cmp', name, taken);
   const key = id.slice(4);
   const component: Component = {
-    schemaVersion: '1.1.0', kind: 'Component', id, name, version: '0.1.0', status: 'draft', category,
+    schemaVersion: '1.2.0', kind: 'Component', id, name, version: '0.1.0', status: 'draft', category,
     description: 'Describe what this component is for.',
     metadata: { createdAt: now, updatedAt: now, tags: [] },
     anatomy: [{ id: uniqueId('part', `${key}-container`, taken), name: 'container', description: 'The outer element.', required: true, layout: 'row' }],

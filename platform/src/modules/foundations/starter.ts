@@ -99,7 +99,7 @@ export const collectionId = (category: TokenCollection['category']) => `col_${ca
 /** An empty collection for a category. Colour gets light and dark modes; the rest need one. */
 export function emptyCollection(category: TokenCollection['category']): TokenCollection {
   const modes: TokenCollection['modes'] = category === 'color' ? [{ id: 'mod_light', name: 'light' }, { id: 'mod_dark', name: 'dark' }] : [{ id: `mod_${category}`, name: 'default' }];
-  return { schemaVersion: '1.1.0', kind: 'TokenCollection', id: collectionId(category), name: categoryNames[category], version: '1.0.0', category, modes, defaultModeId: modes[0].id, tokens: [] };
+  return { schemaVersion: '1.2.0', kind: 'TokenCollection', id: collectionId(category), name: categoryNames[category], version: '1.0.0', category, modes, defaultModeId: modes[0].id, tokens: [] };
 }
 
 function starterToken(category: StarterCategory, [path, type, tier, value, dark]: Row): Token {

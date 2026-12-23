@@ -1,8 +1,8 @@
 ---
+import OpenLattice from '../components/ui/OpenLattice.astro';
 import { ArrowRight } from 'lucide-react';
 import Base from '../layouts/Base.astro';
 import FinalCta from '../components/FinalCta.astro';
-import { ButtonLink } from '../components/ui/ButtonLink';
 import { Checks } from '../components/ui/Checks';
 import { ReleaseBadge, StatusBadge } from '../components/ui/Status';
 import { HeroStage } from '../components/product/HeroStage';
@@ -28,16 +28,15 @@ const steps = [
   ['Distribute', 'The fixed specification leaves as files others can read.', 'button.schema.json, button.md'],
 ];
 ---
-<Base title="Lattice: design system engineering with machine-readable specifications" description="Create, import and engineer design systems with machine-readable component specifications, structured documentation and validation. Join early access to Lattice.">
+<Base title="Lattice: design system engineering with machine-readable specifications" description="Create, import and engineer design systems with machine-readable component specifications, structured documentation and validation.">
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <h1 id="hero-title">Your Design System. <span class="soft">Structured, Connected and Ready to Build.</span></h1>
       <p class="hero__lead">Create, import and engineer design systems with machine-readable component specifications, structured documentation and validation — all in one platform.</p>
       <div class="actions actions--center">
-        <ButtonLink to="/platform" arrow>Explore Lattice</ButtonLink>
-        <ButtonLink to="/early-access" variant="outline">Get Early Access</ButtonLink>
+        <OpenLattice arrow />
       </div>
-      {site.appUrl && <p class="hero__preview">An early preview lets you build or import a system, check it and export it in your browser. <a href={`${site.appUrl.replace(/\/$/, '')}/?example`}>Try it with the demo</a></p>}
+      <p class="hero__preview">Free in your browser: build or import a system, check it and export it. <a href={`${site.appUrl.replace(/\/$/, '')}/?example`}>Try it with the demo</a></p>
     </div>
     <HeroStage />
   </section>

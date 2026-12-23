@@ -1,13 +1,13 @@
 import { Download } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { adapters } from '../../modules/adapters/index.ts';
 import { exportContext } from '../../modules/context/index.ts';
 import { componentMarkdown } from '../../modules/documentation/index.ts';
 import { blockingIssues, exportProject, fileStem, type ExportFile, type ProjectFormat } from '../../modules/export/index.ts';
 import { ok, type Result } from '../../shared/result.ts';
-import type { Bundle } from '../../modules/specification/index.ts';
+import { applyBrand, brandsOf, type Bundle } from '../../modules/specification/index.ts';
 import { download } from '../download.ts';
-import { plural } from '../ui.tsx';
+import { SelectField, plural } from '../ui.tsx';
 
 type Output = ProjectFormat | 'context' | 'react' | 'vue';
 
@@ -23,7 +23,15 @@ const outputs: [Output, string, string][] = [
   ['context', 'AI context', 'DESIGN.md, COMPONENTS.md, a file per component, JSON specifications and agent instructions. No AI service is called.'],
 ];
 
-export function Export({ bundle, base }: { bundle: Bundle; base: string }) {
+export function Export({ bundle: shared, base }: { bundle: Bundle; base: string }) {
+  const [brandId, setBrandId] = useState('');
+  const brand = brandsOf(shared).find((b) => b.id === brandId);
+  // A brand is exported as an ordinary project: the shared system with its differences applied.
+  const bundle = useMemo(() => {
+    if (!brand) return shared;
+    const applied = applyBrand(shared, brand.id);
+    return { ...applied, workspace: { ...applied.workspace, name: `${applied.workspace.name} ${brand.name}` } };
+  }, [shared, brand]);
   const [error, setError] = useState<string>();
   const blocked = blockingIssues(bundle).length;
   const build = (format: Output): Result<ExportFile[]> => {
@@ -47,7 +55,7 @@ export function Export({ bundle, base }: { bundle: Bundle; base: string }) {
   };
   return (
     <>
-      <div className="page-head"><h1>Export</h1></div>
+      <div className="page-head"><h1>Export</h1>{brandsOf(shared).length > 0 && <SelectField label="Brand" value={brand?.id ?? ''} options={[['', 'Shared system'], ...brandsOf(shared).map((b): [string, string] => [b.id, b.name])]} onChange={setBrandId} />}</div>
       {blocked > 0 && <p className="notice notice--error">{plural(blocked, 'error')} to fix before anything can be exported. <a href={`${base}/validation`}>Review them</a></p>}
       {error && <p className="notice notice--error" role="alert">{error}</p>}
       <ul className="projects">
@@ -65,7 +73,7 @@ export function Export({ bundle, base }: { bundle: Bundle; base: string }) {
         <p className="muted">Setup for common clients is in <code>platform/docs/mcp.md</code>.</p>
       </section>
       {blocked > 0 && (
-        <p className="muted storage-note">To back up work that is not finished, <button type="button" className="link" onClick={() => void download([{ name: `${fileStem(bundle.workspace.name)}.draft.lattice.json`, mediaType: 'application/json', contents: `${JSON.stringify(bundle, null, 2)}\n` }], 'draft')}>download a draft backup</button>. It can be imported again and keeps the errors.</p>
+        <p className="muted storage-note">To back up work that is not finished, <button type="button" className="link" onClick={() => void download([{ name: `${fileStem(bundle.workspace.name)}.draft.lattice.json`, mediaType: 'application/json', contents: `${JSON.stringify(shared, null, 2)}\n` }], 'draft')}>download a draft backup</button>. It can be imported again and keeps the errors.</p>
       )}
     </>
   );

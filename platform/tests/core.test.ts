@@ -60,7 +60,7 @@ describe('import and export', () => {
     expect(reopened.ok && reopened.value.bundle).toEqual(acme);
   });
   it('withholds the bundle when the structure is wrong', () => {
-    const result = openProject('{"schemaVersion":"1.1.0","kind":"Bundle"}');
+    const result = openProject('{"schemaVersion":"1.2.0","kind":"Bundle"}');
     expect(result.ok && result.value.bundle).toBeUndefined();
     expect(result.ok && result.value.report.valid).toBe(false);
   });

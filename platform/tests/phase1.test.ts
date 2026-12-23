@@ -142,7 +142,7 @@ describe('import', () => {
   it('upgrades a 1.0 project file', () => {
     const opened = openProject(readFileSync('tests/fixtures/acme-1.0.json', 'utf8'));
     expect(opened.ok && opened.value.report).toMatchObject({ valid: true });
-    expect(opened.ok && opened.value.bundle!.schemaVersion).toBe('1.1.0');
+    expect(opened.ok && opened.value.bundle!.schemaVersion).toBe('1.2.0');
     expect(opened.ok && opened.value.bundle!.tokenCollections[0]!.tokens.find((t) => t.id === 'tok_surface')!.tier).toBe('semantic');
   });
   it('refuses a component from a newer format', () => {
@@ -199,7 +199,7 @@ describe('local persistence', () => {
     const old = JSON.parse(readFileSync('tests/fixtures/acme-1.0.json', 'utf8'));
     await repo.create(old);
     const loaded = await repo.load('wsp_acme');
-    expect(loaded.ok && loaded.value.schemaVersion).toBe('1.1.0');
+    expect(loaded.ok && loaded.value.schemaVersion).toBe('1.2.0');
     const db = await new Promise<IDBDatabase>((resolve) => (factory.open('old').onsuccess = (e) => resolve((e.target as IDBOpenDBRequest).result)));
     const backups = await new Promise<any[]>((resolve) => (db.transaction('backups').objectStore('backups').getAll().onsuccess = (e) => resolve((e.target as IDBRequest).result)));
     expect(backups.map((b) => b.bundle.schemaVersion)).toEqual(['1.0.0']);

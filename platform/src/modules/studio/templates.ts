@@ -15,7 +15,7 @@ export const templates: Template[] = [
       ['variant', 'Emphasis', { primary: ['container background-color color.action.primary', 'label color color.action.on-primary', 'leadingIcon color color.action.on-primary'], secondary: ['container background-color color.surface.default', 'container border-color color.border.control', 'container border-width border.width.default', 'label color color.text.default'], ghost: ['label color color.text.accent', 'leadingIcon color color.text.accent'] }],
       ['size', 'Size', { sm: ['container min-height size.control.sm'], md: ['container min-height size.control.md'], lg: ['container min-height size.control.lg'] }],
     ],
-    states: [['default', 'Resting.'], ['hover', 'Pointer over the button.'], ['focus-visible', 'Focused by keyboard.', focusRing('container')], ['disabled', 'Cannot be activated.', [], 'disabled'], ['loading', 'Waiting for the action to finish.', [], 'loading']],
+    states: [['default', 'Resting.'], ['hover', 'Pointer over the button.', ['container outline-width border.width.default', 'container outline-color color.border.control', 'container box-shadow elevation.raised']], ['focus-visible', 'Focused by keyboard.', focusRing('container')], ['disabled', 'Cannot be activated.', [], 'disabled'], ['loading', 'Waiting for the action to finish.', [], 'loading']],
     slots: [['leadingIcon', 'leadingIcon', ['icon'], false, 'Decorative icon.'], ['label', 'label', ['text'], true, 'Visible label.']],
     events: [['press', 'The user activates the button.', undefined, ['disabled', 'loading']]],
     keyboard: [[['Enter', 'Space'], 'Activates the button.']],
